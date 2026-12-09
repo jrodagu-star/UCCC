@@ -18,7 +18,8 @@
     "target": "item:respiratorio:via-aerea",
     "targets": [
       "item:respiratorio:via-aerea",
-      "item:coagulacion:anticoagulacion-sec"
+      "item:coagulacion:anticoagulacion-sec",
+      "item:coagulacion:anticoagulacion-hemostasia-ecmo"
     ]
   },
   {
