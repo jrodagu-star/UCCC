@@ -159,7 +159,23 @@ const SECTIONS = [
     title: 'Coagulación',
     items: [
       {
+        id: 'anticoagulacion-hemostasia-ecmo',
+        title: 'Protocolo de anticoagulación y hemostasia en pacientes con ECMO',
+        description: 'Autor: Asier',
+        icon: '../assets/formacion/ecmo/icono-protocolo-hm.png',
+        parts: [
+          {
+            id: 'protocolo',
+            title: 'Protocolo de anticoagulación y hemostasia en pacientes con ECMO',
+            description: 'Autor: Asier',
+            path: '../assets/protocolos/anticoagulacion-ecmo/protocolo-anticoagulacion-hemostasia-ecmo.pdf',
+            ext: '.pdf'
+          }
+        ]
+      },
+      {
         id: 'anticoagulacion-sec',
+        hidden: true,
         title: 'Anticoagulación en SEC',
         description: 'Protocolo de anticoagulación en shock cardiogénico y soporte extracorpóreo.',
         parts: [
@@ -183,6 +199,7 @@ const SECTIONS = [
       },
       {
         id: 'anticoagulacion-ecmo-impella',
+        hidden: true,
         title: 'Anticoagulación ECMO e Impella',
         description: 'Autor: Isabel Madrid',
         parts: [
