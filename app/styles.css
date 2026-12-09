@@ -350,13 +350,52 @@ button { border: 0; background: none; color: inherit; }
 .mini-avatar.shape-diamond { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .mini-avatar.shape-shield { clip-path: polygon(50% 0, 100% 16%, 86% 70%, 50% 100%, 14% 70%, 0 16%); }
 .card-slot {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
   min-width: 0;
 }
-.card-slot > .card { width: 100%; }
+.card-slot > .card {
+  width: 100%;
+  flex: 1 1 auto;
+}
+.card-slot > .card-assignees {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  max-width: calc(100% - 20px);
+  pointer-events: none;
+}
+.card-slot > .card-assignees .mini-avatar {
+  width: 44px;
+  height: 44px;
+  font-size: 16px;
+  box-shadow: 0 2px 6px rgba(28, 32, 30, .22);
+}
+.card-icon-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+.card-updated {
+  margin-left: auto;
+  text-align: right;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+.card-updated-label {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
 .card-assignees {
   display: flex;
   flex-direction: row;

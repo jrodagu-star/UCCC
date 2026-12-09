@@ -162,6 +162,7 @@ const SECTIONS = [
         id: 'anticoagulacion-hemostasia-ecmo',
         title: 'Protocolo de anticoagulación y hemostasia en pacientes con ECMO',
         description: 'Autor: Asier',
+        updated: '2026-12-09',
         icon: '../assets/formacion/ecmo/icono-protocolo-hm.png',
         parts: [
           {
@@ -692,6 +693,12 @@ function iconHtml(name) {
   return '<span class="ico" aria-hidden="true">' + (ICONS[name] || ICONS.doc) + '</span>';
 }
 
+function formatUpdateDate(iso) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  if (!match) return '';
+  return match[3] + '/' + match[2] + '/' + match[1];
+}
+
 function itemIcon(item) {
   if (item.icon) {
     const logoClass = item.iconWide ? 'ico ico-logo ico-logo-wide' : 'ico ico-logo';
@@ -775,12 +782,18 @@ function sectionItemCard(section, item) {
   const banner = item.iconBanner
     ? '<span class="card-banner" aria-hidden="true"><img src="' + escapeHtml(item.icon) + '" alt=""></span>'
     : itemIcon(item);
+  const updated = formatUpdateDate(item.updated);
+  const head = updated && !item.iconBanner
+    ? '<span class="card-icon-row">' + banner +
+        '<span class="card-updated"><span class="card-updated-label">Actualización</span><time datetime="' + escapeHtml(item.updated) + '">' + escapeHtml(updated) + '</time></span>' +
+      '</span>'
+    : banner;
   const badge = item.cornerBadge
     ? '<span class="card-corner-badge" aria-hidden="true"><img src="' + escapeHtml(item.cornerBadge) + '" alt=""></span>'
     : '';
   const inner =
     badge +
-    banner +
+    head +
     '<span class="card-title">' + escapeHtml(item.title) + '</span>' +
     '<span class="card-desc">' + escapeHtml(item.description || '') + '</span>' +
     '<span class="card-cta">Abrir</span>';
