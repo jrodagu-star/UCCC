@@ -16,7 +16,9 @@ npx --yes serve simuladores/ecmo-cardiohelp-hls
 ## Contenido
 
 - Circuito HLS con puntos interactivos
-- Consola con la foto del Cardiohelp y los valores de flujo, rpm, temperaturas, Hb, Hct y SvO₂
+- Consola con una pantalla por función: arranque, presiones, sangre, menú, terapia y batería
+- En la pantalla de presiones, flujo, rpm, Pven, Part, ΔP y SvO₂ cambian con el simulador
+- En la pantalla de sangre, temperaturas, Hb, Hct y SvO₂
 - Presiones Pven, Pint, Part y ΔP bajo la pantalla
 - Mezclador Sechrist para la FdO₂ y caudalímetros para el sweep
 - Procedimientos de montaje, consola, cebado, conexión y mando de emergencia

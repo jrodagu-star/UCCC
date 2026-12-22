@@ -9,6 +9,15 @@ const model = new EcmoModel();
 const heroModel = new EcmoModel();
 const heroFace = $('.console-face[data-face="hero"]');
 const deviceFace = $('.console-face[data-face="device"]');
+let screen = 'presiones';
+const SCREENS = {
+  arranque: ['assets/pantalla-arranque.jpg', 'Pantalla de arranque Maquet Getinge'],
+  presiones: ['assets/pantalla-presiones.jpg', 'Pantalla de inicio con flujo, rpm, Pven, Part, ΔP y SvO₂'],
+  sangre: ['assets/consola-cardiohelp.jpg', 'Pantalla de parámetros de la sangre'],
+  menu: ['assets/pantalla-menu.jpg', 'Menú de funciones del Cardiohelp'],
+  terapia: ['assets/pantalla-terapia.jpg', 'Selección del tipo de terapia'],
+  bateria: ['assets/pantalla-bateria.jpg', 'Estado de las baterías'],
+};
 
 const LPM_SCALE = [[10, 94], [8, 150], [6, 206], [4, 272], [2, 341], [0, 396]];
 const ML_SCALE = [[1000, 112], [800, 158], [600, 204], [400, 273], [200, 321], [100, 365], [0, 400]];
@@ -71,6 +80,43 @@ function paintFace(face, m) {
     alarm.classList.toggle('mid', m.alarm.level !== 'high');
   } else alarm.hidden = true;
 }
+function setScreen(name) {
+  if (!SCREENS[name]) return;
+  screen = name;
+  deviceFace.className = 'console-face screen-' + name;
+  const img = $('#deviceImg');
+  img.src = SCREENS[name][0];
+  img.alt = SCREENS[name][1];
+  $$('.screen-keys button').forEach(b => b.setAttribute('aria-pressed', b.dataset.screen === name));
+  paintDevice(model);
+  if (name === 'arranque') {
+    clearTimeout(setScreen.bootT);
+    setScreen.bootT = setTimeout(() => { if (screen === 'arranque') setScreen('presiones'); }, 1600);
+  }
+}
+function paintDevice(m) {
+  if (!deviceFace) return;
+  paintFace(deviceFace, m);
+  const set = (k, text, warn) => {
+    const el = deviceFace.querySelector(`[data-p="${k}"]`);
+    if (!el) return;
+    el.textContent = text;
+    el.classList.toggle('warn', !!warn);
+  };
+  set('flow', fmt1(m.flow), m.flow < 2);
+  set('rpm', String(Math.round(m.rpm)), m.rpm < 1500);
+  set('pven', String(Math.round(m.pven)), m.pven < -80);
+  set('part', String(Math.round(m.part)), m.part > 300);
+  set('dp', String(Math.round(m.dp)), m.dp > 50);
+  set('svo2', fmt1(m.svo2), m.svo2 < 65);
+  const alarm = deviceFace.querySelector('[data-p="alarm"]');
+  alarm.textContent = m.alarm ? m.alarm.title : 'Sin alarmas';
+  alarm.classList.toggle('on', !!m.alarm);
+  const pct = m.battery ? '64 %' : '100 %';
+  set('bat1', pct, m.battery);
+  set('bat2', m.battery ? '58 %' : '100 %', m.battery);
+  set('batsrc', m.battery ? 'En batería' : 'Conectado a red', m.battery);
+}
 function paintGas(m) {
   const low = Math.min(1, Math.max(0, m.sweep)) * 1000;
   $('#ballLow').style.top = (yOnScale(ML_SCALE, low) / FLOW_H * 100) + '%';
@@ -106,6 +152,20 @@ function placeConsole(where) {
   if (device.parentElement !== slot) slot.appendChild(device);
 }
 
+$$('.screen-keys button').forEach(b => b.onclick = () => setScreen(b.dataset.screen));
+deviceFace.addEventListener('click', (e) => {
+  const hot = e.target.closest('.hot');
+  if (!hot) return;
+  if (hot.dataset.screen) setScreen(hot.dataset.screen);
+  if (hot.dataset.go === 'pagina') setScreen(screen === 'sangre' ? 'presiones' : 'sangre');
+  if (hot.dataset.therapy === 'va' || hot.dataset.therapy === 'vv') {
+    const btn = $(`[data-mode="${hot.dataset.therapy}"]`);
+    if (btn) btn.click();
+    setScreen('presiones');
+  }
+  if (hot.dataset.therapy === 'otra') toast('Este simulador practica v-a ECLS y v-v ECLS');
+});
+
 $$('[data-mode]').forEach(b => b.onclick = () => {
   modePref = b.dataset.mode;
   $$('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x.dataset.mode === modePref));
@@ -136,7 +196,7 @@ function paintPatient() {
   setP('pint', m.pint, false);
   setP('part', m.part, m.part > 300);
   setP('dp', m.dp, m.dp > 50);
-  paintFace(deviceFace, m);
+  paintDevice(m);
   paintGas(m);
 }
 
@@ -311,6 +371,9 @@ function procAct(id) {
   proc.done[next] = true;
   if (st.alarm) proc.alarm = st.alarm;
   if (st.clearAlarm) proc.alarm = null;
+  if (st.a === 'inicializar') setScreen('arranque');
+  if (st.a === 'terapia') setScreen('terapia');
+  if (st.a === 'baterias') setScreen('bateria');
   procLog('good', stepLabel(st));
   flash('good');
   if (proc.done.every(Boolean)) procLog('good', 'Procedimiento docente completado.');
