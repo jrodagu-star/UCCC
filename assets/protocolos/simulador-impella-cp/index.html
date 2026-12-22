@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador Impella CP · Aprendizaje en UCI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 18h5l2-6 4 12 3-9 2 3h6" fill="none" stroke="#e2242a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><strong>Simulador Impella CP</strong><span>Aprendizaje para UCI</span></div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Secciones">
+    <button role="tab" data-tab="inicio" aria-selected="true">Inicio</button>
+    <button role="tab" data-tab="cateter">Catéter</button>
+    <button role="tab" data-tab="consola">Consola</button>
+    <button role="tab" data-tab="purga">Purga</button>
+    <button role="tab" data-tab="sim">Simulador</button>
+    <button role="tab" data-tab="manejo">Manejo clínico</button>
+    <button role="tab" data-tab="quiz">Autoevaluación</button>
+  </nav>
+  <div class="lang-sw" role="group" aria-label="Idioma de los menús de la consola">
+    <span>Menús consola</span>
+    <button type="button" data-lang="es" aria-pressed="true">ES</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main>
+<!-- INICIO -->
+<section class="panel active" id="tab-inicio">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Asistencia ventricular izquierda percutánea</p>
+      <h1>Aprende a manejar el Impella CP, de las piezas a las alarmas</h1>
+      <p class="lead">Recorre el catéter, la consola y el sistema de purga. Después, entrena con la pantalla principal: reconoce cada alarma, actúa sobre la consola y resuelve el problema.</p>
+      <div class="hero-cta">
+        <button class="btn primary" data-goto="sim">Abrir el simulador</button>
+        <button class="btn" data-goto="consola">Explorar la consola</button>
+      </div>
+    </div>
+    <div class="hero-screen"><canvas id="heroCanvas" aria-label="Pantalla de la consola en funcionamiento normal"></canvas></div>
+  </div>
+  <div class="cards4">
+    <button class="card nav" data-goto="cateter"><span class="num">01</span><h3>Catéter</h3><p>Pigtail, entrada, cánula, sensor, salida, motor y conexiones proximales.</p></button>
+    <button class="card nav" data-goto="consola"><span class="num">02</span><h3>Consola</h3><p>Teclas de función, rueda selectora, casete, disco de purga y menús.</p></button>
+    <button class="card nav" data-goto="purga"><span class="num">03</span><h3>Purga</h3><p>Soluciones, rangos de presión y flujo, alarmas y dosis de heparina.</p></button>
+    <button class="card nav" data-goto="sim"><span class="num">04</span><h3>Simulador</h3><p>18 escenarios: posición, succión, purga, ajuste de la señal de VI, PCR y batería.</p></button>
+  </div>
+  <p class="disclaimer">Material docente elaborado a partir de la documentación del curso. Los valores y las curvas son simulaciones aproximadas y no sustituyen las instrucciones de uso del fabricante ni el protocolo de la unidad.</p>
+</section>
+
+<!-- CATÉTER -->
+<section class="panel" id="tab-cateter">
+  <div class="section-head"><h2>Partes del catéter Impella CP</h2><p>Toca cada punto numerado para ver su función: a la izquierda, la sección distal (dentro del paciente); a la derecha, el catéter y sus conexiones proximales.</p></div>
+  <div class="cat-layout">
+    <div class="cat-imgs">
+      <figure class="hs-fig" id="catDistal"><div class="hs-img"><img src="assets/partes-de-la-seccion-distal-del-impella.png" alt="Sección distal del Impella: pigtail, zona de entrada, marcador radiopaco, luz EasyGuide, sensor de fibra óptica, cánula, zona de salida y carcasa del motor"></div><figcaption>Sección distal (dentro del paciente)</figcaption></figure>
+      <figure class="hs-fig" id="catProx"><div class="hs-img"><img src="assets/cateter-conexiones-proximales.png" alt="Catéter y conexiones proximales: cuerpo del catéter, brazo rojo de presión, unidad de recolocación, conector rojo, brazo transparente, filtro y reservorio"></div><figcaption>Catéter y conexiones proximales (fuera del paciente)</figcaption></figure>
+    </div>
+    <aside class="info-card" id="catInfo"><p class="eyebrow">Selecciona una parte</p><h3>Esquema del catéter</h3><p>La sangre entra por la zona de entrada (en el VI), atraviesa la cánula y sale por la zona de salida a la aorta ascendente, impulsada por el motor.</p></aside>
+  </div>
+  <div class="cat-anat">
+    <div class="anat-card">
+      <h3>Posición correcta</h3>
+      <svg class="anat" data-anat="ok" viewBox="0 0 300 320"></svg>
+      <p>Entrada ≈3,5 cm por debajo del anillo aórtico; salida en aorta ascendente; pigtail en el ápex sin contactar con la pared.</p>
+      <figure class="eco-fig" data-zoom><img src="assets/eco-posicion-correcta.jpg" alt="Ecocardiografía: posición correcta del Impella" loading="lazy"><figcaption>Ecocardiografía · eje largo paraesternal</figcaption></figure>
+    </div>
+    <div class="anat-card">
+      <h3>Demasiado profundo</h3>
+      <svg class="anat" data-anat="deep" viewBox="0 0 300 320"></svg>
+      <p>La salida queda en el VI: señal aórtica ventricular, flujo de salida bloqueado o succión por contacto con la pared.</p>
+      <figure class="eco-fig" data-zoom><img src="assets/eco-demasiado-introducido-vi.jpg" alt="Ecocardiografía: Impella demasiado introducido en el VI" loading="lazy"><figcaption>Ecocardiografía · eje largo paraesternal</figcaption></figure>
+    </div>
+    <div class="anat-card">
+      <h3>En aorta</h3>
+      <svg class="anat" data-anat="aorta" viewBox="0 0 300 320"></svg>
+      <p>La entrada queda por encima de la válvula: recircula sangre aórtica, curvas Ao y VI idénticas.</p>
+      <figure class="eco-fig" data-zoom><img src="assets/eco-demasiado-fuera-aorta.jpg" alt="Ecocardiografía: Impella demasiado fuera, en aorta" loading="lazy"><figcaption>Ecocardiografía · eje largo paraesternal</figcaption></figure>
+    </div>
+  </div>
+  <div class="gallery two">
+    <figure><img src="assets/diagrama-sistema-completo.png" alt="Diagrama del sistema completo: solución de glucosa, controlador Impella, casete de purga, cable conector y catéter Impella" loading="lazy"><figcaption><strong>Sistema completo</strong> · bolsa de glucosa (D5W) → casete de purga en la consola → línea de purga conectada directamente al catéter; el cable conector une la consola con el catéter.</figcaption></figure>
+    <figure><img src="assets/casete-sistema-purga.png" alt="Casete del sistema de purga con su tubuladura, sensor de presión y luer amarillo" loading="lazy"><figcaption><strong>Casete del sistema de purga</strong> · se monta en el compartimento de purga de la consola; incluye la tubuladura hacia la bolsa, el sensor de presión de purga y el luer amarillo que conecta con el catéter.</figcaption></figure>
+  </div>
+</section>
+
+<!-- CONSOLA -->
+<section class="panel" id="tab-consola">
+  <div class="section-head"><h2>Consola Automated Impella Controller</h2><p>Toca cualquier parte para saber qué es. Las teclas de función y la rueda funcionan: abre FLOW CONTROL, gira la rueda y púlsala para cambiar el nivel P.</p></div>
+  <div class="console-layout">
+    <div class="console-slot" id="slotConsola"></div>
+    <aside class="info-card" id="conInfo"><p class="eyebrow">Explorar</p><h3>Consola</h3><p>Pantalla con cinco teclas de función y rueda selectora. Pulsa el botón del borde lateral izquierdo para abrir la puerta y ver el casete y el disco de purga. A la derecha, levanta la pestaña para conectar el catéter.</p>
+      <ol class="part-list" id="conList"></ol>
+    </aside>
+  </div>
+  <div class="gallery">
+    <figure><img src="assets/partes-de-la-consola.png" alt="Partes de la consola" loading="lazy"><figcaption>Partes de la consola (material del curso)</figcaption></figure>
+    <figure><img src="assets/pantalla-normal-de-la-consola.png" alt="Pantalla normal de la consola" loading="lazy"><figcaption>Pantalla principal normal</figcaption></figure>
+    <figure><img src="assets/sensor-de-presion-de-purga.png" alt="Sensor de presión de purga" loading="lazy"><figcaption>Disco con el sensor de presión de purga</figcaption></figure>
+  </div>
+  <div class="screen-legend">
+    <h3>Cómo leer la pantalla principal</h3>
+    <div class="legend-grid">
+      <div><span class="sw red"></span><strong>Placement Signals</strong><p>Curva roja = presión aórtica medida en la salida. Curva blanca = presión del VI calculada (visible desde P-4). Valores sistólica/diastólica y (media).</p></div>
+      <div><span class="sw green"></span><strong>Motor Current</strong><p>Corriente del motor (mA). Es pulsátil cuando la entrada y la salida están en cavidades distintas; plana si ambas están en la misma.</p></div>
+      <div><span class="sw white"></span><strong>Impella Flow</strong><p>Flujo de la bomba (L/min) con máximo y mínimo. El ventilador gira según la velocidad.</p></div>
+      <div><span class="sw grey"></span><strong>Purge System</strong><p>Flujo (2–30 mL/h) y presión (300–1100 mmHg) de purga. Se muestran en amarillo fuera de rango.</p></div>
+      <div><span class="sw blue"></span><strong>Cardiac Output / CPO</strong><p>Cálculo SmartAssist del gasto cardiaco total y de la potencia cardiaca. "--" si la posición no es válida.</p></div>
+      <div><span class="sw amber"></span><strong>Banner de alarma</strong><p>Arriba: rojo (alta prioridad), amarillo (media) o blanco (aviso), con las instrucciones paso a paso.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PURGA -->
+<section class="panel" id="tab-purga">
+  <div class="section-head"><h2>Sistema de purga</h2><p>El líquido de purga circula hacia el motor en sentido contrario a la sangre: lubrica, refrigera e impide que la sangre entre en el motor. Nunca debe interrumpirse.</p></div>
+
+  <div class="gallery purge-overview">
+    <figure><img src="assets/sistema-purga-casete.png" alt="Sistema de purga con el casete" loading="lazy"><figcaption><strong>Sistema de purga con casete</strong> · visión general del circuito de purga</figcaption></figure>
+    <figure><img src="assets/diagrama-de-sistema-purga.png" alt="Esquema general: bolsa de glucosado, casete en la consola, cable conector y línea de purga al catéter" loading="lazy"><figcaption><strong>Esquema general</strong> · bolsa → casete (consola) → línea de purga conectada directamente al catéter</figcaption></figure>
+    <figure><img src="assets/purga-impella.png" alt="Catéter Impella CP con la parte del sistema de purga: brazo lateral, filtro, reservorio y luer amarillo" loading="lazy"><figcaption><strong>Sistema de purga en el Impella</strong> · brazo lateral, filtro, reservorio y luer amarillo del catéter</figcaption></figure>
+  </div>
+
+  <h3 class="sub-h">Recorrido del líquido de purga</h3>
+  <p class="muted small">Selecciona cada parte para ver su imagen ampliada y su función.</p>
+  <div class="pchain" role="tablist" aria-label="Recorrido del líquido de purga">
+    <button type="button" role="tab" class="pnode" data-part="bolsa" aria-selected="true"><img src="assets/bolsa-de-purga.png" alt=""><span class="pcap"><strong>Bolsa de purga</strong><span>SG5 % 500 mL + heparina o bicarbonato</span></span></button>
+    <span class="parrow" aria-hidden="true">→</span>
+    <button type="button" role="tab" class="pnode" data-part="casete" aria-selected="false"><img src="assets/casete.png" alt=""><span class="pcap"><strong>Casete de purga</strong><span>bomba: 2–30 mL/h · cambiar cada 96 h</span></span></button>
+    <span class="parrow" aria-hidden="true">→</span>
+    <button type="button" role="tab" class="pnode" data-part="disco" aria-selected="false"><img src="assets/sensor-presion-purga.png" alt=""><span class="pcap"><strong>Disco de purga</strong><span>sensor de presión 300–1100 mmHg</span></span></button>
+    <span class="parrow" aria-hidden="true">→</span>
+    <button type="button" role="tab" class="pnode" data-part="reservorio" aria-selected="false"><img src="assets/reservorio-partes.png" alt=""><span class="pcap"><strong>Luer amarillo · reservorio</strong><span>filtro, reservorio, válvula check y brazo lateral</span></span></button>
+    <span class="parrow" aria-hidden="true">→</span>
+    <button type="button" role="tab" class="pnode" data-part="motor" aria-selected="false"><img src="assets/motor-impella.png" alt=""><span class="pcap"><strong>Motor del Impella</strong><span>purga → motor → sale a la sangre</span></span></button>
+  </div>
+  <div class="res-zoom" id="partDetail" role="tabpanel" aria-live="polite"></div>
+
+  <div class="grid3">
+    <div class="card"><h3>Soluciones</h3>
+      <ul class="tight">
+        <li><strong>Heparina:</strong> 25.000 UI + 500 mL SG5 % = 50 UI/mL</li>
+        <li><strong>Bicarbonato:</strong> 1/6 M, 25 mEq/L en SG5 % (12,5 mL/500 mL)</li>
+        <li><strong>Solo glucosado:</strong> el suero fisiológico cristaliza en el motor y lo daña</li>
+        <li>Se puede usar glucosado del 5 % al 20 %: cambia la viscosidad y la velocidad del sistema</li>
+        <li>Documentar en la bolsa dosis y composición</li>
+      </ul></div>
+    <div class="card"><h3>Control de presión del casete</h3>
+      <img class="card-img" src="assets/casete.png" alt="Casete de purga">
+      <ul class="tight">
+        <li>La consola ajusta el flujo entre <strong>2 y 30 mL/h</strong></li>
+        <li>para mantener una presión de <strong>300–1100 mmHg</strong></li>
+        <li>El casete de purga se cambia <strong>cada 96 h</strong></li>
+        <li>Dosis de heparina = flujo (mL/h) × concentración (UI/mL)</li>
+      </ul></div>
+    <div class="card"><h3>Anticoagulación</h3>
+      <ul class="tight">
+        <li>Implante: ACT &gt; 250 s</li>
+        <li>Mantenimiento: ACT 160–180 s o TTPa 1,5–2</li>
+        <li>Controles cada 2–4 h; si estable, cada 6–8 h</li>
+        <li>En pacientes de 80 kg, la purga sola puede llevar el ACT a 160–180 s</li>
+        <li>Si ACT &gt; 180 s: heparina 12,5 UI/mL (6.250 UI/500 mL)</li>
+      </ul></div>
+  </div>
+
+  <div class="bag-sim">
+    <p class="eyebrow">Procedimientos de mantenimiento del sistema de purga</p>
+    <div class="subtabs proc-switch" role="tablist" aria-label="Procedimientos de mantenimiento de la purga">
+      <button type="button" role="tab" data-pmode="bag" aria-selected="true"><span class="num">1</span>Cambio de bolsa de purga</button>
+      <button type="button" role="tab" data-pmode="deair" aria-selected="false"><span class="num">2</span>De-Air del sistema de purga</button>
+    </div>
+    <div class="bag-head">
+      <div data-pm="bag"><p class="eyebrow">Simulador</p><h3>Cambio de la bolsa de purga</h3>
+        <p class="muted">Todo se hace en la consola: PURGE MENU → «Cambiar bolsa de fluido de purga» y aparecen, por orden, las pantallas reales del procedimiento. Usa las teclas que quedan junto a cada etiqueta (START, NEXT, EDIT, ▲ ▼, SELECT, DONE, SKIP PRIME) y toca los luer de la imagen o pulsa la rueda para desconectar y conectar. Procedimiento basado en el vídeo <a href="https://www.youtube.com/watch?v=TgleQ0Iv4UQ" target="_blank" rel="noopener">How to change the Impella purge fluid bag (Cicudevices)</a>.</p></div>
+      <div data-pm="deair" hidden><p class="eyebrow">Simulador</p><h3>De-Air: eliminar el aire del sistema de purga</h3>
+        <p class="muted">Es un procedimiento distinto del cambio de bolsa: no se cambia la bolsa ni los datos del líquido, solo se expulsa el aire del tubo de purga. Se hace en la consola: PURGE MENU → «De-Air del sistema de purga» y aparecen las pantallas reales del procedimiento. Usa las teclas junto a cada etiqueta (START, NEXT, BACK, DONE, CANCEL), toca los luer de la imagen o pulsa la rueda para desconectar y conectar, y mira la vista junto a la cama para decidir si queda aire. Basado en el vídeo <a href="https://www.youtube.com/watch?v=grzfa6fPZZU" target="_blank" rel="noopener">De-Airing the Impella Purge System (Johnson &amp; Johnson MedTech)</a> y en las <a href="https://content.heartrecovery.com/hubfs/IFU/EU/0042-9025%20rD%20AIC%20Package%20Insert%20IFU.pdf" target="_blank" rel="noopener">instrucciones de uso del Automated Impella Controller</a>.</p></div>
+      <div class="bag-cases" role="group" aria-label="Caso" data-pm="bag">
+        <button class="btn sm on" data-case="A" type="button">Caso A · misma composición</button>
+        <button class="btn sm" data-case="B" type="button">Caso B · ACT 195 s, cambio a 12,5 UI/mL</button>
+        <button class="btn sm" id="bagReset" type="button">Reiniciar</button>
+      </div>
+      <div class="bag-cases" role="group" aria-label="Caso De-Air" data-pm="deair" hidden>
+        <button class="btn sm on" data-dcase="A" type="button">Caso A · aire tras un traslado</button>
+        <button class="btn sm" data-dcase="B" type="button">Caso B · mucho aire, hay que repetir</button>
+        <button class="btn sm" id="dairReset" type="button">Reiniciar</button>
+      </div>
+    </div>
+    <div class="bag-grid">
+      <div class="console-slot" id="slotPurga"></div>
+      <aside class="bag-side">
+        <div class="order-card"><p class="eyebrow" id="orderEyebrow">Orden médica · bolsa nueva</p><p id="bagOrder"></p></div>
+        <div class="dv-card" id="dvPurga" data-pm="deair" hidden></div>
+        <div class="steps-card"><h4>Pasos</h4><ol id="bagSteps"></ol></div>
+        <div class="log-card"><h4>Registro</h4><ul id="bagLog"></ul></div>
+      </aside>
+    </div>
+    <div class="post-card" data-pm="deair" hidden>
+      <h4>De-Air: cuándo hacerlo y en qué se diferencia del cambio de bolsa</h4>
+      <div class="post-grid three">
+        <div><p class="eyebrow">Cuándo</p><ul class="tight"><li>Alarma roja «Air in Purge System»: la consola detecta aire en el tubo y detiene la purga (flujo 0 mL/h, presión que cae).</li><li>Aire visible en el tubo de purga tras un traslado, un cambio de bolsa o de casete.</li><li>Antes, comprobar que la bolsa no está vacía ni invertida y que la línea no está acodada.</li></ul></div>
+        <div><p class="eyebrow">Diferencias con el cambio de bolsa</p><ul class="tight"><li>No se cambia la bolsa ni se editan los datos del líquido; no hay «Priming Impella».</li><li>La consola impulsa líquido con el luer amarillo abierto para expulsar el aire («De-Airing Purge System»).</li><li>En «Confirm air is removed» hay que mirar el tubo: BACK repite el ciclo si quedan burbujas; NEXT solo si no hay aire.</li><li>Luer siempre a mano y sin pinza; conexión amarillo con amarillo húmedo-húmedo y el menor tiempo posible desconectado.</li></ul></div>
+        <div><p class="eyebrow">Al terminar</p><p>La alarma desaparece, la purga se reanuda y la presión y el flujo de purga vuelven a su rango en Purge System. Prevención: bolsa siempre vertical y con volumen suficiente, sobre todo en los traslados.</p></div>
+      </div>
+    </div>
+    <div class="post-card" data-pm="bag">
+      <h4>Qué se ve al terminar el cambio de bolsa</h4>
+      <div class="post-grid">
+        <div><p class="eyebrow">Pantalla principal · Purge System</p><p>Justo después de pulsar DONE, la presión de purga aparece alta (en torno a 900–1.000 mmHg) y el flujo de purga no se muestra («-- ml/hr»). Es normal: corresponde al bolo que la consola administra durante el procedimiento para rellenar el reservorio elastomérico. A los pocos segundos la presión vuelve a su rango y el flujo reaparece con su valor habitual. No es un acodamiento ni requiere actuar.</p></div>
+        <div><p class="eyebrow">Tendencias de purga (DISPLAY)</p><p>El cambio deja un patrón característico en la tendencia de 12 h: en el flujo, una caída brusca casi a 0 con un pequeño rebote por encima de la línea basal; en la presión, un pico estrecho y alto sobre el trazado habitual en dientes de sierra. Reconocerlo evita confundirlo con una oclusión o una fuga de la purga.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="purge-lab">
+    <div class="lab-col">
+      <h3>Laboratorio de purga</h3>
+      <p class="muted">Mueve los controles y observa la interpretación de la consola.</p>
+      <label class="field">Presión de purga <output id="ppOut">500 mmHg</output><input type="range" id="ppIn" min="150" max="1400" step="10" value="500"></label>
+      <label class="field">Flujo de purga <output id="pfOut">11 mL/h</output><input type="range" id="pfIn" min="0.5" max="30" step="0.5" value="11"></label>
+      <div class="status-box" id="purgeStatus"></div>
+    </div>
+    <div class="lab-col">
+      <h3>Calculadora de heparina en purga</h3>
+      <label class="field">Concentración
+        <select id="hcConc"><option value="50">50 UI/mL (25.000 UI/500 mL)</option><option value="25">25 UI/mL (12.500 UI/500 mL)</option><option value="12.5">12,5 UI/mL (6.250 UI/500 mL)</option><option value="0">Bicarbonato 25 mEq/L (sin heparina)</option></select></label>
+      <label class="field">Flujo de purga (mL/h)<input type="number" id="hcFlow" value="11" min="0" max="30" step="0.1"></label>
+      <label class="field">Peso (kg)<input type="number" id="hcKg" value="80" min="30" max="200" step="1"></label>
+      <div class="calc-out" id="hcOut"></div>
+    </div>
+  </div>
+
+  <h3 class="sub-h">Alarmas de purga</h3>
+  <div class="grid3 alarms">
+    <div class="card alarm-card yellow"><h3>Presión &gt; 1100 mmHg y flujo &lt; 2 mL/h</h3>
+      <ol class="tight"><li>Buscar acodamientos en el sistema; recolocar o cargar el casete de purga o el sistema</li><li>Líquido de purga demasiado concentrado</li><li>Problema del motor: avisar al centro de soporte</li></ol></div>
+    <div class="card alarm-card yellow"><h3>Presión &lt; 300 mmHg y flujo &gt; 30 mL/h</h3>
+      <ol class="tight"><li>Buscar fugas en el sistema de purga; cambiar el casete</li><li>Concentración del líquido de purga muy baja</li><li>Problema del motor</li></ol></div>
+    <div class="card alarm-card white"><h3>Volumen de purga bajo</h3>
+      <ol class="tight"><li>Queda poco suero de purga (≤ 30 mL estimados) y hay que cambiar la bolsa</li><li>MENU/PURGE MENU → Purga → Cambiar bolsa de fluido de purga</li><li>Seguir los pasos de la consola (simulador de arriba)</li></ol></div>
+  </div>
+</section>
+
+<!-- SIMULADOR -->
+<section class="panel" id="tab-sim">
+  <div class="sim-layout">
+    <aside class="scen-list" id="scenList" aria-label="Escenarios"></aside>
+    <div class="sim-center">
+      <div class="console-slot" id="slotSim"></div>
+      <div class="p-shortcut">
+        <span>Nivel P rápido</span>
+        <button class="btn sm" id="pDown" aria-label="Bajar nivel P">−</button>
+        <output id="pNow">P-8</output>
+        <button class="btn sm" id="pUp" aria-label="Subir nivel P">+</button>
+        <span class="muted small">o usa FLOW CONTROL y la rueda, como en la consola real</span>
+      </div>
+      <div class="sim-under">
+        <div class="actions-card"><h4>Acciones a pie de cama</h4><div id="actionGrid"></div></div>
+        <div class="log-card"><h4>Registro</h4><ul id="log"></ul></div>
+      </div>
+    </div>
+    <aside class="sim-side">
+      <div class="case-card">
+        <p class="eyebrow" id="scCat">Funcionamiento normal</p>
+        <h3 id="scName">Pantalla normal</h3>
+        <p id="scVignette"></p>
+        <div class="case-tools">
+          <label class="toggle"><input type="checkbox" id="showSteps" checked> Mostrar pasos</label>
+          <label class="toggle"><input type="checkbox" id="soundOn"> Sonido de alarma</label>
+          <button class="btn sm" id="realBtn">Ver captura real</button>
+          <button class="btn sm" id="restartBtn">Reiniciar</button>
+        </div>
+      </div>
+      <div class="steps-card" id="stepsCard"><h4>Pasos</h4><ol id="stepsList"></ol></div>
+      <div class="anat-mini"><svg id="anatSim" class="anat" viewBox="0 0 300 320" aria-label="Posición anatómica del catéter"></svg></div>
+      <div class="dv-card" id="dvSim" hidden></div>
+      <div class="eco-card" id="ecoCard" hidden><h4>Ecocardiografía</h4><figure class="eco-fig" data-zoom><img id="ecoImg" src="" alt=""><figcaption id="ecoCap"></figcaption></figure></div>
+      <div class="explain-card" id="explain" hidden></div>
+    </aside>
+  </div>
+</section>
+
+<!-- MANEJO -->
+<section class="panel" id="tab-manejo">
+  <div class="section-head"><h2>Manejo clínico</h2><p>Resumen operativo según la documentación del curso, en tres apartados.</p></div>
+  <div class="subtabs" role="tablist" aria-label="Apartados de manejo clínico">
+    <button role="tab" aria-selected="true" data-sub="sistema" type="button"><span class="num">1</span>Manejo del sistema</button>
+    <button role="tab" aria-selected="false" data-sub="enfermeria" type="button"><span class="num">2</span>Cuidados de enfermería</button>
+    <button role="tab" aria-selected="false" data-sub="weaning" type="button"><span class="num">3</span>Weaning y retirada</button>
+  </div>
+
+  <div class="subpanel active" id="sub-sistema" role="tabpanel">
+    <div class="grid2">
+      <div class="card"><h3>Manejo hemodinámico</h3><ul class="tight"><li>PAM objetivo 70–80 mmHg</li><li>PAM &gt; 90: vasodilatadores; PAM baja: vasoconstrictores</li><li>Reducir el consumo de O₂ evitando inotrópicos</li><li>SmartAssist calcula flujo, GC, CPO y PTDVI</li></ul></div>
+      <div class="card"><h3>Antes del implante</h3><ul class="tight"><li>Arteria femoral &gt; 4,6 mm</li><li>Si la arteria es tortuosa: introductor de 25 cm (el normal mide 13 cm)</li><li>ACT &gt; 250 s antes de insertar</li><li>Introductor pelable 14F → 9F</li></ul></div>
+    </div>
+  <div class="ptable-wrap">
+    <div>
+      <h3>Nivel P y flujo esperado</h3>
+      <p class="muted">A mayor nivel P, más potencia y más riesgo de hemólisis y succión. Lo habitual: P-4 a P-8 (2–3,4 L/min).</p>
+      <label class="field">Nivel P <output id="plOut">P-6</output><input type="range" id="plIn" min="0" max="9" value="6"></label>
+      <div class="pflow" id="pflow"></div>
+    </div>
+    <table class="ptable" id="ptable"><thead><tr><th>Nivel P</th><th>Flujo Impella CP (L/min)</th></tr></thead><tbody></tbody></table>
+  </div>
+    <div class="grid2">
+      <div class="card"><h3>Modo AUTO</h3><ul class="tight"><li>Se usa cuando se realiza algún procedimiento con el paciente</li><li>Ajusta automáticamente el nivel P para evitar que se produzcan fenómenos de succión</li><li>Dura 3 h; después hay que fijar un nivel P (la consola lo pide)</li></ul><h3>Niveles P bajos</h3><ul class="tight"><li>La curva del VI aparece a partir de P-4</li><li>Por debajo de P-2 puede haber flujo retrógrado: no mantenerlo mucho tiempo, solo para retirarlo</li><li>P-0 solo cuando el catéter ya está en la aorta</li></ul></div>
+      <div class="card"><h3>Situaciones especiales</h3>
+      <h4>Parada cardiaca</h4><ul class="tight"><li>Reducir a P-2</li><li>Iniciar la reanimación; se puede desfibrilar sin problema</li></ul>
+      <h4>Cirugía cardiaca</h4><ul class="tight"><li>Si no da soporte: retirarlo a la aorta y mantenerlo en P-1</li><li>Si se mantiene: bajar el flujo para evitar alarmas de succión</li><li>Modo quirúrgico: puede quedar en P-0, pero la purga debe mantenerse</li></ul>
+    </div>
+    </div>
+  </div>
+
+  <div class="subpanel" id="sub-enfermeria" role="tabpanel" hidden>
+    <div class="grid2 one">
+      <div class="card"><h3>Cuidados generales</h3>
+      <ul class="checklist" id="careList"></ul></div>
+    </div>
+  <div class="card nurse-card">
+    <h3>Cuidados del catéter por enfermería</h3>
+    <p class="muted">Cuatro puntos que hay que revisar en cada turno y tras cada movilización del paciente.</p>
+    <div class="nurse-grid">
+      <figure class="nurse-fig" data-zoom><span class="nurse-tag">1 · Posición a 30º</span><img src="assets/enf-introductor-30-grados.png" alt="Introductor entrando en la piel con un ángulo de unos 30 grados" loading="lazy"><figcaption><strong>Introductor a unos 30º respecto a la piel.</strong> Mantener el ángulo de entrada con almohadillado debajo del conector, sin acodar el catéter ni traccionar del punto de punción. Cabecero a 30º como máximo y pierna canulada extendida.</figcaption></figure>
+      <figure class="nurse-fig" data-zoom><span class="nurse-tag">2 · Marcado de distancia</span><img src="assets/enf-marcado-distancia.png" alt="Apósito del introductor con la distancia del catéter anotada en centímetros" loading="lazy"><figcaption><strong>Anotar en el apósito la marca en cm</strong> del catéter a la salida de la unidad de recolocación (en el ejemplo, 87,5 cm). Registrarla en la gráfica y comprobarla en cada turno: si cambia, sospechar desplazamiento y confirmar con eco.</figcaption></figure>
+      <figure class="nurse-fig" data-zoom><span class="nurse-tag">3 · Seguro del cierre</span><img src="assets/enf-cierre-twist-lock.png" alt="Cierre de rosca twist-lock de la unidad de recolocación del catéter" loading="lazy"><figcaption><strong>Cierre twist-lock bloqueado.</strong> Girar el cierre de la unidad de recolocación hasta que quede apretado para que el catéter no se deslice. Comprobarlo tras cada manipulación o recolocación.</figcaption></figure>
+      <figure class="nurse-fig" data-zoom><span class="nurse-tag">4 · Puntos de apoyo</span><img src="assets/enf-puntos-apoyo.png" alt="Catéter y conector rojo fijados sobre la pierna con almohadillado" loading="lazy"><figcaption><strong>Fijar el catéter sobre la pierna</strong> con apósitos y almohadillado bajo el conector rojo, el brazo lateral y las llaves, para que no apoyen directamente sobre la piel. Revisar zonas de presión y lesiones cutáneas en cada cambio postural.</figcaption></figure>
+    </div>
+  </div>
+    <div class="grid2 one">
+      <div class="card"><h3>Complicaciones</h3><ul class="tight">
+      <li><strong>Sangrado:</strong> punto de punción y sistémico</li>
+      <li><strong>Hemólisis:</strong> orina roja; pedir hemólisis en sangre</li>
+      <li><strong>Isquemia de la extremidad:</strong> pulsos, color y temperatura</li>
+      <li><strong>Desplazamiento:</strong> ante una alarma de posición, P-2 y ecocardiografía</li>
+      <li><strong>Succión:</strong> bajar 1–2 niveles P, comprobar PVC y VD</li>
+      <li><strong>Arritmias e infecciones</strong></li></ul>
+      <div class="gallery comp-gallery">
+        <figure><img src="assets/complicacion-sangrado.png" alt="Sangrado en el punto de punción femoral del Impella" loading="lazy"><figcaption><strong>Sangrado</strong> · punto de punción femoral. Vigilar apósito, hematoma y hemoglobina; revisar anticoagulación (ACT/TTPa).</figcaption></figure>
+        <figure><img src="assets/complicacion-isquemia-pierna.png" alt="Isquemia de la pierna: pie con livideces y necrosis distal de los dedos" loading="lazy"><figcaption><strong>Isquemia de la pierna</strong> · livideces y necrosis distal. Vigilar pulsos, color, temperatura y relleno capilar de la extremidad canulada.</figcaption></figure>
+        <figure><img src="assets/complicacion-hemolisis-orina.png" alt="Hemólisis: orina roja en la bolsa de diuresis" loading="lazy"><figcaption><strong>Hemólisis</strong> · orina roja (hemoglobinuria). Pedir hemoglobina libre en plasma y LDH; descartar malposición y succión.</figcaption></figure>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="subpanel" id="sub-weaning" role="tabpanel" hidden>
+    <div class="grid2">
+      <div class="card"><h3>Weaning por flujo</h3><ol class="wean">
+      <li><strong>Disminuir el flujo 0,5 L/min</strong><span>Descensos progresivos con vigilancia hemodinámica</span></li>
+      <li><strong>Mantener a 1 L/min</strong><span>Hasta comprobar estabilidad</span></li>
+      <li><strong>Bajar a 0,5 L/min</strong><span>Sacar el catéter del ventrículo a la aorta</span></li>
+      <li><strong>Reducir el flujo a 0</strong><span>Solo con el catéter ya en la aorta</span></li>
+      <li><strong>ACT &lt; 150 s: explantar</strong><span>Retirar el Impella y comprimir</span></li>
+    </ol></div>
+      <div class="card"><h3>Retirada por nivel P</h3><ol class="wean" id="wean">
+      <li><strong>Reducir a P-2</strong><span>Descenso progresivo con vigilancia hemodinámica</span></li>
+      <li><strong>Reducir a P-1</strong><span>Comprobar tolerancia</span></li>
+      <li><strong>Esperar ACT &lt; 150 s</strong><span>Antes de retirar el catéter</span></li>
+      <li><strong>P-0 y retirar</strong><span>Compresión y control del punto de punción</span></li>
+    </ol></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="panel" id="tab-quiz">
+  <div class="section-head"><h2>Autoevaluación</h2><p>Elige una temática y responde 10–12 preguntas: alarmas, funcionamiento general, pantallas, partes del equipo, alarmas de posición o todo mezclado.</p></div>
+  <div class="quiz" id="quiz"></div>
+</section>
+</main>
+
+<!-- Plantilla de la consola (se mueve entre pestañas) -->
+<template id="aicTpl">
+  <div class="aic" id="aic">
+    <button class="aic-sidebtn" data-part="doorbtn" type="button" aria-label="Botón lateral: abrir o cerrar la puerta de purga" title="Abrir / cerrar puerta de purga"><span></span></button>
+    <div class="aic-main">
+      <div class="aic-bezel" data-part="screen">
+        <div class="aic-screenwrap">
+          <div class="aic-screen"><canvas id="scr" aria-label="Pantalla de la consola Impella"></canvas></div>
+          <div class="aic-soft" data-part="softkeys">
+            <button class="soft" data-soft="mute" data-part="mute" style="top:16.4%" aria-label="Mute alarm"></button>
+            <button class="soft" data-soft="flow" data-part="flow" style="top:32%" aria-label="Flow control"></button>
+            <button class="soft" data-soft="display" data-part="display" style="top:50%" aria-label="Display"></button>
+            <button class="soft" data-soft="purge" data-part="purgemenu" style="top:65.2%" aria-label="Purge menu"></button>
+            <button class="soft" data-soft="menu" data-part="menu" style="top:84%" aria-label="Menu"></button>
+          </div>
+        </div>
+        <div class="bezel-logo"><span class="ab-mark">∞</span>ABIOMED</div>
+      </div>
+      <div class="aic-bay">
+        <div class="bay-inner">
+          <svg class="bay-tube" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 92 H40" stroke="#e8eef3" stroke-width="7" fill="none"/>
+            <path d="M440 92 H560 C600 92 600 92 640 92 H1000" stroke="#e8eef3" stroke-width="7" fill="none"/>
+            <path d="M440 92 H1000" stroke="#ffd98a" stroke-width="2" fill="none" opacity=".55"/>
+          </svg>
+          <div class="cassette" data-part="cassette"><i>→</i><b><span class="ab-mark">∞</span>ABIOMED</b><i>→</i></div>
+          <div class="disc" data-part="disc"><span></span></div>
+          <div class="bay-label">PURGE CASSETTE · DISC</div>
+        </div>
+        <div class="door" data-part="door">
+          <div class="door-face door-front"><span class="door-line"></span><span class="door-line b"></span><span class="door-grip"></span></div>
+          <div class="door-face door-back">
+            <div class="qg">
+              <svg viewBox="0 0 300 60" aria-hidden="true"><rect x="8" y="22" width="80" height="18" rx="4" fill="none" stroke="#2c5c8a" stroke-width="2"/><path d="M88 31 H150" stroke="#555" stroke-width="2"/><ellipse cx="170" cy="31" rx="18" ry="11" fill="none" stroke="#555" stroke-width="2"/><path d="M188 31 H290" stroke="#555" stroke-width="2"/><path d="M30 31 h30 m-6 -5 l6 5 l-6 5" stroke="#2c5c8a" stroke-width="2" fill="none"/></svg>
+              <p><strong>Guía rápida</strong> · 1 Insertar casete · 2 Encajar disco · 3 Cerrar puerta</p>
+            </div>
+            <div class="hotline">24-Hour Emergency Hotline</div>
+          </div>
+        </div>
+      </div>
+      <div class="aic-shelf"></div>
+    </div>
+    <div class="aic-right">
+      <div class="aic-title">Impella<sup>®</sup> Controller</div>
+      <div class="aic-power" data-part="power"><span class="led"></span></div>
+      <div class="knob-wrap" data-part="knob">
+        <span class="knob-ring" aria-hidden="true"></span>
+        <button class="knob" id="knob" aria-label="Pulsar rueda selectora"><span class="knob-grip"></span></button>
+        <div class="knob-arrows"><button class="knob-arrow l" data-knob="-1" aria-label="Girar rueda a la izquierda">‹</button><button class="knob-arrow r" data-knob="1" aria-label="Girar rueda a la derecha">›</button></div>
+      </div>
+      <div class="conn" data-part="catplug">
+        <div class="conn-port"><span></span></div>
+        <div class="conn-plug" aria-hidden="true"><span class="cable"></span></div>
+        <button class="conn-flap" data-part="flap" type="button" aria-label="Tapa del conector del catéter"><span></span></button>
+      </div>
+    </div>
+    <div class="hotspots" aria-hidden="true"></div>
+  </div>
+</template>
+
+<div class="modal" id="modal" hidden><div class="modal-box"><button class="modal-x" id="modalX" aria-label="Cerrar">×</button><div id="modalBody"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/app.js"></script>
+<script data-pplx-inline-edit>
+(function () {
+  if (window === window.top) return;
+
+  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://perplexity.localhost","http://localhost:1420","http://127.0.0.1:1420","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const MAX_FONT_BYTES = 500 * 1024;
+  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
+  const DEFAULT_LINE_HEIGHT = 16;
+  let scrollForwarding = false;
+  let scrollRaf = 0;
+  let trustedTopOrigin = null;
+
+  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
+  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
+  // across multiple labels.
+  function matchesAllowedOrigin(origin) {
+    if (!origin) return false;
+    for (const entry of allowedParentOrigins) {
+      if (!entry.includes("*")) {
+        if (entry === origin) return true;
+        continue;
+      }
+      const pattern = new RegExp(
+        "^" +
+          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+          "$",
+      );
+      if (pattern.test(origin)) return true;
+    }
+    return false;
+  }
+
+  // Trust decision: when the sender is same-origin-visible (event.origin is a
+  // real origin like https://www.perplexity.ai) we trust event.origin directly.
+  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
+  // broker's stamped `parentOrigin` to identify the top window. The fallback
+  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
+  // on the response path (see postToTrustedTop) to ensure replies can't be
+  // delivered to anyone but the actual top window of that claimed origin.
+  function getTrustedParentOrigin(event) {
+    const forwardedParentOrigin =
+      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
+    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
+    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
+  }
+
+  // All responses go to window.top with targetOrigin = the allowlisted origin.
+  // An attacker that iframes us inside their own null-origin broker can claim
+  // any parentOrigin they like, but the browser will drop the reply whenever
+  // the real top's origin doesn't match — so the screenshot never leaves.
+  function postToTrustedTop(message) {
+    if (!trustedTopOrigin) return;
+    try {
+      window.top.postMessage(message, trustedTopOrigin);
+    } catch (_error) {}
+  }
+
+  const PICK_CAPABILITIES = ["pick"];
+  const PICK_CHAIN_LENGTH = 4;
+  const PICK_MAX_TEXT_CHARS = 120;
+  const PICK_MAX_HTML_CHARS = 300;
+
+  function truncate(value, maxChars) {
+    return value.length > maxChars ? value.slice(0, maxChars - 1) + "…" : value;
+  }
+
+  function isPickableElement(element) {
+    return (
+      element instanceof Element &&
+      element !== document.documentElement &&
+      element !== document.body
+    );
+  }
+
+  function resolvePickTarget(x, y) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    const element = document.elementFromPoint(x, y);
+    return isPickableElement(element) ? element.closest("svg") || element : null;
+  }
+
+  function pickLabel(element) {
+    if (element.id) return element.localName + "#" + element.id;
+    return [element.localName].concat(Array.from(element.classList).slice(0, 2)).join(".");
+  }
+
+  // Only attributes that help find the element in source. data-* values and URL
+  // query strings or fragments can carry tokens.
+  const PICK_ATTRIBUTES = new Set([
+    "id",
+    "class",
+    "name",
+    "type",
+    "role",
+    "alt",
+    "aria-label",
+    "href",
+    "src",
+  ]);
+
+  function pickAttributeValue(attribute) {
+    return attribute.name === "href" || attribute.name === "src"
+      ? attribute.value.split(/[?#]/)[0]
+      : attribute.value;
+  }
+
+  function describePickElement(element) {
+    const chain = [];
+    for (
+      let current = element;
+      isPickableElement(current) && chain.length < PICK_CHAIN_LENGTH;
+      current = current.parentElement
+    ) {
+      chain.unshift(current);
+    }
+    const attributes = Array.from(element.attributes)
+      .filter((attribute) => PICK_ATTRIBUTES.has(attribute.name))
+      .map((attribute) => ` ${attribute.name}="${pickAttributeValue(attribute).replace(/"/g, "&quot;")}"`)
+      .join("");
+    const text = (element.innerText || element.textContent || "").replace(/\s+/g, " ").trim();
+    return {
+      chain: chain.map(pickLabel),
+      html: truncate(`<${element.localName}${attributes}>`, PICK_MAX_HTML_CHARS),
+      text: text ? truncate(text, PICK_MAX_TEXT_CHARS) : undefined,
+    };
+  }
+
+  // Hover asks once per frame, and innerText on a large section forces layout,
+  // so only the rect is re-read while the pointer stays on the same element.
+  // Clicks ask for fresh details since the page may have changed the element.
+  let lastPick = null;
+
+  function describePickTarget(element, fresh) {
+    if (fresh || lastPick?.element !== element) {
+      lastPick = { element, details: describePickElement(element) };
+    }
+    const rect = element.getBoundingClientRect();
+    return {
+      rect: { x: rect.left, y: rect.top, width: rect.width, height: rect.height },
+      ...lastPick.details,
+    };
+  }
+
+  function inlineAll(original, clone) {
+    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
+
+    try {
+      const computedStyle = getComputedStyle(original);
+      // cssText on a computed style is the serialized declaration in modern
+      // Chromium/Safari — a single read beats enumerating ~400 longhand
+      // properties. Firefox returns "" here, so we fall back on empty.
+      const serialized = computedStyle.cssText;
+      if (serialized) {
+        clone.style.cssText = serialized;
+      } else {
+        const parts = new Array(computedStyle.length);
+        for (let index = 0; index < computedStyle.length; index += 1) {
+          const property = computedStyle[index];
+          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
+        }
+        clone.style.cssText = parts.join("");
+      }
+    } catch (_error) {}
+
+    const originalChildren = original.children;
+    const clonedChildren = clone.children;
+    for (
+      let index = 0;
+      index < originalChildren.length && index < clonedChildren.length;
+      index += 1
+    ) {
+      inlineAll(originalChildren[index], clonedChildren[index]);
+    }
+  }
+
+  function extractFontUrl(srcValue) {
+    const matches = [
+      ...srcValue.matchAll(
+        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
+      ),
+    ];
+    if (matches.length === 0) return null;
+    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
+    if (woff2) return woff2[1];
+    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
+    if (woff) return woff[1];
+    return matches[0][1];
+  }
+
+  // Cache resolved font URL -> data URI across captures. Fonts on a page
+  // essentially never change, and a batch run emits multiple captures back to
+  // back — without this we'd refetch + re-base64 every time.
+  const fontDataUriCache = new Map();
+  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
+
+  async function fetchAsDataUri(url) {
+    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
+    let dataUri = null;
+    try {
+      const response = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.size <= MAX_FONT_BYTES) {
+          dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () =>
+              resolve(typeof reader.result === "string" ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        }
+      }
+    } catch (_error) {
+      dataUri = null;
+    }
+    fontDataUriCache.set(url, dataUri);
+    return dataUri;
+  }
+
+  function collectFontFaceRuleTexts() {
+    const rules = [];
+    for (const sheet of document.styleSheets) {
+      let cssRules;
+      try {
+        cssRules = sheet.cssRules;
+      } catch (_error) {
+        continue;
+      }
+      if (!cssRules) continue;
+      for (const rule of cssRules) {
+        const cssText = rule.cssText || "";
+        if (cssText.startsWith("@font-face")) rules.push(cssText);
+      }
+    }
+    return rules;
+  }
+
+  async function buildInlinedFontCss() {
+    const ruleTexts = collectFontFaceRuleTexts();
+    if (ruleTexts.length === 0) return null;
+
+    const resolved = ruleTexts.map((cssText) => {
+      if (!SRC_DECLARATION_RE.test(cssText)) return null;
+      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
+      if (!srcMatch) return null;
+      const url = extractFontUrl(srcMatch[1]);
+      if (!url) return null;
+      try {
+        return { cssText, url: new URL(url, document.baseURI).href };
+      } catch (_error) {
+        return null;
+      }
+    });
+
+    const dataUris = await Promise.all(
+      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
+    );
+
+    const inlined = [];
+    let totalBytes = 0;
+    for (let index = 0; index < resolved.length; index += 1) {
+      const entry = resolved[index];
+      const dataUri = dataUris[index];
+      if (!entry || !dataUri) continue;
+      const approxBytes = dataUri.length * 0.75;
+      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
+      totalBytes += approxBytes;
+      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
+    }
+    return inlined.length > 0 ? inlined.join("\n") : null;
+  }
+
+  function stripExternal(clone) {
+    const images = clone.querySelectorAll("img");
+    for (let index = 0; index < images.length; index += 1) {
+      const src = images[index].getAttribute("src");
+      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
+    }
+
+    const elements = clone.querySelectorAll("*");
+    for (let index = 0; index < elements.length; index += 1) {
+      const style = elements[index].style.cssText;
+      if (style && style.includes("url(")) {
+        elements[index].style.cssText = style.replace(
+          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
+          "none",
+        );
+      }
+    }
+  }
+
+  function emitScroll() {
+    scrollRaf = 0;
+    if (!scrollForwarding) return;
+    postToTrustedTop({
+      type: "INLINE_EDIT_SCROLL",
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+      capabilities: PICK_CAPABILITIES,
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollForwarding || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(emitScroll);
+    },
+    { passive: true, capture: true },
+  );
+
+  async function handleCaptureRequest(event) {
+    const requestId = event.data.requestId;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    function postResult(dataUrl) {
+      postToTrustedTop({
+        type: "INLINE_EDIT_SCREENSHOT_RESULT",
+        requestId,
+        dataUrl,
+        scrollX,
+        scrollY,
+      });
+    }
+
+    try {
+      // Wait for any pending web fonts to resolve so both inline metrics and
+      // the @font-face inlining below see the same loaded faces.
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (_error) {}
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      inlineAll(document.documentElement, clone);
+
+      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
+      for (let index = 0; index < removedNodes.length; index += 1) {
+        removedNodes[index].remove();
+      }
+
+      stripExternal(clone);
+
+      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
+      // can resolve them — external font URLs aren't fetched during
+      // foreignObject rendering, which would otherwise force a fallback face
+      // and change text metrics.
+      const inlinedFontCss = await buildInlinedFontCss();
+      if (inlinedFontCss) {
+        const styleEl = document.createElement("style");
+        styleEl.textContent = inlinedFontCss;
+        const head = clone.querySelector("head");
+        if (head) head.appendChild(styleEl);
+        else clone.insertBefore(styleEl, clone.firstChild);
+      }
+
+      const html = new XMLSerializer().serializeToString(clone);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        '<foreignObject width="100%" height="100%">' +
+        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
+        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
+        html +
+        "</div></div></foreignObject></svg>";
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        postResult(canvas.toDataURL("image/png"));
+      };
+      image.onerror = function () {
+        postResult(null);
+      };
+      image.src = svgUrl;
+    } catch (_error) {
+      postResult(null);
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+    // Only accept messages from the direct parent frame. Blocks sibling /
+    // unrelated-window postMessage senders that could otherwise reach us.
+    if (event.source !== window.parent) return;
+
+    const trustedParentOrigin = getTrustedParentOrigin(event);
+    if (!trustedParentOrigin) return;
+    trustedTopOrigin = trustedParentOrigin;
+
+    if (event.data.type === "INLINE_EDIT_PICK") {
+      const element = resolvePickTarget(event.data.x, event.data.y);
+      postToTrustedTop({
+        type: "INLINE_EDIT_PICK_RESULT",
+        seq: event.data.seq,
+        target: element ? describePickTarget(element, event.data.fresh === true) : null,
+      });
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
+      scrollForwarding = true;
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
+      scrollForwarding = false;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_BY") {
+      const { deltaX, deltaY, deltaMode } = event.data;
+      if (!scrollForwarding || !Number.isFinite(deltaX) || !Number.isFinite(deltaY)) return;
+      if (deltaMode !== 0 && deltaMode !== 1 && deltaMode !== 2) return;
+      const lineHeight =
+        parseFloat(getComputedStyle(document.documentElement).lineHeight) || DEFAULT_LINE_HEIGHT;
+      const scaleX = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerWidth : 1;
+      const scaleY = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerHeight : 1;
+      // The selection overlay receives the wheel event instead of this iframe.
+      // Instant scrolling preserves trackpad deltas even on smooth-scroll sites.
+      window.scrollBy({ left: deltaX * scaleX, top: deltaY * scaleY, behavior: "instant" });
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
+
+    handleCaptureRequest(event);
+  });
+})();
+
+
+</script></body>
+</html>

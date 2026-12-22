@@ -403,6 +403,21 @@ const SECTIONS = [
         url: 'https://jrodagu-star.github.io/hemodinamica/'
       },
       {
+        id: 'simulador-impella-cp',
+        title: 'Simulador Impella CP',
+        description: 'Programa de aprendizaje del Impella CP en UCI.',
+        parts: [
+          {
+            id: 'simulador',
+            title: 'Simulador Impella CP',
+            description: 'Simulador de aprendizaje del Impella CP.',
+            path: '../assets/protocolos/simulador-impella-cp/?v=20261222i',
+            ext: '.html',
+            view: 'document'
+          }
+        ]
+      },
+      {
         id: 'tep',
         title: 'TEP',
         description: 'Guía rápida de bolsillo de tromboembolismo pulmonar agudo en UCI.',
