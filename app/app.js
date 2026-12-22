@@ -294,9 +294,8 @@ const SECTIONS = [
             id: 'protocolo',
             title: 'Protocolo de analgosedación en VM',
             description: 'Documento clínico de analgosedación en el paciente ventilado.',
-            path: '../assets/protocolos/analgosedacion-vm/protocolo-analgosedacion-vm.html',
-            ext: '.html',
-            view: 'document'
+            path: '../assets/protocolos/analgosedacion-vm/protocolo-analgosedacion-vm.pdf',
+            ext: '.pdf'
           }
         ]
       },
