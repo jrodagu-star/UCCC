@@ -1119,6 +1119,7 @@ function partFigureHtml(item, selectedId) {
         '<span>' + escapeHtml(part.short || part.title) + '</span>' +
       '</button>'
     ).join('') +
+    '<button type="button" class="part-figure-close" id="closePartMenuBtn">Cerrar</button>' +
   '</div>';
 }
 
@@ -1189,6 +1190,8 @@ function openPartFigure(section, item, part) {
   });
   const closeBtn = document.getElementById('closePreviewBtn');
   if (closeBtn) closeBtn.addEventListener('click', () => openPartFigure(section, item, null));
+  const closeMenuBtn = document.getElementById('closePartMenuBtn');
+  if (closeMenuBtn) closeMenuBtn.addEventListener('click', () => openSection(section.id));
 }
 
 function openPart(section, item, part) {
