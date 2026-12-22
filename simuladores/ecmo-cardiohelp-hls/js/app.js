@@ -6,9 +6,79 @@ const STORE = 'uccc-ecmo-cardiohelp-hls';
 let tab = 'inicio';
 let modePref = 'va';
 const model = new EcmoModel();
-const screen = new EcmoScreen($('#scr'));
-const hero = new EcmoScreen($('#heroCanvas'));
 const heroModel = new EcmoModel();
+const heroFace = $('.console-face[data-face="hero"]');
+const deviceFace = $('.console-face[data-face="device"]');
+
+const LPM_SCALE = [[10, 94], [8, 150], [6, 206], [4, 272], [2, 341], [0, 396]];
+const ML_SCALE = [[1000, 112], [800, 158], [600, 204], [400, 273], [200, 321], [100, 365], [0, 400]];
+const FLOW_H = 509;
+const MIX = { cx: 109, cy: 332, w: 208, h: 407 };
+
+function fmt1(n) { return n.toFixed(1).replace('.', ','); }
+function yOnScale(scale, value) {
+  const v = Math.max(scale[scale.length - 1][0], Math.min(scale[0][0], value));
+  for (let i = 0; i < scale.length - 1; i++) {
+    const [v1, y1] = scale[i], [v0, y0] = scale[i + 1];
+    if (v <= v1 && v >= v0) {
+      const t = (v1 === v0) ? 0 : (v1 - v) / (v1 - v0);
+      return y1 + (y0 - y1) * t;
+    }
+  }
+  return scale[scale.length - 1][1];
+}
+function valueOnScale(scale, y) {
+  const top = scale[0][1], bot = scale[scale.length - 1][1];
+  const yy = Math.max(top, Math.min(bot, y));
+  for (let i = 0; i < scale.length - 1; i++) {
+    const [v1, y1] = scale[i], [v0, y0] = scale[i + 1];
+    if (yy >= y1 && yy <= y0) {
+      const t = (y0 === y1) ? 0 : (yy - y1) / (y0 - y1);
+      return v1 + (v0 - v1) * t;
+    }
+  }
+  return scale[scale.length - 1][0];
+}
+function fio2Angle(f) {
+  const a0 = 223, span = 265;
+  const t = (Math.max(21, Math.min(100, f)) - 21) / 79;
+  return (a0 + span * t) % 360;
+}
+function angleToFio2(deg) {
+  let d = (deg - 223 + 360) % 360;
+  if (d > 265) d = d < 312 ? 265 : 0;
+  return Math.round(21 + (d / 265) * 79);
+}
+function paintFace(face, m) {
+  if (!face) return;
+  const set = (k, text, warn) => {
+    const el = face.querySelector(`[data-k="${k}"]`);
+    if (!el) return;
+    el.textContent = text;
+    el.classList.toggle('warn', !!warn);
+  };
+  set('flow', fmt1(m.flow), m.flow < 2);
+  set('rpm', String(Math.round(m.rpm)), m.rpm < 1500);
+  set('tven', fmt1(m.tven), m.tven < 35 || m.tven > 38);
+  set('tart', fmt1(m.tart), false);
+  set('hb', fmt1(m.hb), m.hb < 8);
+  set('hct', fmt1(m.hct), false);
+  set('svo2', fmt1(m.svo2), m.svo2 < 65);
+  const alarm = face.querySelector('[data-k="alarm"]');
+  if (m.alarm) {
+    alarm.hidden = false;
+    alarm.textContent = m.alarm.title;
+    alarm.classList.toggle('mid', m.alarm.level !== 'high');
+  } else alarm.hidden = true;
+}
+function paintGas(m) {
+  const low = Math.min(1, Math.max(0, m.sweep)) * 1000;
+  $('#ballLow').style.top = (yOnScale(ML_SCALE, low) / FLOW_H * 100) + '%';
+  $('#ballSweep').style.top = (yOnScale(LPM_SCALE, m.sweep) / FLOW_H * 100) + '%';
+  $('#mixerPointer').style.transform = `rotate(${fio2Angle(m.fdo2)}deg)`;
+  $('#mixer').setAttribute('aria-valuenow', String(Math.round(m.fdo2)));
+  $('#flows').setAttribute('aria-valuenow', m.sweep.toFixed(1));
+}
 
 const saved = (() => { try { return JSON.parse(localStorage.getItem(STORE) || '{}'); } catch { return {}; } })();
 const doneSet = new Set(saved.done || []);
@@ -34,7 +104,6 @@ function placeConsole(where) {
   const slot = where === 'consola' ? $('#slotConsola') : $('#slotSim');
   const device = $('#device');
   if (device.parentElement !== slot) slot.appendChild(device);
-  requestAnimationFrame(() => screen.resize());
 }
 
 $$('[data-mode]').forEach(b => b.onclick = () => {
@@ -43,6 +112,7 @@ $$('[data-mode]').forEach(b => b.onclick = () => {
   const first = SCENARIOS.find(s => s.mode === modePref && s.steps.length === 0) || SCENARIOS[0];
   if (tab === 'sim') engine.load(first.id);
   else { model.resetFrom(first); paintPatient(); }
+  if (tab === 'cebado') renderProc();
   toast(modePref === 'va' ? 'Modalidad VA' : 'Modalidad VV');
 });
 
@@ -56,16 +126,53 @@ function paintPatient() {
   $('#flowOut').textContent = m.flow.toFixed(1).replace('.', ',') + ' L/min';
   $('#fdo2Out').textContent = Math.round(m.fdo2) + ' %';
   $('#sweepOut').textContent = m.sweep.toFixed(1).replace('.', ',') + ' L/min';
-  if (document.activeElement !== $('#fdo2In')) $('#fdo2In').value = m.fdo2;
-  if (document.activeElement !== $('#sweepIn')) $('#sweepIn').value = m.sweep;
+  const press = $('#device');
+  const setP = (k, v, warn) => {
+    const el = press.querySelector(`[data-k="${k}"]`);
+    el.textContent = Math.round(v) + ' mmHg';
+    el.classList.toggle('warn', !!warn);
+  };
+  setP('pven', m.pven, m.pven < -80);
+  setP('pint', m.pint, false);
+  setP('part', m.part, m.part > 300);
+  setP('dp', m.dp, m.dp > 50);
+  paintFace(deviceFace, m);
+  paintGas(m);
 }
 
 $('#rpmDown').onclick = () => { model.setRpm(model.rpm - 100); engine.onConsole('rpm-down'); paintPatient(); };
 $('#rpmUp').onclick = () => { model.setRpm(model.rpm + 100); engine.onConsole('rpm-up'); paintPatient(); };
-$('#fdo2In').oninput = (e) => { model.fdo2 = +e.target.value; paintPatient(); };
-$('#sweepIn').oninput = (e) => { model.sweep = +e.target.value; paintPatient(); };
+function setFdo2(v) { model.fdo2 = Math.max(21, Math.min(100, Math.round(v))); paintPatient(); }
+function setSweep(v) { model.sweep = Math.max(0, Math.min(10, Math.round(v * 10) / 10)); paintPatient(); }
+function bindDrag(el, onPoint) {
+  const point = (e) => {
+    const r = el.getBoundingClientRect();
+    onPoint((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+  };
+  el.addEventListener('pointerdown', (e) => { el.setPointerCapture(e.pointerId); point(e); });
+  el.addEventListener('pointermove', (e) => { if (el.hasPointerCapture(e.pointerId)) point(e); });
+}
+bindDrag($('#mixer'), (x, y) => {
+  const dx = x * MIX.w - MIX.cx;
+  const dy = y * MIX.h - MIX.cy;
+  const deg = (Math.atan2(dx, -dy) * 180 / Math.PI + 360) % 360;
+  setFdo2(angleToFio2(deg));
+});
+$('#mixer').addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { setFdo2(model.fdo2 + 1); e.preventDefault(); }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { setFdo2(model.fdo2 - 1); e.preventDefault(); }
+});
+bindDrag($('#flows'), (x, y) => {
+  const py = y * FLOW_H;
+  if (x < 0.5) setSweep(valueOnScale(ML_SCALE, py) / 1000);
+  else setSweep(valueOnScale(LPM_SCALE, py));
+});
+$('#flows').addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowUp' || e.key === 'ArrowRight') { setSweep(model.sweep + 0.1); e.preventDefault(); }
+  if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') { setSweep(model.sweep - 0.1); e.preventDefault(); }
+});
 $('#btnFdo2').onclick = () => { model.fdo2 = Math.min(100, model.fdo2 + 20); engine.onConsole('fdo2-up'); paintPatient(); };
-$('#btnSweep').onclick = () => { model.sweep = Math.min(12, model.sweep + 1); engine.onConsole('sweep-up'); paintPatient(); };
+$('#btnSweep').onclick = () => { model.sweep = Math.min(10, model.sweep + 1); engine.onConsole('sweep-up'); paintPatient(); };
 $('#btnClamp').onclick = () => { model.clamped = true; engine.act('clamp'); };
 $('#btnCrank').onclick = () => { model.manual = true; model.pumpStop = false; model.setRpm(2500); engine.act('manivela'); paintPatient(); };
 $('#btnMains').onclick = () => { model.battery = false; if (model.alarm && model.s.battery) model.alarm = null; engine.act('red'); };
@@ -114,34 +221,102 @@ function selectPart(id) {
   $('#partInfo').innerHTML = `<p class="eyebrow">Set HLS</p><h3>${p.name}</h3><p>${p.desc}</p>`;
 }
 
-const prime = { done: [] };
-function renderPrime() {
-  const box = $('#primeSteps');
-  box.innerHTML = '';
-  PRIME_STEPS.forEach((st, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = (i + 1) + '. ' + st.label;
-    if (prime.done[i]) b.classList.add('done');
-    b.onclick = () => {
-      if (prime.done[i]) return;
-      const next = prime.done.findIndex(x => !x);
-      const idx = next === -1 ? prime.done.length : next;
-      if (i !== idx) { primeLog('bad', 'Todavía no: antes, «' + PRIME_STEPS[idx].label + '».'); return; }
-      prime.done[i] = true;
-      primeLog('good', st.label);
-      renderPrime();
-      if (prime.done.every(Boolean)) primeLog('good', 'Cebado docente completado. El circuito queda listo para la conexión.');
-    };
-    box.appendChild(b);
-  });
-}
-function primeLog(cls, msg) {
+const proc = { id: PROCEDURES[0].id, done: [], alarm: null };
+function procLog(cls, msg) {
   const li = document.createElement('li');
   li.className = cls; li.textContent = msg;
   $('#primeLog').prepend(li);
 }
-$('#primeReset').onclick = () => { prime.done = PRIME_STEPS.map(() => false); $('#primeLog').innerHTML = ''; renderPrime(); };
+function stepLabel(st) {
+  if (st.a === 'terapia') return 'Elegir la aplicación de terapia ECMO-' + modePref.toUpperCase();
+  return st.label;
+}
+function renderProcList() {
+  const box = $('#procList');
+  box.innerHTML = '';
+  PROCEDURES.forEach(p => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.id = p.id;
+    b.textContent = p.name;
+    b.classList.toggle('on', p.id === proc.id);
+    b.onclick = () => loadProc(p.id);
+    box.appendChild(b);
+  });
+}
+function loadProc(id) {
+  const p = PROCEDURES.find(x => x.id === id);
+  proc.id = id;
+  proc.done = p.steps.map(() => false);
+  proc.alarm = null;
+  $('#primeLog').innerHTML = '';
+  procLog('info', p.goal);
+  renderProcList();
+  renderProc();
+}
+function renderProc() {
+  const p = PROCEDURES.find(x => x.id === proc.id);
+  const next = proc.done.findIndex(x => !x);
+  $('#procCat').textContent = 'Procedimiento';
+  $('#procName').textContent = p.name;
+  $('#procGoal').textContent = p.goal;
+  const alarm = $('#procAlarm');
+  if (proc.alarm) {
+    alarm.hidden = false;
+    alarm.textContent = proc.alarm.title;
+    alarm.classList.toggle('mid', proc.alarm.level !== 'high');
+  } else alarm.hidden = true;
+  $('#procNext').textContent = next < 0 ? 'Procedimiento completado.' : 'Siguiente: ' + stepLabel(p.steps[next]);
+  const state = $('#procState');
+  state.innerHTML = '';
+  p.steps.forEach((st, i) => {
+    const s = document.createElement('span');
+    s.textContent = (i + 1) + '';
+    s.title = stepLabel(st);
+    if (proc.done[i]) s.classList.add('on');
+    state.appendChild(s);
+  });
+  const actions = [];
+  p.steps.forEach(st => { if (!actions.includes(st.a)) actions.push(st.a); });
+  (p.distractors || []).forEach(a => { if (!actions.includes(a)) actions.push(a); });
+  const grid = $('#procActions');
+  grid.innerHTML = '';
+  const wrap = document.createElement('div');
+  wrap.innerHTML = '<div class="row"></div>';
+  actions.forEach(id => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'abtn';
+    b.dataset.a = id;
+    b.textContent = id === 'terapia' ? 'Elegir terapia ECMO-' + modePref.toUpperCase() : (PROC_ACTIONS[id] || id);
+    b.onclick = () => procAct(id);
+    wrap.querySelector('.row').appendChild(b);
+  });
+  grid.appendChild(wrap);
+}
+function procAct(id) {
+  const p = PROCEDURES.find(x => x.id === proc.id);
+  const next = proc.done.findIndex(x => !x);
+  if (next < 0) { procLog('info', 'Procedimiento terminado. Reinicia o elige otro.'); return; }
+  const st = p.steps[next];
+  const btn = $(`.abtn[data-a="${id}"]`);
+  const flash = (c) => { if (btn) { btn.classList.add(c); setTimeout(() => btn.classList.remove(c), 800); } };
+  if (id !== st.a) {
+    const later = p.steps.findIndex((s, i) => s.a === id && !proc.done[i]);
+    const msg = (p.wrong && p.wrong[id]) || (later > next ? 'Todavía no: antes, «' + stepLabel(st) + '».' : 'Esa acción no corresponde a este momento del procedimiento.');
+    procLog('bad', msg);
+    flash('bad');
+    return;
+  }
+  proc.done[next] = true;
+  if (st.alarm) proc.alarm = st.alarm;
+  if (st.clearAlarm) proc.alarm = null;
+  procLog('good', stepLabel(st));
+  flash('good');
+  if (proc.done.every(Boolean)) procLog('good', 'Procedimiento docente completado.');
+  renderProc();
+}
+$('#primeReset').onclick = () => loadProc(proc.id);
 
 const engine = {
   s: null, done: [], resolved: false,
@@ -264,7 +439,7 @@ $('#showSteps').onchange = () => engine.renderSteps();
 $('#restartBtn').onclick = () => engine.load(engine.s.id);
 
 function quizMenu() {
-  $('#quiz').innerHTML = `<div class="qcard"><p class="eyebrow">Autoevaluación</p><h2>12 preguntas</h2><p class="muted">Circuito HLS, consola, alarmas y prioridades de la unidad.</p><button class="btn primary" id="qStart" type="button">Empezar</button></div>`;
+  $('#quiz').innerHTML = `<div class="qcard"><p class="eyebrow">Autoevaluación</p><h2>16 preguntas</h2><p class="muted">Circuito HLS, consola, montaje, alarmas y prioridades de la unidad.</p><button class="btn primary" id="qStart" type="button">Empezar</button></div>`;
   $('#qStart').onclick = startQuiz;
 }
 function startQuiz() {
@@ -325,8 +500,7 @@ $$('.subtabs [data-sub]').forEach(b => b.onclick = () => {
 });
 
 buildCircuit();
-prime.done = PRIME_STEPS.map(() => false);
-renderPrime();
+loadProc(PROCEDURES[0].id);
 buildManejo();
 engine.renderList();
 engine.load('va-normal');
@@ -335,8 +509,8 @@ placeConsole('sim');
 let last = performance.now();
 function loop(now) {
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
-  if (tab === 'sim' || tab === 'consola') { model.tick(dt); screen.draw(model); paintPatient(); }
-  if (tab === 'inicio') { heroModel.tick(dt); hero.draw(heroModel); }
+  if (tab === 'sim' || tab === 'consola') { model.tick(dt); paintPatient(); }
+  if (tab === 'inicio') { heroModel.tick(dt); paintFace(heroFace, heroModel); }
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
