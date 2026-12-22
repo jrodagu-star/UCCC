@@ -290,8 +290,10 @@ footer{max-width:1240px;margin:0 auto;padding:6px 18px 40px;color:var(--muted);f
       <a href="#p2">2 · Escalas</a>
       <a href="#p3">3 · Algoritmos</a>
       <a href="#p4">4 · Fármacos</a>
-      <a href="#p5">5 · BNM</a>
-      <a href="#p6">6 · Tabla rápida</a>
+      <a href="#p-del">5 · Delirium</a>
+      <a href="#p5">6 · BNM</a>
+      <a href="#p-ecmo">7 · ECMO</a>
+      <a href="#p6">8 · Tabla rápida</a>
       <a href="#p7">Bibliografía</a>
       <a href="#p8">Versiones</a>
     </nav>
@@ -303,7 +305,7 @@ footer{max-width:1240px;margin:0 auto;padding:6px 18px 40px;color:var(--muted);f
 <section class="part" id="p0">
   <div class="hero">
     <div>
-      <span class="tag">PROTOCOLO UCI · ADULTOS · VENTILACIÓN MECÁNICA INVASIVA</span> <span class="tag" style="background:var(--blue-dk);color:#fff">VERSIÓN 3 · 12/10/2026</span>
+      <span class="tag">PROTOCOLO UCI · ADULTOS · VENTILACIÓN MECÁNICA INVASIVA</span> <span class="tag" style="background:var(--blue-dk);color:#fff">VERSIÓN 7 · 22/12/2026</span>
       <h1>Analgosedación en el paciente intubado</h1>
       <p class="sub">Primero el dolor, después la sedación. Sedación ligera por defecto, profunda sólo con indicación, y siempre medida con escalas y monitores objetivos.</p>
       <div class="pillars">
@@ -748,8 +750,115 @@ footer{max-width:1240px;margin:0 auto;padding:6px 18px 40px;color:var(--muted);f
 </section>
 
 <!-- ================= 5. BNM ================= -->
+  <h3 class="pb" style="margin-top:22px">4.4 · Tablas de fármacos del protocolo institucional</h3>
+  <p class="muted" style="font-size:.85rem;margin-top:-4px">Tablas resumen del borrador «Protocolo de sedación» (indicación, precauciones y dosis por vía IV). Complementan las fichas 4.1–4.3.</p>
+
+  <h4 style="margin-top:14px">Analgesia · fármacos no opiáceos</h4>
+  <div style="overflow-x:auto">
+  <table class="sum num">
+    <tr><th>Fármaco</th><th>Grupo</th><th>Indicación</th><th>Precauciones</th><th>Dosis</th></tr>
+    <tr><td>Paracetamol</td><td>Analgésico-antipirético</td><td>Dolor leve-moderado no inflamatorio</td><td>Precaución insuf. hepática</td><td>1 g / 6–8 h iv/vo</td></tr>
+    <tr><td>Metamizol</td><td>Analgésico-antipirético</td><td>Dolor moderado no inflamatorio</td><td>Hipotensión · aplasia · agranulocitosis</td><td>2 g / 6–8 h iv/vo · si perfusión</td></tr>
+    <tr><td>Ibuprofeno</td><td>AINE</td><td>Dolor leve-moderado</td><td>Alteraciones GI · precaución insuf. renal</td><td>600 mg / 6 h iv/vo</td></tr>
+    <tr><td>Dexketoprofeno</td><td>AINE</td><td>Dolor moderado</td><td>Sangrado GI · insuf. renal · no &gt;5–7 días</td><td>50 mg / 6–8 h iv · 25 mg / 6–8 h vo</td></tr>
+    <tr><td>Ketamina</td><td>Coadyuvante</td><td>Dolor moderado-intenso · procedimientos</td><td>Alucinaciones · secreción respiratoria · asociar propofol o BZD</td><td>Bolo 0,12–0,25 mg/kg · perf. 0,1–0,3 mg/kg/h</td></tr>
+    <tr><td>Gabapentina</td><td>Antiepiléptico</td><td>Dolor neuropático</td><td>Mareo · inicio progresivo</td><td>900–3600 mg/día vo en 3 dosis</td></tr>
+    <tr><td>Carbamazepina</td><td>Antiepiléptico</td><td>Dolor neuropático</td><td>BAV · inicio progresivo</td><td>200 mg / 6–8 h vo</td></tr>
+    <tr><td>Pregabalina</td><td>Antiepiléptico</td><td>Dolor neuropático</td><td>Mareo · alteraciones GI</td><td>150–600 mg / 24 h vo</td></tr>
+  </table>
+  </div>
+
+  <h4 style="margin-top:18px">Analgesia · fármacos opiáceos (iv)</h4>
+  <div style="overflow-x:auto">
+  <table class="sum num">
+    <tr><th>Fármaco</th><th>Indicación</th><th>Precauciones / efectos 2.º</th><th>Dosis (iv)</th></tr>
+    <tr><td>Morfina</td><td>Dolor moderado o severo visceral y somático</td><td>Hipotensión · broncoconstricción · náuseas</td><td>Bolo 0,05–0,1 mg · perf. 0,8–8 mg/h</td></tr>
+    <tr><td>Fentanilo</td><td>Dolor moderado o severo · pacientes intubados · procedimientos</td><td>Hipotensión · rigidez torácica</td><td>Bolo 50–100 µg · perf. 30–150 µg/h</td></tr>
+    <tr><td>Remifentanilo</td><td>Dolor moderado o severo · pacientes intubados · procedimientos</td><td><b>Solo intubados</b> · depresión respirat. · bradicardia, hipoTA · hiperalgesia (si &gt;2 días)</td><td>Perf. 0,5–3 µg/kg/h · <b>NO bolos</b></td></tr>
+    <tr><td>Metadona</td><td>Necesidad de opioides a altas dosis · dolor susceptible de prolongarse · consumo crónico de opioides</td><td>Evitar en insuf. hepática · con ISRS · con fármacos que prolongan QT</td><td>0,1–0,4 mg/kg / 8–12 h vo</td></tr>
+  </table>
+  </div>
+
+  <h4 style="margin-top:18px">Fármacos sedantes (iv)</h4>
+  <div style="overflow-x:auto">
+  <table class="sum num">
+    <tr><th>Fármaco</th><th>Efectos 2.º</th><th>Precauciones</th><th>Dosis (iv)</th></tr>
+    <tr><td>Propofol</td><td>Depresión respiratoria · hipotensión</td><td>Inestabilidad · hipovolemia · alergia a soja, cacahuete y huevo</td><td>Bolo 1–2 mg/kg · perf. hasta 4 mg/kg/h</td></tr>
+    <tr><td>Isoflurano</td><td>Hipotensión</td><td>Antecedentes de hipertermia maligna</td><td>Sin dosificación estandarizada: individualizar según posición del dispositivo y respuesta</td></tr>
+    <tr><td>Dexmedetomidina</td><td>Bradicardia · hipotensión</td><td>Bradicardia/BAV · cardiopatía isquémica · ACV agudo</td><td>Perf. hasta 1,4 µg/kg/h · <b>NO bolos</b></td></tr>
+    <tr><td>Remifentanilo</td><td>Depresión respirat. · bradicardia, hipotensión · rigidez muscular</td><td>No &gt;3 días</td><td>Perf. a partir de 3 µg/kg/h · <b>NO bolos</b></td></tr>
+    <tr><td>Ketamina</td><td>Alucinaciones · secreciones respiratorias · hipertensión · taquicardia</td><td>Enfermedad psiquiátrica · asociar propofol/MDZ · no &gt;7 días</td><td>Bolo 1–2 mg/kg · perf. 0,5–2 mg/kg/h</td></tr>
+    <tr><td>Midazolam</td><td>Depresión respiratoria · hipotensión · delirium · prolongación del destete de la VMI</td><td>Miastenia gravis · neurocríticos · insuf. renal · ancianos</td><td>Bolo 2–5 mg · perf. 0,03–0,2 mg/kg/h</td></tr>
+  </table>
+  </div>
+
+  <h4 style="margin-top:18px">Fármacos relajantes (BNM)</h4>
+  <div style="overflow-x:auto">
+  <table class="sum num">
+    <tr><th>Fármaco</th><th>Indicación</th><th>Precauciones</th><th>Dosis</th></tr>
+    <tr><td>Rocuronio</td><td>Inducción de IOT · pacientes críticos</td><td>Insuficiencia renal · insuf. hepática</td><td>Bolo 0,6–1,2 mg/kg · perf. hasta 16 µg/kg/min</td></tr>
+    <tr><td>Cisatracurio</td><td>Procedimientos de duración media-larga · pacientes críticos</td><td>—</td><td>Bolo 0,1–0,2 mg/kg · perf. hasta 2 µg/kg/min</td></tr>
+  </table>
+  </div>
+  <p class="muted" style="font-size:.82rem">Nota: en el borrador figura «Dexketo profeno» y unidades de ketamina en sedación como µg/kg/h; se transcriben corregidos (dexketoprofeno; mg/kg/h) para coherencia con las fichas 4.1–4.3.</p>
+
+<!-- ================= 5. DELIRIUM ================= -->
+<section class="part" id="p-del">
+  <div class="part-h"><span class="k">PARTE 5</span><h2>Delirium: prevención, identificación y manejo</h2></div>
+  <p class="muted" style="font-size:.85rem;margin-top:-6px">Integrado del borrador institucional «Protocolo de sedación» (basado en PADIS 2018, Celis-Rodríguez 2020 y SEMICYUC).</p>
+
+  <div class="g3">
+    <div class="card"><h4>¿Por qué importa?</h4><p style="font-size:.88rem">Patología frecuente en el enfermo crítico, asociada a <b>peores resultados clínicos</b> y aumento de la estancia en UCI y hospitalaria.</p></div>
+    <div class="card"><h4>Tipos</h4><ul class="tight"><li><b>Hiperactivo</b>, <b>hipoactivo</b> y <b>mixto</b></li><li><b>Deprivación de alcohol o drogas</b>: tratamiento distinto (las benzodiacepinas sí están indicadas aquí)</li></ul></div>
+    <div class="card"><h4>Factores de riesgo</h4><ul class="tight"><li><b>No modificables:</b> edad avanzada, deterioro cognitivo, coma, cirugía de urgencia previa, trauma, APACHE y ASA elevados</li><li><b>Modificables (fuerte evidencia):</b> benzodiacepinas y transfusiones sanguíneas</li></ul></div>
+  </div>
+
+  <div class="g3" style="margin-top:14px">
+    <div class="card"><h4>Prevención no farmacológica (clave)</h4><ul class="tight"><li>Respetar el ciclo sueño-vigilia</li><li>Entorno con mínimos ruidos y estímulos nocturnos</li><li>Reorientación continua (calendarios, relojes)</li><li>Tiempo con la familia; lentes y audífonos</li><li>Evitar contenciones físicas</li></ul></div>
+    <div class="card"><h4>Prevención farmacológica</h4><p style="font-size:.88rem">No ha demostrado de forma concluyente reducir la incidencia. Se recomienda <b>dosis bajas de dexmedetomidina</b> y <b>melatonina</b> para favorecer el sueño si son necesarias.</p></div>
+    <div class="card"><h4>Identificación (cada turno)</h4><ul class="tight"><li><b>CAM-ICU positivo</b> o <b>ICDSC &gt; 4</b> → delirium</li><li>CAM-ICU negativo con 2 rasgos positivos, o ICDSC 1–3 → <b>delirium subsindrómico</b></li><li>Cada turno de enfermería y ante cambios del nivel de consciencia o desorientación</li></ul></div>
+  </div>
+
+  <h3 style="margin-top:20px">5.1 · Algoritmo de tratamiento</h3>
+  <div class="flowwrap">
+    <div class="algo" style="margin:0">
+      <div class="rot" style="background:var(--a2)">TRATAMIENTO DEL DELIRIUM</div>
+      <div class="flow sp">
+        <div class="n q">1 · ¿Causa orgánica desencadenante?<span class="d">Sepsis · fiebre · hipoxia · hipercapnia · insuficiencia renal · alteraciones metabólicas o iónicas · tóxicos · dolor → tratarla primero</span></div>
+        <div class="ar"></div>
+        <div class="n alert">2 · Medidas no farmacológicas<span class="d">Sueño-vigilia, entorno, reorientación, familia, sin contenciones</span></div>
+        <div class="ar"></div>
+        <div class="qr"><div class="n q">3 · ¿Tipo de delirium?</div><div class="sd"><span class="hl"></span><span class="lbl si">HIPERACTIVO</span><span class="hl ah"></span><div class="n end">DEXMEDETIMIDINA (de elección)<span class='d'>El único fármaco con beneficio demostrado. Si persiste la hiperactividad: haloperidol o antipsicóticos atípicos (quetiapina, risperidona, olanzapina), a la menor dosis posible y solo mientras duren los síntomas</span></div></div></div>
+        <div class="ar t"><span class="lbl no">HIPOACTIVO</span></div>
+        <div class="n end">Reevaluar la sedoanalgesia (objetivo RASS 0/−2)<span class='d'>Descenso o retirada de benzodiacepinas · ajuste de opioides · descanso nocturno con medidas no farmacológicas + dexmedetomidina y melatonina · si persiste: quetiapina o risperidona (ajustando dosis y duración)</span></div>
+      </div>
+    </div>
+    <aside>
+      <div class="callout warn"><b>Nunca benzodiacepinas</b> en el delirium de cualquier tipo, <b>excepto</b> deprivación por alcohol o drogas.</div>
+      <div class="card"><h4>Delirium refractario</h4><p style="font-size:.88rem">Combinación adecuada de los fármacos anteriores <b>a dosis altas</b> + valorar <b>ácido valproico</b> (sugerido en hiperactivo y mixto por potencial antiinflamatorio, neuroprotector y antioxidante; permite reducir sedantes). Buena opción si no responde a otros antipsicóticos o tiene <b>riesgo elevado de prolongación del QTc</b>.</p></div>
+      <div class="card"><h4>Monitorización</h4><p style="font-size:.88rem">CAM-ICU o ICDSC cada turno; reevaluar la estrategia de sedoanalgesia y los fármacos delirógenos en cada pase de visita.</p></div>
+    </aside>
+  </div>
+</section>
+
+  <h3 style="margin-top:20px">5.2 · Fármacos para el control del delirium</h3>
+  <div style="overflow-x:auto">
+  <table class="sum num">
+    <tr><th>Fármaco</th><th>Indicación</th><th>Dosis</th></tr>
+    <tr><td><span class="sw" style="background:var(--a2)"></span><b>Dexmedetomidina</b></td><td>Tratamiento del delirium · abstinencia alcohol/BZD</td><td>Perfusión hasta 1,4 µg/kg/h · <b>NO bolos</b></td></tr>
+    <tr><td><span class="sw" style="background:var(--a2)"></span>Clonidina</td><td>Tratamiento del delirium</td><td>150–300 µg / 6–8 h v.o.</td></tr>
+    <tr><td><span class="sw" style="background:var(--ket)"></span>Haloperidol</td><td>Control rápido de síntomas de hiperactividad</td><td>2–10 mg / 4–6 h v.o.</td></tr>
+    <tr><td><span class="sw" style="background:var(--ket)"></span>Quetiapina</td><td>Control rápido de síntomas de hiperactividad</td><td>Iniciar 25 mg/24 h v.o. · máx 150 mg/12 h · ascenso progresivo de dosis</td></tr>
+    <tr><td><span class="sw" style="background:var(--ket)"></span>Risperidona</td><td>Control rápido de síntomas de hiperactividad</td><td>Iniciar 0,5–1 mg/24 h v.o. · mantenimiento 4–6 mg/día</td></tr>
+    <tr><td><span class="sw" style="background:var(--ket)"></span>Olanzapina</td><td>Control de síntomas de hiperactividad</td><td>5–20 mg/24 h v.o.</td></tr>
+    <tr><td><span class="sw" style="background:var(--bzd)"></span>Ácido valproico</td><td>Delirium refractario permanente</td><td>Carga 28 mg/kg · mantenimiento 150 mg/día en 3–4 dosis</td></tr>
+  </table>
+  </div>
+  <p class="muted" style="font-size:.82rem">Tabla del protocolo institucional (borrador «Protocolo de sedación»). Los antipsicóticos se mantienen solo mientras duren los síntomas y a la menor dosis posible; vigilancia de QTc con haloperidol y valproato.</p>
+
+<!-- ================= 6. BNM ================= -->
 <section class="part" id="p5">
-  <div class="part-h"><span class="k">PARTE 5</span><h2>Bloqueo neuromuscular (BNM)</h2></div>
+  <div class="part-h"><span class="k">PARTE 6</span><h2>Bloqueo neuromuscular (BNM)</h2></div>
   <div class="flowwrap">
     <div class="algo" style="margin:0">
       <div class="rot" style="background:var(--bnm)">BLOQUEO NEUROMUSCULAR</div>
@@ -827,9 +936,89 @@ footer{max-width:1240px;margin:0 auto;padding:6px 18px 40px;color:var(--muted);f
   </div>
 </section>
 
-<!-- ================= 6. TABLA RÁPIDA ================= -->
+<!-- ================= 7. ECMO / SOPORTE CIRCULATORIO ================= -->
+<section class="part" id="p-ecmo">
+  <div class="part-h"><span class="k">PARTE 7</span><h2>Sedoanalgesia en soporte mecánico circulatorio (ECMO)</h2></div>
+  <p class="muted" style="font-size:.85rem;margin-top:-6px">Integrado del borrador institucional. Faltan estudios con recomendaciones sólidas de dosificación en ECMO: individualizar, monitorizar y ajustar por objetivos.</p>
+
+  <div class="flowwrap">
+    <div class="algo" style="margin:0">
+      <div class="rot" style="background:var(--inh)">SEDOANALGESIA EN ECMO</div>
+      <div class="flow sp">
+        <div class="n q">Inicio del soporte · canulación<span class="d">Guías ELSO: sedación y, generalmente, BNM durante la canulación y las primeras 12–24 h</span></div>
+        <div class="ar"></div>
+        <div class="n alert">¿Por qué sedación profunda al inicio?<span class="d">Evitar la respiración espontánea (embolismo aéreo durante la canulación) · minimizar el gasto metabólico · evitar movimientos que dificulten la canulación · garantizar confort</span></div>
+        <div class="ar"></div>
+        <div class="n q">¿Paciente estabilizado?</div>
+        <div class="ar"></div>
+        <div class="n end">Superficializar lo antes posible<span class='d'>Sedación ligera precoz (propofol para profunda, dexmedetomidina para superficial, fentanilo como analgésico según series en ECMO-VV) · detener o reducir al mínimo para exploración neurológica · BNM en perfusión no estrictamente necesario durante el mantenimiento (en una encuesta en SDRA severo con ECMO-VV solo un 1 % lo continuó a las 48 h)</span></div>
+        <div class="ar"></div>
+        <div class="n">Ajuste por objetivos y reevaluación diaria<span class="d">La variable ECMO en sí no se asoció a mayor requerimiento de analgosedación: sí la gravedad, las dosis altas de opioides y la edad · monitorizar con BIS/NOL y ajustar por objetivos</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:20px">7.1 · Por qué cambian las dosis: farmacocinética</h3>
+  <div class="g3">
+    <div class="card"><h4>Enfermedad crítica</h4><ul class="tight"><li>↑ aclaramiento y ↑ volumen de distribución</li><li>Alteración de la unión a proteínas</li><li>↑ gasto cardiaco, vasodilatación, fuga capilar, resucitación con volumen, proteínas plasmáticas alteradas</li></ul></div>
+    <div class="card"><h4>Circuito extracorpóreo</h4><ul class="tight"><li><b>Adsorción o secuestro</b> del fármaco: principalmente tubuladuras, menos en el oxigenador</li><li>A mayor <b>lipofilicidad</b> y unión a proteínas, mayor secuestro</li><li>Saturación de los puntos de unión tras horas → riesgo de <b>toxicidad</b> con dosis elevadas mantenidas</li><li>El circuito puede actuar como <b>reservorio</b>: libera fármaco aun tras suspenderlo (efecto residual)</li></ul></div>
+    <div class="card"><h4>Respuesta inflamatoria</h4><ul class="tight"><li>Asociada al dispositivo → mayor aumento del volumen de distribución</li><li>Dosis mayores percibidas por el 60 % de facultativos, atribuibles a gravedad, edad y opioides altos más que a la ECMO</li><li>En la mayoría de centros no hay protocolo específico: manejo a criterio del clínico responsable</li></ul></div>
+  </div>
+
+  <h3 style="margin-top:20px">7.2 · Elección de fármacos</h3>
+  <div class="g3">
+    <div class="card"><h4>Inducción del soporte</h4><ul class="tight"><li>Hipnóticos IV: <b>etomidato 0,2–0,3 mg/kg</b> + midazolam</li><li>Opioides: <b>fentanilo</b></li><li>Vigilar hipotensión en la inducción (vasodilatadores y betabloqueantes previos, escasa reserva miocárdica, efectos de los anestésicos, presión positiva → pueden precisar <b>vasopresores e inotrópicos</b>; los fluidos pueden no bastar y empeorar la congestión)</li></ul></div>
+    <div class="card"><h4>Mantenimiento</h4><ul class="tight"><li>Combinación de anestésicos IV e inhalados (guías recientes)</li><li><b>Propofol con precaución</b> en hipertensión pulmonar pre y poscapilar (vasodilatación)</li><li>Preservar la <b>función del ventrículo derecho</b>: la mayoría de agentes afectan poco a las resistencias pulmonares, pero pueden deprimir la contractilidad del VD (acoplamiento VD–circulación pulmonar)</li><li>Relajantes musculares: se ha reportado ↑ de resistencias vasculares pulmonares y deterioro del VD — usar con precaución y a dosis mínimas</li></ul></div>
+    <div class="card"><h4>Vía inhalada vs IV</h4><ul class="tight"><li>Etheres fluorados (sevoflurano, desflurano, isoflurano): presuntos efectos cardioprotectores, <b>sin diferencias clínicas</b> frente a IV en cirugía coronaria (NEJM 2019)</li><li>En <b>ECMO veno-arterial</b> se prefieren los agentes <b>intravenosos</b>: con flujo pulmonar disminuido los inhalados pueden no absorberse bien</li><li>Recordar la <b>alerta MT-ND4 (ascendencia materna venezolana)</b> antes de cualquier halogenado — parte 4.3</li></ul></div>
+  </div>
+
+  <h3 style="margin-top:22px">7.3 · Algoritmo propuesto de analgosedación en ECMO</h3>
+  <p class="muted" style="font-size:.85rem;margin-top:-4px">Romera-Ortega MA, Chamorro-Jambrina C. Estrategias de analgosedación en pacientes con ECMO. Med Intensiva 2023;47:165-9 (Figura 1 del protocolo).</p>
+  <div class="flowwrap">
+    <div class="algo" style="margin:0">
+      <div class="rot" style="background:var(--inh)">ALGORITMO · ANALGOSEDACIÓN EN ECMO</div>
+      <div class="flow sp">
+        <div class="n q">¿Sedación profunda?<span class="d">Paciente con ECMO que precisa analgosedación</span></div>
+        <div class="ar t"><span class="lbl no">NO · sedación ligera</span></div>
+        <div class="qr"><div class="n q">¿Sedación profunda?</div><div class="sd"><span class="hl"></span><span class="lbl si">SÍ</span><span class="hl ah"></span><div class="n end">SEDACIÓN LIGERA<span class='d'><b>Analgesia multimodal:</b> opioides (remifentanilo 0,5–12 µg/kg/h) · medir con EVA/EVN/ESCID por turno — <b>± Sedación:</b> dexmedetomidina ± propofol · RASS/turno + CAM-ICU</span></div></div></div>
+        <div class="ar"></div>
+        <div class="n alert">ANALGESIA (rama profunda)<span class="d"><b>Opioides:</b> fentanilo (máx 200 µg/h) · morfina (máx 10 mg/h; evitar en inestabilidad hemodinámica, fallo renal y broncoespasmo) — <b>Monitorizar:</b> ESCID/turno · ANI/NOL</span></div>
+        <div class="ar"></div>
+        <div class="n alert">SEDACIÓN (rama profunda)<span class="d">Inestabilidad hemodinámica ⇒ <b>midazolam</b> · <b>propofol</b> · alternativa: halogenados (isoflurano, sevoflurano) — <b>Monitorizar:</b> RASS/turno · pEEG tipo BIS (evitar &lt;40 y/o tasa de supresión; si EMG, valorar dosis baja puntual de BNM) · si propofol: lactato, CK y triglicéridos</span></div>
+        <div class="ar"></div>
+        <div class="n q">¿Asincronía a pesar de optimizar VM, ECMO y analgosedación?</div>
+        <div class="ar t"><span class="lbl no">NO</span></div>
+        <div class="qr"><div class="n q">¿Asincronía refractaria?</div><div class="sd"><span class="hl"></span><span class="lbl si">SÍ</span><span class="hl ah"></span><div class="n bnm">BNM<span class='d'>Preferible BNM intermitente · si uso frecuente: perfusión (cisatracurio 0,05–0,18 mg/kg/h; alternativa rocuronio 0,2–0,8 mg/kg/h) · Monitorizar TOF, BIS, ANI/NOL</span></div></div></div>
+        <div class="ar"></div>
+        <div class="n q">¿Mejoría clínica?</div>
+        <div class="ar t"><span class="lbl no">NO</span></div>
+        <div class="qr"><div class="n q">¿Mejoría clínica?</div><div class="sd"><span class="hl"></span><span class="lbl si">SÍ</span><span class="hl ah"></span><div class="n end">SEDACIÓN SECUENCIAL<span class='d'><b>Analgesia multimodal:</b> opioides (valorar remifentanilo) · <b>Sedación:</b> propofol ± α2-agonista</span></div></div></div>
+        <div class="ar"></div>
+        <div class="n q">¿Analgo-sedación difícil? → ¿Problema de ANALGESIA?<span class="d">Dolor no controlado o abstinencia</span></div>
+        <div class="ar t"><span class="lbl no">NO → valorar por RASS</span></div>
+        <div class="qr"><div class="n q">¿Problema de analgesia?</div><div class="sd"><span class="hl"></span><span class="lbl si">SÍ</span><span class="hl ah"></span><div class="n end">ANALGESIA<span class='d'>Valorar rotación opioide · metadona · coadyuvantes: ketamina IV 0,05–0,5 mg/kg/h · α2-agonistas (dexmedetomidina, clonidina)</span></div></div></div>
+        <div class="ar"></div>
+        <div class="n q">RASS −4 / −5 · BIS 40–60<span class="d">Profundidad insuficiente: volver a la monitorización de la rama profunda e intensificar sedación</span></div>
+        <div class="ar"></div>
+        <div class="n q">RASS ≥ +2 → ¿Delirium?<span class="d">Considerar problemas de tolerancia, abstinencia y delirium · se excluye el delirium por abstinencia</span></div>
+        <div class="ar t"><span class="lbl no">NO</span></div>
+        <div class="qr"><div class="n q">¿Delirium?</div><div class="sd"><span class="hl"></span><span class="lbl si">SÍ</span><span class="hl ah"></span><div class="n end">DELIRIUM HIPERACTIVO<span class='d'>Intentar retirada de BZD y otros fármacos deliriógenos · α2-agonistas IV (dexmedetomidina) · considerar añadir antipsicóticos (haloperidol, quetiapina…) · refractario: valorar valproato</span></div></div></div>
+        <div class="ar"></div>
+        <div class="n end">SEDACIÓN (sin delirium)<span class='d'>Si disponible: halogenados (isoflurano, sevoflurano) · Alternativas: midazolam ≤0,2 mg/kg/h + propofol ≤4 mg/kg/h · asociar α2-agonistas (dexmedetomidina máx 1,5 µg/kg/h, clonidina) · valorar ketamina coadyuvante · intentar reducción gradual de BZD si es posible · excepcional: tiopental · si no hay contraindicación, restaurar la medicación habitual (psicótropos)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:16px"><b>Dato farmacocinético clave (ECMO-VV).</b> En pacientes con SDRA severo se ha descrito un <b>aumento transitorio del aclaramiento de propofol y fentanilo</b> tras el inicio del soporte, con normalización en las primeras 8 h. A pesar de ello <b>no se ha visto infrasedación, sino sobresedación</b> en la mayoría de pacientes: refuerza individualizar dosis, reevaluar a diario y usar monitorización objetiva (BIS/NOL).</div>
+  <figure style="margin:20px 0 0">
+    <img alt="Figura 1. Algoritmo propuesto para analgosedación en pacientes con oxigenación por membrana extracorpórea (ECMO)" src="data:image/jpeg;base64,%s" style="max-width:100%%;height:auto;border-radius:10px">
+    <figcaption class="muted" style="font-size:.8rem;margin-top:8px"><b>Figura 1.</b> Algoritmo propuesto para analgosedación en pacientes con oxigenación por membrana extracorpórea (ECMO) — imagen original del protocolo. ANI®: índice de analgesia nocicepción; BIS®: índice bispectral; BNM: bloqueante neuromuscular; BZD: benzodiacepinas; CAM-ICU: Confusion Assessment Method for the ICU; CK: creatincinasa; EEG: electroencefalograma; EMG: electromiograma; ESCID: escala de conductas indicadoras de dolor; EVA: escala visual analógica; EVN: escala verbal numérica; NOL®: nociception level index; RASS: Richmond Agitation Sedation Scale; TOF: train of four; TS: tasa de supresión electroencefalográfica; VM: ventilación mecánica.</figcaption>
+  </figure>
+</section>
+
+<!-- ================= 8. TABLA RÁPIDA ================= -->
 <section class="part" id="p6">
-  <div class="part-h"><span class="k">PARTE 6</span><h2>Tabla rápida de consulta</h2></div>
+  <div class="part-h"><span class="k">PARTE 8</span><h2>Tabla rápida de consulta</h2></div>
   <div style="overflow-x:auto">
   <table class="sum num">
     <tr><th>Fármaco</th><th>Preparación</th><th>Dosis</th><th>Lugar en el protocolo</th><th>Vigilar</th></tr>
@@ -875,6 +1064,12 @@ footer{max-width:1240px;margin:0 auto;padding:6px 18px 40px;color:var(--muted);f
     <li>Márquez P, et al. Recomendaciones anestésicas frente a una variante genética mitocondrial (MT-ND4 m.11232T&gt;C). Rev Chil Anest 2026;55(2). <a href="https://revistachilenadeanestesia.cl/revchilanestv55n2-18-2/">https://revistachilenadeanestesia.cl/revchilanestv55n2-18-2/</a></li>
     <li>SEFH. Infografía: anestesia general en linaje materno venezolano, riesgos y papel de la farmacia hospitalaria. <a href="https://gruposdetrabajo.sefh.es/infografias/backend/pdfs/anestesia_general_linaje_materno_venezuela_riesgos_rol_farmacia_hospitalaria.pdf">https://gruposdetrabajo.sefh.es/infografias/backend/pdfs/anestesia_general_linaje_materno_venezuela_riesgos_rol_farmacia_hospitalaria.pdf</a></li>
     <li>Objective monitoring of acute pain and nociception in anaesthesia and intensive care (NOL). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12793994/">https://pmc.ncbi.nlm.nih.gov/articles/PMC12793994/</a> · Ensayo NOL en UCI: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11230048/">https://pmc.ncbi.nlm.nih.gov/articles/PMC11230048/</a></li>
+    <li>Extracorporeal Life Support Organization (ELSO). ELSO guidelines for cardiopulmonary extracorporeal life support. Version 1.4. Ann Arbor (MI): ELSO; 2017.</li>
+    <li>Romera-Ortega MA, Chamorro-Jambrina C. Estrategias de analgosedación en pacientes con ECMO. Med Intensiva 2023;47:165-9.</li>
+    <li>Saeed D, Feldman D, El Banayosy A, et al. The 2023 International Society for Heart and Lung Transplantation Guidelines for Mechanical Circulatory Support: A 10-Year Update. J Heart Lung Transplant 2023;42:e1-222.</li>
+    <li>Landoni G, Lomivorotov VV, Nigro Neto C, et al. Volatile anesthetics versus total intravenous anesthesia for cardiac surgery. N Engl J Med 2019;380:1214-25.</li>
+    <li>Morales Castro D, Balzani E, Abdul-Aziz MH, et al. Propofol and fentanyl pharmacokinetics and pharmacodynamics in extracorporeal membrane oxygenation. Ann Am Thorac Soc 2025;22:121-9.</li>
+    <li>Chamorro C, Silva JA; Grupo de Trabajo de Analgesia y Sedación de la SEMICYUC. Monitorización del bloqueo neuromuscular. Med Intensiva 2008;32 Supl 1:53-8.</li>
   </ol>
   <p class="muted" style="font-size:.82rem">Las dosis no referenciadas a una ficha técnica corresponden a rangos de uso habitual en UCI y deben contrastarse con el protocolo local y la farmacia del hospital.</p>
 </section>
@@ -887,15 +1082,20 @@ footer{max-width:1240px;margin:0 auto;padding:6px 18px 40px;color:var(--muted);f
     <tr><td class="c"><b>1</b></td><td>12/10/2026</td><td>Versión inicial: principios, escalas (RASS, ESCID, EVA/EVN, NOL, BIS, CAM-ICU, TOF), árboles de sedación ligera y profunda, 12 fichas de fármacos con calculadora de mL/h, BNM, tabla rápida y bibliografía.</td></tr>
     <tr><td class="c"><b>2</b></td><td>12/10/2026</td><td>«AF materna Venezolano» aclarado por el autor: <b>ascendencia materna venezolana</b>. Se añade como contraindicación de la sedación inhalada, separada de la hipertermia maligna, con una alerta en la ficha de isoflurano, en el árbol 3.A, en la tabla rápida y en errores frecuentes, y con nuevas referencias (SEFF, Rev Chil Anest, SEFH).</td></tr>
     <tr><td class="c"><b>3</b></td><td>12/10/2026</td><td>Número de versión visible y esta tabla de control. Pregunta obligatoria sobre ascendencia materna venezolana en los principios generales y aviso en el árbol de sedación profunda (3.B), donde el isoflurano aparece en las dos ramas.</td></tr>
+    <tr><td class="c"><b>4</b></td><td>22/12/2026</td><td>Fusión con el borrador institucional «Protocolo de sedación». Nueva <b>parte 5 · Delirium</b> (tipos, factores de riesgo, prevención, umbrales CAM-ICU/ICDSC y delirium subsindrómico, algoritmo de tratamiento por tipos, ácido valproico en el refractario, prohibición de benzodiacepinas salvo deprivación) y nueva <b>parte 7 · Sedoanalgesia en ECMO y soporte mecánico circulatorio</b> (recomendaciones ELSO, farmacocinética paciente-circuito, elección de fármacos con dosis de inducción, dato de propofol/fentanilo en ECMO-VV, algoritmo de superficialización). Bibliografía ampliada (ELSO, ISHLT 2023, NEJM 2019, Ann Am Thorac Soc 2025, Med Intensiva).</td></tr>
+    <tr><td class="c"><b>5</b></td><td>22/12/2026</td><td>Nueva sección <b>7.3 · Algoritmo propuesto de analgosedación en ECMO</b> (Romera-Ortega y Chamorro-Jambrina, Med Intensiva 2023): árbol completo con sedación ligera vs profunda (dosis máximas de fentanilo 200 µg/h y morfina 10 mg/h, midazolam si inestabilidad, halogenados como alternativa), BNM por asincronía (cisatracurio 0,05–0,18 / rocuronio 0,2–0,8 mg/kg/h), sedación secuencial, manejo de la analgo-sedación difícil (rotación opioide, metadona, ketamina, α2-agonistas) y delirium hiperactivo, con los objetivos de RASS/BIS. Se añade la Figura 1 original del protocolo.</td></tr>
+    <tr><td class="c"><b>6</b></td><td>22/12/2026</td><td>Nueva sección <b>5.2 · Fármacos para el control del delirium</b>: tabla del protocolo institucional con dexmedetomidina, clonidina, haloperidol, quetiapina, risperidona, olanzapina y ácido valproico (indicación y dosis).</td></tr>
+    <tr><td class="c"><b>7</b></td><td>22/12/2026</td><td>Nueva sección <b>4.4 · Tablas de fármacos del protocolo institucional</b>: no opiáceos (8 fármacos), opiáceos iv (morfina, fentanilo, remifentanilo, metadona), sedantes iv (propofol, isoflurano, dexmedetomidina, remifentanilo, ketamina, midazolam) y relajantes (rocuronio, cisatracurio), con grupo, indicación, precauciones y dosis.</td></tr>
   </table>
   <h3 style="margin-top:16px">Pendiente de confirmar por el autor</h3>
   <ul class="tight">
     <li>Escala de dolor según el nivel de RASS (actualmente: EVA/EVN con RASS 0 a −2, ESCID con RASS −3, NOL con RASS −4/−5 o con BNM).</li>
     <li>Diluciones estándar del hospital para fentanilo, midazolam, clonidina y ketamina.</li>
+    <li>Dosis concretas de antipsicóticos (haloperidol, quetiapina, risperidona, olanzapina) y de ácido valproico en el delirium: no constan en el borrador de partida y deben fijarse con farmacia.</li>
   </ul>
 </section>
 </main>
-<footer>Protocolo docente de analgosedación en VM · UCI · Versión 3 · 12/10/2026 · Archivo autónomo, funciona sin conexión.</footer>
+<footer>Protocolo docente de analgosedación en VM · UCI · Versión 7 · 22/12/2026 · Archivo autónomo, funciona sin conexión.</footer>
   </div>
 </div>
 
@@ -1376,5 +1576,6 @@ document.addEventListener('DOMContentLoaded', function(){
 })();
 
 
-</script></body>
+</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+</body>
 </html>

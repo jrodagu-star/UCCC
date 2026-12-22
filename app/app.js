@@ -289,13 +289,42 @@ const SECTIONS = [
         id: 'analgosedacion-vm',
         title: 'Analgosedación en VM',
         description: 'Protocolo de analgosedación en ventilación mecánica en UCI.',
+        menu: true,
         parts: [
           {
             id: 'protocolo',
+            short: 'Protocolo',
             title: 'Protocolo de analgosedación en VM',
             description: 'Documento clínico de analgosedación en el paciente ventilado.',
+            path: '../assets/protocolos/analgosedacion-vm/protocolo-analgosedacion-vm.html?v=20261222h',
+            ext: '.html',
+            view: 'document'
+          },
+          {
+            id: 'guia-ecmo',
+            short: 'Guía ECMO',
+            title: 'Guía analgesia en ECMO',
+            description: 'Borrador del protocolo de analgesia en ECMO.',
             path: '../assets/protocolos/analgosedacion-vm/protocolo-analgosedacion-vm.pdf',
             ext: '.pdf'
+          },
+          {
+            id: 'sedacion-ligera',
+            short: 'Ligera',
+            title: 'Sedación ligera',
+            description: 'Panel de sedación ligera.',
+            path: '../assets/protocolos/analgosedacion-vm/sedacion-ligera.html?v=20261020ac',
+            ext: '.html',
+            view: 'document'
+          },
+          {
+            id: 'sedacion-profunda',
+            short: 'Profunda',
+            title: 'Sedación profunda',
+            description: 'Panel de sedación profunda.',
+            path: '../assets/protocolos/analgosedacion-vm/sedacion-profunda.html?v=20261024a',
+            ext: '.html',
+            view: 'document'
           }
         ]
       },
@@ -1171,16 +1200,34 @@ function openPartFigure(section, item, part) {
     '</div>';
   }).join('');
 
+  const posters = section.posters || (section.poster ? [section.poster] : []);
+  const poster = posters.length
+    ? '<div class="poster-row">' + posters.map((entry) =>
+        '<div class="poster-card">' +
+          '<div class="poster-stage" style="--pw:' + entry.width + ';--ph:' + entry.height + '">' +
+            '<iframe title="' + escapeHtml(entry.title) + '" src="' + escapeHtml(entry.path) + '" tabindex="-1"></iframe>' +
+            '<button type="button" class="poster-open" data-poster="' + escapeHtml(entry.title) + '" aria-label="Ampliar ' + escapeHtml(entry.title) + '"><span>Ampliar</span></button>' +
+          '</div>' +
+          '<p class="poster-name">' + escapeHtml(entry.title) + '</p>' +
+        '</div>'
+      ).join('') + '</div>'
+    : '';
+
   els.viewer.innerHTML =
     '<div class="panel tone-' + escapeHtml(section.id) + ' part-split' + (part ? ' has-preview' : '') + '">' +
       '<div class="part-split-main">' +
         '<p class="panel-lead">Elige un protocolo o herramienta de ' + escapeHtml(section.title) + '.</p>' +
         '<div class="grid">' + cards + '</div>' +
+        poster +
       '</div>' +
       (part ? partPreviewHtml(part) : '') +
     '</div>';
 
   bindSectionItems(section);
+  els.viewer.querySelectorAll('.poster-open').forEach((posterBtn) => {
+    const posterItem = posters.find((entry) => entry.title === posterBtn.dataset.poster);
+    if (posterItem) posterBtn.addEventListener('click', () => openPoster(posterItem));
+  });
   els.viewer.querySelectorAll('.part-figure-icon').forEach((btn) => {
     btn.addEventListener('click', () => {
       const next = (item.parts || []).find((entry) => entry.id === btn.dataset.partId);
