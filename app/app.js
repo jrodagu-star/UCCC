@@ -168,6 +168,7 @@ const SECTIONS = [
         parts: [
           {
             id: 'protocolo-original',
+            short: 'Original',
             title: 'Protocolo original',
             description: 'Protocolo de anticoagulación y hemostasia en pacientes con ECMO.',
             path: '../assets/protocolos/anticoagulacion-ecmo/protocolo-anticoagulacion-hemostasia-ecmo.pdf',
@@ -175,6 +176,7 @@ const SECTIONS = [
           },
           {
             id: 'calculadora',
+            short: 'Calculadora',
             title: 'Calculadora anticoagulación',
             description: 'Calculadora de anticoagulación a pie de cama: ECMO, Impella y ECPELLA.',
             path: '../assets/protocolos/anticoagulacion-ecmo/calculadora-anticoagulacion.html?v=20261222a',
@@ -183,6 +185,7 @@ const SECTIONS = [
           },
           {
             id: 'guia',
+            short: 'Guía',
             title: 'Guía de anticoagulación y hemostasia en ECMO e Impella (UCI)',
             description: 'Guía de anticoagulación y hemostasia en ECMO e Impella en UCI.',
             path: '../assets/protocolos/anticoagulacion-ecmo/guia-anticoagulacion-hemostasia-ecmo-impella.html?v=20261222a',
@@ -191,6 +194,7 @@ const SECTIONS = [
           },
           {
             id: 'hoja-resumen',
+            short: 'Hoja resumen',
             title: 'Hoja resumen',
             description: 'Hoja resumen de anticoagulación a pie de cama en ECMO e Impella.',
             path: '../assets/protocolos/anticoagulacion-ecmo/hoja-resumen.html?v=20261222a',
@@ -199,6 +203,7 @@ const SECTIONS = [
           },
           {
             id: 'resumen-enfermeria',
+            short: 'Enfermería',
             title: 'Protocolo resumen enfermería',
             description: 'Resumen del protocolo de anticoagulación para enfermería.',
             path: '../assets/protocolos/anticoagulacion-ecmo/protocolo-resumen-enfermeria.pdf',
@@ -1051,32 +1056,7 @@ function openItem(sectionId, itemId) {
   els.meta.textContent = parts.length + ' documentos';
 
   if (item.menu) {
-    const rows = parts.map((part) =>
-      '<button type="button" class="doc-menu-item" data-part-id="' + escapeHtml(part.id) + '">' +
-        iconHtml(itemKind(part)) +
-        '<span class="doc-menu-text">' +
-          '<span class="card-title">' + escapeHtml(part.title) + '</span>' +
-          '<span class="card-desc">' + escapeHtml(part.description || '') + '</span>' +
-        '</span>' +
-        '<span class="card-cta">Abrir</span>' +
-      '</button>'
-    ).join('');
-    els.viewer.innerHTML =
-      '<div class="panel tone-' + escapeHtml(section.id) + '">' +
-        '<div class="panel-head">' +
-          '<p class="panel-lead" style="margin:0">Elige el documento que quieres visualizar.</p>' +
-          '<button type="button" class="btn" id="backToSectionBtn">Volver</button>' +
-        '</div>' +
-        '<div class="doc-menu" role="menu" aria-label="' + escapeHtml(item.title) + '">' + rows + '</div>' +
-      '</div>';
-    const menuBack = document.getElementById('backToSectionBtn');
-    if (menuBack) menuBack.addEventListener('click', () => openSection(section.id));
-    els.viewer.querySelectorAll('[data-part-id]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const part = parts.find((entry) => entry.id === btn.dataset.partId);
-        if (part) openPart(section, item, part);
-      });
-    });
+    openPartFigure(section, item, null);
     return;
   }
 
@@ -1131,8 +1111,89 @@ function openExternal(section, item) {
   if (closeBtn) closeBtn.addEventListener('click', () => openSection(section.id));
 }
 
+function partFigureHtml(item, selectedId) {
+  return '<div class="part-figure" role="group" aria-label="Documentos del protocolo">' +
+    (item.parts || []).map((part) =>
+      '<button type="button" class="part-figure-icon' + (part.id === selectedId ? ' is-on' : '') + '" data-part-id="' + escapeHtml(part.id) + '" aria-pressed="' + (part.id === selectedId ? 'true' : 'false') + '" aria-label="' + escapeHtml(part.title) + '">' +
+        iconHtml(itemKind(part)) +
+        '<span>' + escapeHtml(part.short || part.title) + '</span>' +
+      '</button>'
+    ).join('') +
+  '</div>';
+}
+
+function partPreviewHtml(part) {
+  const src = part.path;
+  return '<div class="part-preview">' +
+    '<div class="doc-toolbar">' +
+      '<div class="doc-toolbar-title">' + escapeHtml(part.title) + '</div>' +
+      '<div class="doc-toolbar-actions">' +
+        '<a class="btn" href="' + escapeHtml(src) + '" target="_blank" rel="noopener noreferrer">Abrir en pestaña</a>' +
+        '<button type="button" class="btn btn-accent" id="closePreviewBtn">Cerrar</button>' +
+      '</div>' +
+    '</div>' +
+    '<iframe class="doc-frame" title="' + escapeHtml(part.title) + '" src="' + escapeHtml(src) + '"></iframe>' +
+  '</div>';
+}
+
+function openPartFigure(section, item, part) {
+  setCover(false);
+  state.sectionId = section.id;
+  state.itemId = item.id;
+  setActiveNav(section.id);
+  els.title.textContent = section.title;
+  setPageBrand(false);
+  showSectionTeam(section.id);
+  renderSectionSubtitle(section);
+  const items = visibleItems(section);
+  els.meta.textContent = part ? part.title : items.length + ' recurso' + (items.length === 1 ? '' : 's');
+
+  const banner = itemIcon(item);
+  const updated = formatUpdateDate(item.updated);
+  const head = updated
+    ? '<span class="card-icon-row">' + banner +
+        '<span class="card-updated"><span class="card-updated-label">Actualización</span><time datetime="' + escapeHtml(item.updated) + '">' + escapeHtml(updated) + '</time></span>' +
+      '</span>'
+    : banner;
+
+  const cards = items.map((entry) => {
+    if (entry.id !== item.id) return sectionItemCard(section, entry);
+    const figureCard =
+      '<div class="card part-figure-card">' +
+        head +
+        '<span class="card-title">' + escapeHtml(item.title) + '</span>' +
+        '<span class="card-desc">' + escapeHtml(item.description || '') + '</span>' +
+        partFigureHtml(item, part && part.id) +
+      '</div>';
+    return withIconKinds(cardWithAssignees(figureCard, peopleForItem(section.id, item.id)), item);
+  }).join('');
+
+  els.viewer.innerHTML =
+    '<div class="panel tone-' + escapeHtml(section.id) + ' part-split' + (part ? ' has-preview' : '') + '">' +
+      '<div class="part-split-main">' +
+        '<p class="panel-lead">Elige un protocolo o herramienta de ' + escapeHtml(section.title) + '.</p>' +
+        '<div class="grid">' + cards + '</div>' +
+      '</div>' +
+      (part ? partPreviewHtml(part) : '') +
+    '</div>';
+
+  bindSectionItems(section);
+  els.viewer.querySelectorAll('.part-figure-icon').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = (item.parts || []).find((entry) => entry.id === btn.dataset.partId);
+      if (next) openPartFigure(section, item, next);
+    });
+  });
+  const closeBtn = document.getElementById('closePreviewBtn');
+  if (closeBtn) closeBtn.addEventListener('click', () => openPartFigure(section, item, null));
+}
+
 function openPart(section, item, part) {
   if (!part) return;
+  if (item.menu) {
+    openPartFigure(section, item, part);
+    return;
+  }
   const ext = (part.ext || extFromPath(part.path) || '').toLowerCase();
   const src = part.path;
   els.title.textContent = part.title;
