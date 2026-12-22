@@ -697,15 +697,13 @@ button { border: 0; background: none; color: inherit; }
   z-index: 3;
 }
 .part-anchor {
-  position: relative;
   display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
   flex: 0 0 auto;
 }
 .part-figure {
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 0;
-  z-index: 5;
   display: flex;
   flex-direction: column;
   gap: 2px;
