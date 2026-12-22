@@ -688,26 +688,30 @@ button { border: 0; background: none; color: inherit; }
 .panel.part-split.has-preview .grid {
   grid-template-columns: minmax(0, 1fr);
 }
-.part-figure-card {
-  cursor: default;
-  overflow: visible;
+.panel.part-split .grid {
+  align-items: start;
 }
-.card-slot:has(.part-figure-card) {
-  overflow: visible;
-  z-index: 3;
-}
-.part-anchor {
-  display: inline-flex;
+.part-menu-block {
+  display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 6px;
-  flex: 0 0 auto;
+  min-width: 0;
+}
+.part-menu-block > .card,
+.part-menu-block > .card-slot {
+  width: 100%;
+  align-self: stretch;
+}
+.part-figure-card {
+  cursor: default;
 }
 .part-figure {
   display: flex;
   flex-direction: column;
   gap: 2px;
   min-width: 156px;
+  margin-left: 16px;
   padding: 6px;
   border-radius: 12px;
   background: #fff;
