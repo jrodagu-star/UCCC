@@ -1150,11 +1150,12 @@ function openPartFigure(section, item, part) {
 
   const banner = itemIcon(item);
   const updated = formatUpdateDate(item.updated);
+  const anchored = '<span class="part-anchor">' + banner + partFigureHtml(item, part && part.id) + '</span>';
   const head = updated
-    ? '<span class="card-icon-row">' + banner +
+    ? '<span class="card-icon-row">' + anchored +
         '<span class="card-updated"><span class="card-updated-label">Actualización</span><time datetime="' + escapeHtml(item.updated) + '">' + escapeHtml(updated) + '</time></span>' +
       '</span>'
-    : banner;
+    : anchored;
 
   const cards = items.map((entry) => {
     if (entry.id !== item.id) return sectionItemCard(section, entry);
@@ -1163,7 +1164,7 @@ function openPartFigure(section, item, part) {
         head +
         '<span class="card-title">' + escapeHtml(item.title) + '</span>' +
         '<span class="card-desc">' + escapeHtml(item.description || '') + '</span>' +
-        partFigureHtml(item, part && part.id) +
+        '<span class="card-cta">Abrir</span>' +
       '</div>';
     return withIconKinds(cardWithAssignees(figureCard, peopleForItem(section.id, item.id)), item);
   }).join('');
