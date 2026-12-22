@@ -164,12 +164,44 @@ const SECTIONS = [
         description: 'Autor: Asier',
         updated: '2026-12-09',
         icon: '../assets/formacion/ecmo/icono-protocolo-hm.png',
+        menu: true,
         parts: [
           {
-            id: 'protocolo',
-            title: 'Protocolo de anticoagulación y hemostasia en pacientes con ECMO',
-            description: 'Autor: Asier',
+            id: 'protocolo-original',
+            title: 'Protocolo original',
+            description: 'Protocolo de anticoagulación y hemostasia en pacientes con ECMO.',
             path: '../assets/protocolos/anticoagulacion-ecmo/protocolo-anticoagulacion-hemostasia-ecmo.pdf',
+            ext: '.pdf'
+          },
+          {
+            id: 'calculadora',
+            title: 'Calculadora anticoagulación',
+            description: 'Calculadora de anticoagulación a pie de cama: ECMO, Impella y ECPELLA.',
+            path: '../assets/protocolos/anticoagulacion-ecmo/calculadora-anticoagulacion.html?v=20261222a',
+            ext: '.html',
+            view: 'document'
+          },
+          {
+            id: 'guia',
+            title: 'Guía de anticoagulación y hemostasia en ECMO e Impella (UCI)',
+            description: 'Guía de anticoagulación y hemostasia en ECMO e Impella en UCI.',
+            path: '../assets/protocolos/anticoagulacion-ecmo/guia-anticoagulacion-hemostasia-ecmo-impella.html?v=20261222a',
+            ext: '.html',
+            view: 'document'
+          },
+          {
+            id: 'hoja-resumen',
+            title: 'Hoja resumen',
+            description: 'Hoja resumen de anticoagulación a pie de cama en ECMO e Impella.',
+            path: '../assets/protocolos/anticoagulacion-ecmo/hoja-resumen.html?v=20261222a',
+            ext: '.html',
+            view: 'document'
+          },
+          {
+            id: 'resumen-enfermeria',
+            title: 'Protocolo resumen enfermería',
+            description: 'Resumen del protocolo de anticoagulación para enfermería.',
+            path: '../assets/protocolos/anticoagulacion-ecmo/protocolo-resumen-enfermeria.pdf',
             ext: '.pdf'
           }
         ]
@@ -1017,6 +1049,36 @@ function openItem(sectionId, itemId) {
   setPageBrand(false);
   els.crumbs.textContent = 'UCC Cardiológicos HM / ' + section.title + ' / ' + item.title;
   els.meta.textContent = parts.length + ' documentos';
+
+  if (item.menu) {
+    const rows = parts.map((part) =>
+      '<button type="button" class="doc-menu-item" data-part-id="' + escapeHtml(part.id) + '">' +
+        iconHtml(itemKind(part)) +
+        '<span class="doc-menu-text">' +
+          '<span class="card-title">' + escapeHtml(part.title) + '</span>' +
+          '<span class="card-desc">' + escapeHtml(part.description || '') + '</span>' +
+        '</span>' +
+        '<span class="card-cta">Abrir</span>' +
+      '</button>'
+    ).join('');
+    els.viewer.innerHTML =
+      '<div class="panel tone-' + escapeHtml(section.id) + '">' +
+        '<div class="panel-head">' +
+          '<p class="panel-lead" style="margin:0">Elige el documento que quieres visualizar.</p>' +
+          '<button type="button" class="btn" id="backToSectionBtn">Volver</button>' +
+        '</div>' +
+        '<div class="doc-menu" role="menu" aria-label="' + escapeHtml(item.title) + '">' + rows + '</div>' +
+      '</div>';
+    const menuBack = document.getElementById('backToSectionBtn');
+    if (menuBack) menuBack.addEventListener('click', () => openSection(section.id));
+    els.viewer.querySelectorAll('[data-part-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const part = parts.find((entry) => entry.id === btn.dataset.partId);
+        if (part) openPart(section, item, part);
+      });
+    });
+    return;
+  }
 
   const partCards = parts.map((part) => cardWithAssignees(
       '<button type="button" class="card" data-part-id="' + escapeHtml(part.id) + '">' +

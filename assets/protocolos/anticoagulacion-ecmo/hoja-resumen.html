@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoja Resumen — anticoagulación a pie de cama · ECMO e Impella</title>
+<style>
+:root{
+  --paper:#FBFBF7; --panel:#FFFFFF; --ink:#12181A; --ink2:#45504F; --faint:#7B8584;
+  --rule:#D3D9D2; --rule2:#AFB9B1; --line:#C6CDC5;
+  --petrol:#0B4B47; --petrol-bg:#E8F0EE; --petrol-ln:#8FB6B0;
+  --amber:#83560A; --amber-bg:#FBF2E2; --amber-ln:#D9B679;
+  --red:#971B26; --red-bg:#FAEAEB; --red-ln:#D9A3A8;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,"Segoe UI",Roboto,sans-serif;
+  --mono:"SF Mono",ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:12.5px;line-height:1.35}
+b,strong{font-weight:700}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:400}
+
+@page{size:A4 portrait;margin:6mm 7mm}
+
+.hoja{width:210mm;min-height:297mm;padding:7mm 8mm 5mm;margin:0 auto 12px;background:var(--panel);
+  box-shadow:0 1px 5px rgba(0,0,0,.14);display:flex;flex-direction:column;gap:3mm}
+
+/* ---------- cabecera ---------- */
+.bar{display:flex;align-items:flex-end;justify-content:space-between;gap:5mm;padding-bottom:1.6mm;
+  border-bottom:2px solid var(--petrol);flex:0 0 auto}
+.eyebrow{margin:0 0 .6mm;font-size:6.8pt;letter-spacing:.15em;text-transform:uppercase;color:var(--petrol);font-weight:700}
+.bar h1{font-size:17pt;line-height:1;white-space:nowrap;letter-spacing:-.01em}
+.bar h1 span{color:var(--faint);font-size:11pt}
+.ver{display:flex;gap:4mm;margin:0;flex:0 0 auto}
+.ver div{margin:0}
+.ver dt{font-size:6pt;letter-spacing:.11em;text-transform:uppercase;color:var(--faint)}
+.ver dd{margin:0;font-family:var(--mono);font-size:7.6pt;color:var(--ink2);white-space:nowrap}
+.pbtn{border:1px solid var(--petrol);background:var(--petrol);color:#fff;font-family:var(--sans);font-size:8pt;
+  font-weight:700;letter-spacing:.05em;padding:1.4mm 2.8mm;border-radius:2px;cursor:pointer;flex:0 0 auto}
+.pbtn:hover{background:#083B38}
+
+/* ---------- tarjetas ---------- */
+.card{border:1px solid var(--rule);border-radius:2px;padding:1.3mm 1.8mm 1.7mm;break-inside:avoid}
+.card>h2{display:flex;align-items:center;gap:2.2mm;font-size:11pt;line-height:1.12;
+  padding:1.25mm 1.8mm 1.2mm;margin:-1.3mm -1.8mm 1.6mm;background:var(--petrol);color:#fff;
+  border-bottom:1px solid #083B38;border-radius:1px 1px 0 0}
+.card>h2 .tag{font-family:var(--mono);font-size:7.6pt;letter-spacing:.04em;color:#fff;font-weight:700;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.55);border-radius:2px;
+  padding:.2mm 1.4mm;flex:0 0 auto}
+.card>h2 em{font-style:normal;color:rgba(255,255,255,.86);font-size:7.2pt;margin-left:auto;text-align:right;
+  letter-spacing:.01em}
+h3.sub{margin:1.8mm 0 .9mm;font-family:var(--sans);font-size:7pt;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--petrol);font-weight:700;border-bottom:1.5px solid var(--petrol-ln);padding-bottom:.55mm}
+h3.sub:first-of-type{margin-top:.4mm}
+
+/* ---------- tablas ---------- */
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{font-size:6.3pt;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);text-align:left;
+  font-weight:700;padding:.5mm 1.05mm;border-bottom:1px solid var(--rule2);vertical-align:bottom;line-height:1.15}
+th .n{display:block;font-weight:400;letter-spacing:0;text-transform:none;color:var(--faint);font-size:5.6pt}
+td{border:1px solid var(--rule);padding:.45mm 1.05mm;font-size:7.9pt;vertical-align:middle;line-height:1.2}
+td.c{text-align:center}
+td.m,.mono{font-family:var(--mono);font-size:7.5pt;white-space:nowrap}
+td.par{font-weight:700;background:#FBFCFA}
+td.tgt{background:var(--petrol-bg);font-weight:700;color:var(--petrol)}
+td.tgt small{display:block;font-weight:400;color:var(--ink2);font-size:6.6pt;letter-spacing:0}
+td.up{background:#F3F8F3}
+td.dn{background:var(--amber-bg)}
+td.stop{background:var(--red-bg);color:var(--red);font-weight:700}
+td small{font-size:6.6pt;color:var(--ink2)}
+
+.hint{margin:1.1mm 0 0;font-size:7pt;line-height:1.25;color:var(--ink2)}
+.hint b{color:var(--ink)}
+.hint.stop{color:var(--red);background:var(--red-bg);border-left:2px solid var(--red);padding:1mm 1.6mm}
+.hint.stop b{color:var(--red)}
+
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:.7mm 3mm;margin:1mm 0 0}
+.rules p{margin:0;font-size:7.2pt;line-height:1.25;padding-left:1.8mm;border-left:2px solid var(--petrol-ln);color:var(--ink2)}
+.rules p b{color:var(--ink)}
+
+/* identificacion */
+.idline{display:flex;gap:4mm;align-items:flex-end;font-size:6.2pt;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:700;flex:0 0 auto}
+.idline span{display:flex;align-items:flex-end;gap:1.5mm;flex:1 1 auto}
+.idline i{display:block;flex:1 1 auto;height:4.2mm;border-bottom:1px solid var(--line)}
+
+/* dos columnas */
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm;align-items:start}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm}
+
+.foot{margin-top:auto;padding-top:1.4mm;border-top:1px solid var(--rule);display:flex;justify-content:space-between;
+  gap:4mm;font-size:5.75pt;color:var(--faint);line-height:1.25;flex:0 0 auto}
+.foot p{margin:0;min-width:0}
+.foot p:first-child{flex:1 1 auto}
+.foot p:last-child{white-space:nowrap;flex:0 0 auto}
+.foot b{color:var(--ink2)}
+
+@media print{
+  body{background:#fff;font-size:9pt}
+  .hoja{width:auto;min-height:0;padding:0;margin:0;box-shadow:none;break-after:page;display:block}
+  .hoja:last-of-type{break-after:auto}
+  .hoja>*{margin-bottom:2mm}
+  .pbtn{display:none}
+  tr,thead{break-inside:avoid}
+  thead{display:table-header-group}
+  .card{break-inside:avoid}
+  .foot{margin-top:2mm}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== HOJA 1 ===================== -->
+<section class="hoja">
+
+  <header class="bar">
+    <div>
+      <p class="eyebrow">UCI · ECMO · Impella · ECPELLA</p>
+      <h1>Hoja Resumen <span>· anticoagulación a pie de cama</span></h1>
+    </div>
+    <dl class="ver">
+      <div><dt>Hoja</dt><dd>1 / 5</dd></div>
+      <div><dt>Versión</dt><dd>1.1</dd></div>
+    </dl>
+    <button class="pbtn" onclick="window.print()">Imprimir</button>
+  </header>
+
+  <div class="idline">
+    <span>Código de paciente<i></i></span>
+    <span>Cama<i></i></span>
+    <span>Fecha<i></i></span>
+    <span>Peso de dosificación (kg)<i></i></span>
+  </div>
+
+  <div class="card">
+    <h2><span class="tag">01</span>Diana de anticoagulación <em>una sola prueba manda en cada ajuste</em></h2>
+    <table>
+      <colgroup><col style="width:38%"><col style="width:28%"><col style="width:34%"></colgroup>
+      <thead><tr><th>Referencia</th><th>TTPa</th><th>Anti-Xa</th></tr></thead>
+      <tbody>
+        <tr><td class="par">ELSO 2021</td><td>60–90 s <small>(orientativo)</small></td><td class="mono">0,3–0,7 UI/ml</td></tr>
+        <tr><td class="par">ISTH 2023</td><td>50–70 s o ratio 2–2,5 o rango local</td><td class="mono">0,3–0,5 UI/ml</td></tr>
+        <tr><td class="par">Propuesta institucional <small>(pendiente de calibración local frente a anti-Xa)</small></td>
+            <td>Ratio <b>1,7–2,3</b></td>
+            <td class="tgt mono">0,30–0,70 UI/ml<small>0,30–0,50 si alto riesgo hemorrágico</small></td></tr>
+      </tbody>
+    </table>
+    <div class="rules">
+      <p><b>Prioridad:</b> anti-Xa si está disponible &gt; ratio de TTPa &gt; ACT. Se ajusta por <b>una</b> sola prueba; nunca por dos a la vez.</p>
+      <p><b>Todo ajuste va en % sobre la velocidad en curso</b>, no es una velocidad nueva calculada de cero.</p>
+      <p><b>0,30–0,50</b> es un estrechamiento por alto riesgo hemorrágico: se decide y se documenta, no se aplica por defecto.</p>
+      <p><b>ACT 160–180 s</b> es solo puente —canulación y primeras horas— hasta tener anti-Xa o TTPa (apartado 03); nunca como segundo objetivo simultáneo.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="tag">02</span>Perfusión de HNF · preparación y velocidad <em>500 UI/ml · jeringa de 50 ml</em></h2>
+    <table>
+      <colgroup><col style="width:22%"><col style="width:28%"><col style="width:25%"><col style="width:25%"></colgroup>
+      <thead><tr><th>Preparación estándar</th><th>Cantidad</th><th>Dosis inicial</th><th>Fórmula de velocidad</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="par">HNF 5.000 UI/ml<br>+ SF 0,9 %</td>
+          <td class="mono">5 ml (25.000 UI)<br>+ 45 ml = <b>50 ml a 500 UI/ml</b></td>
+          <td><b>10–15 UI/kg/h</b> <small>(máx. inicial 20)</small>, desde el extremo bajo, tras comprobar hemostasia</td>
+          <td class="mono">ml/h = peso × UI/kg/h ÷ 500<br><small>80 kg · 15 UI/kg/h = 2,4 ml/h</small></td>
+        </tr>
+      </tbody>
+    </table>
+    <h3 class="sub">Velocidad de perfusión (ml/h) según peso y dosis</h3>
+    <table>
+      <colgroup><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:20%"></colgroup>
+      <thead><tr><th>Peso</th><th>10 UI/kg/h</th><th>15 UI/kg/h</th><th>20 UI/kg/h</th><th>25 UI/kg/h</th></tr></thead>
+      <tbody>
+        <tr><td class="par">50 kg</td><td class="c mono">1,0</td><td class="c mono">1,5</td><td class="c mono">2,0</td><td class="c mono">2,5</td></tr>
+        <tr><td class="par">60 kg</td><td class="c mono">1,2</td><td class="c mono">1,8</td><td class="c mono">2,4</td><td class="c mono">3,0</td></tr>
+        <tr><td class="par">70 kg</td><td class="c mono">1,4</td><td class="c mono">2,1</td><td class="c mono">2,8</td><td class="c mono">3,5</td></tr>
+        <tr><td class="par">80 kg</td><td class="c mono">1,6</td><td class="c mono">2,4</td><td class="c mono">3,2</td><td class="c mono">4,0</td></tr>
+        <tr><td class="par">90 kg</td><td class="c mono">1,8</td><td class="c mono">2,7</td><td class="c mono">3,6</td><td class="c mono">4,5</td></tr>
+        <tr><td class="par">100 kg</td><td class="c mono">2,0</td><td class="c mono">3,0</td><td class="c mono">4,0</td><td class="c mono">5,0</td></tr>
+        <tr><td class="par">110 kg</td><td class="c mono">2,2</td><td class="c mono">3,3</td><td class="c mono">4,4</td><td class="c mono">5,5</td></tr>
+        <tr><td class="par">120 kg</td><td class="c mono">2,4</td><td class="c mono">3,6</td><td class="c mono">4,8</td><td class="c mono">6,0</td></tr>
+      </tbody>
+    </table>
+    <p class="hint">Luz <b>central exclusiva con válvula antirreflujo</b>: sin bolos ni lavados por esa luz, y nunca se extrae la muestra de ella. No repetir el bolo de canulación de forma sistemática. La columna de 25 UI/kg/h solo se usa si la prescripción lo autoriza.</p>
+    
+  </div>
+
+  <div class="card">
+    <h2><span class="tag">03</span>ACT · canulación y puente hasta tener anti-Xa o TTPa <em>objetivo provisional, no simultáneo</em></h2>
+    <table>
+      <colgroup><col style="width:19%"><col style="width:17%"><col style="width:44%"><col style="width:20%"></colgroup>
+      <thead><tr><th>ACT<span class="n">segundos</span></th><th>Interpretación</th><th>Actuación orientativa</th><th>Control</th></tr></thead>
+      <tbody>
+        <tr><td class="par" style="line-height:1.15">Post-bolo<br><small>50–100 UI/kg IV</small></td><td>Objetivo <b>&gt; 250–300 s</b></td><td>Bolo IV antes de canular, menor u omitido si el riesgo hemorrágico es alto. Si no se alcanza: comprobar que se administró y que la muestra es válida; el bolo adicional lo decide el equipo ECMO</td><td>3–5 min tras el bolo</td></tr>
+        <tr><td class="par mono">&lt; 160</td><td>Por debajo del rango</td><td>Comprobar bomba, vía y muestra; confirmar con anti-Xa o TTPa antes de aumentar (<b>+10 %</b> si se confirma y está autorizado)</td><td>1–2 h</td></tr>
+        <tr><td class="par mono tgt">160–180</td><td>En rango</td><td>Mantener</td><td>1–4 h según estabilidad</td></tr>
+        <tr><td class="par mono">&gt; 180–220</td><td>Por encima del rango</td><td class="dn">Valorar <b>−10 %</b> tras confirmar con anti-Xa o TTPa y descartar sangrado</td><td>1–2 h</td></tr>
+        <tr><td class="par mono stop">&gt; 220</td><td class="stop">Supraterapéutico</td><td>Avisar al intensivista; valorar reducción o pausa y vigilar sangrado</td><td>1 h y tras cambio</td></tr>
+      </tbody>
+    </table>
+    <p class="hint stop"><b>Solo para canulación y las primeras horas:</b> el ACT se usa mientras no haya anti-Xa ni TTPa disponibles o hasta alcanzar la estabilidad con la perfusión. No es un segundo objetivo simultáneo: en cuanto se disponga de <b>anti-Xa (preferente)</b> o de <b>ratio de TTPa</b>, se abandona el ACT para ajustar la dosis.</p>
+  </div>
+
+  <div class="dos">
+    <div class="card">
+      <h2><span class="tag">04</span>Ajuste por anti-Xa <em>prueba de elección</em></h2>
+      <table>
+        <colgroup><col style="width:24%"><col style="width:39%"><col style="width:19%"><col style="width:18%"></colgroup>
+        <thead><tr><th>Anti-Xa<span class="n">UI/ml</span></th><th>Ajuste</th><th>Nueva V<span class="n">ej. 2,40</span></th><th>Control</th></tr></thead>
+        <tbody>
+          <tr><td class="par mono">&lt;0,10</td><td class="up">Revisar causa; <b>+20 %</b> si autorizado <small>(×1,20)</small></td><td class="mono c">2,88</td><td>4–6 h</td></tr>
+          <tr><td class="par mono">0,10–&lt;0,30</td><td class="up"><b>+15 %</b> <small>(×1,15)</small></td><td class="mono c">2,76</td><td>4–6 h</td></tr>
+          <tr><td class="par mono tgt">0,30–0,50</td><td class="up">Mantener <small>(×1,00)</small></td><td class="mono c tgt">2,40</td><td>6 h</td></tr>
+          <tr><td class="par mono tgt">&gt;0,50–0,70</td><td class="up">Mantener <b>*</b> <small>(×1,00)</small></td><td class="mono c tgt">2,40</td><td>6 h</td></tr>
+          <tr><td class="par mono">&gt;0,70</td><td class="dn">Avisar; valorar reducción o pausa</td><td>Según prescripción</td><td>4–6 h</td></tr>
+        </tbody>
+      </table>
+      <p class="hint">* Solo si la diana es 0,30–0,70. Con diana estrecha (alto riesgo hemorrágico, 0,30–0,50) ese tramo ya está por encima del objetivo: reducir y avisar.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="tag">05</span>Ajuste por ratio de TTPa <em>si no hay anti-Xa</em></h2>
+      <table>
+        <colgroup><col style="width:23%"><col style="width:19%"><col style="width:34%"><col style="width:24%"></colgroup>
+        <thead><tr><th>Ratio</th><th>aPTT<span class="n">s*</span></th><th>Ajuste</th><th>Nueva V<span class="n">ej. 2,40</span></th></tr></thead>
+        <tbody>
+          <tr><td class="par mono">&lt;1,20</td><td class="mono">&lt;36</td><td class="up">+20 % si autorizado</td><td class="mono">2,88</td></tr>
+          <tr><td class="par mono">1,20–&lt;1,50</td><td class="mono">36–&lt;45</td><td class="up">+15 %</td><td class="mono">2,76</td></tr>
+          <tr><td class="par mono">1,50–&lt;1,70</td><td class="mono">45–&lt;51</td><td class="up">+10 %</td><td class="mono">2,64</td></tr>
+          <tr><td class="par mono tgt">1,70–2,30</td><td class="mono">51–69</td><td>Mantener</td><td class="mono">2,40</td></tr>
+          <tr><td class="par mono">&gt;2,30–2,50</td><td class="mono">&gt;69–75</td><td class="dn">−10 %</td><td class="mono">2,16</td></tr>
+          <tr><td class="par mono">&gt;2,50–3,00</td><td class="mono">&gt;75–90</td><td class="dn">−20 %; valorar pausa</td><td class="mono">1,92</td></tr>
+          <tr><td class="par mono stop">&gt;3,00</td><td class="mono">&gt;90</td><td>Avisar; pausa y −30 % si autorizado</td><td class="mono">1,68</td></tr>
+        </tbody>
+      </table>
+      <p class="hint">* Con referencia de TTPa de 30 s. Si el laboratorio usa otra referencia, manda el <b>ratio</b>, no los segundos. Control a las 4–6 h de cada cambio.</p>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <p><b>Hoja Resumen v1.1</b> · extraído de la Guía de anticoagulación y hemostasia en ECMO e Impella (UCI) · pendiente de validación local · no sustituye a la guía ni a la prescripción médica.</p>
+    <p>1 / 5</p>
+  </footer>
+</section>
+
+<!-- ===================== HOJA 2 ===================== -->
+<section class="hoja">
+
+  <header class="bar">
+    <div>
+      <p class="eyebrow">UCI · ECMO · Impella · ECPELLA</p>
+      <h1>Hoja Resumen <span>· vigilancia, muestra y excepciones</span></h1>
+    </div>
+    <dl class="ver">
+      <div><dt>Hoja</dt><dd>2 / 5</dd></div>
+      <div><dt>Versión</dt><dd>1.1</dd></div>
+    </dl>
+    <button class="pbtn" onclick="window.print()">Imprimir</button>
+  </header>
+
+  <div class="card">
+    <h2><span class="tag">06</span>Qué se vigila y cada cuánto <em>frecuencia propuesta</em></h2>
+    <table>
+      <colgroup><col style="width:24%"><col style="width:26%"><col style="width:50%"></colgroup>
+      <thead><tr><th>Parámetro</th><th>Frecuencia</th><th>Objetivo / alerta</th></tr></thead>
+      <tbody>
+        <tr><td class="par">TTPa/ratio o anti-Xa</td><td>4–6 h tras inicio o cambio; 6–12 h si estable</td><td>Anti-Xa <b>0,30–0,70</b> UI/ml (0,30–0,50 si alto riesgo hemorrágico); ratio 1,7–2,3</td></tr>
+        <tr><td class="par">Hemograma</td><td>6–12 h en fase aguda; diario en mantenimiento</td><td>Hb 7–8 g/dl individualizada; plaquetas ≥ 50.000/µl</td></tr>
+        <tr><td class="par">TP/INR y fibrinógeno</td><td>12–24 h; antes si inestable</td><td>INR &gt; 1,5 o fibrinógeno &lt; 150 mg/dl: valorar causa</td></tr>
+        <tr><td class="par">Hb libre y haptoglobina</td><td>12–24 h en ECMO/ECPELLA</td><td>Hb libre &lt; 50 mg/dl; la elevación sostenida indica hemólisis mecánica</td></tr>
+        <tr><td class="par">LDH, bilirrubina, creatinina</td><td>24 h</td><td>Tendencia: hemólisis o disfunción orgánica</td></tr>
+        <tr><td class="par">ΔP del oxigenador</td><td>Cada turno, a flujo comparable</td><td>Ascenso progresivo = disfunción del oxigenador</td></tr>
+        <tr><td class="par">Circuito con linterna</td><td>Cada turno</td><td>Coágulos, fibrina o cambio de color en cánulas, tubuladuras y oxigenador</td></tr>
+        <tr><td class="par">Plaquetas y escala 4T</td><td>Con cada hemograma</td><td>4T si las plaquetas caen más del <b>30 %</b></td></tr>
+      </tbody>
+    </table>
+    <div class="rules">
+      <p><b>Primera lectura:</b> a las 4–6 h del inicio de la perfusión.</p>
+      <p><b>Tras cada cambio de ritmo:</b> control a las 6 h; no ajustar dos veces por el mismo cambio.</p>
+      <p><b>Fase estable:</b> cada 6–12 h; tras dos controles en rango, espaciar a 12–24 h.</p>
+      <p><b>Se pierde la estabilidad</b> con cualquier cambio de ritmo, sangrado o sospecha de trombosis: volver a cada 6 h.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="tag">07</span>De dónde se extrae la muestra <em>y de dónde nunca</em></h2>
+    <div class="mini">
+      <table>
+        <colgroup><col style="width:100%"></colgroup>
+        <thead><tr><th>Vía válida</th></tr></thead>
+        <tbody>
+          <tr><td><b>Línea arterial</b> con presurizador que contenga <b>solo SF sin heparina</b> · primera elección; purgar la alargadera antes</td></tr>
+          <tr><td><b>Vía venosa del brazo contralateral</b> a la perfusión · alternativa si no hay línea arterial</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <colgroup><col style="width:100%"></colgroup>
+        <thead><tr><th>Vía no válida · nunca</th></tr></thead>
+        <tbody>
+          <tr><td>Luz central por la que infunde la HNF: anti-Xa y TTPa <b>falsamente altos</b></td></tr>
+          <tr><td>Luz distal reservada a PVC, volumen y hemoderivados</td></tr>
+          <tr><td>Introductor de ECMO y puertos del Swan-Ganz: sangre del circuito</td></tr>
+          <tr><td>Circuito posoxigenador y <b>purga del Impella</b> (nunca: es la lubricación del motor)</td></tr>
+        </tbody>
+      </table>
+    </div>
+        <table style="margin-top:1.6mm">
+      <colgroup><col style="width:33%"><col style="width:31%"><col style="width:36%"></colgroup>
+      <thead><tr><th>Hallazgo</th><th>Efecto sobre el resultado</th><th>Conducta</th></tr></thead>
+      <tbody>
+        <tr><td class="par">Tubo de citrato incompleto</td><td>TTPa falsamente largo</td><td>Repetir con el tubo lleno hasta la marca</td></tr>
+        <tr><td class="par">Gasometría extraída antes del citrato</td><td>Contaminación con heparina: anti-Xa y TTPa altos</td><td>Repetir invirtiendo el orden</td></tr>
+        <tr><td class="par">Hemólisis visible</td><td>Interferencia en el cromogénico y en el TTPa</td><td>Repetir y consultar al laboratorio</td></tr>
+        <tr><td class="par">Más de 1 h hasta centrifugar</td><td>Consumo de factores: TTPa falso largo</td><td>Repetir</td></tr>
+        <tr><td class="par">Muestra del circuito o posoxigenador</td><td>No representa la circulación sistémica</td><td>Repetir de una vía válida</td></tr>
+        <tr><td class="par">Resultado incoherente con la clínica</td><td>Error preanalítico o interferencia</td><td><b>No ajustar</b>: repetir y avisar antes de cambiar el ritmo</td></tr>
+      </tbody>
+    </table>
+    <p class="hint"><b>Tiempos que invalidan la muestra:</b> extracción → centrifugación ≤ <b>1 hora</b>; centrifugado → análisis ≤ <b>10 min</b> (máximo aceptable 60 min). Nunca se ajusta la dosis con una muestra dudosa: primero se repite.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="tag">08</span>Situaciones que obligan a salir del algoritmo <em>no se resuelven subiendo la heparina</em></h2>
+    <table>
+      <colgroup><col style="width:38%"><col style="width:62%"></colgroup>
+      <thead><tr><th>Situación</th><th>Actuación</th></tr></thead>
+      <tbody>
+        <tr><td class="par">Anti-Xa en rango y TTPa bajo</td><td>Posible elevación de FVIII o fibrinógeno: <b>no aumentar HNF solo por TTPa</b></td></tr>
+        <tr><td class="par">TTPa alto y anti-Xa en rango</td><td>Investigar déficit de factores u otras causas</td></tr>
+        <tr><td class="par">Resistencia a la heparina <small>(TTPa bajo persistente o ≥ 30–35 UI/kg/h)</small></td><td>Revisar administración y muestra, inflamación, fibrinógeno y antitrombina; solicitar anti-Xa. No escalar indefinidamente ni reponer antitrombina de rutina</td></tr>
+        <tr><td class="par">Hemorragia significativa</td><td>Avisar, controlar el foco y valorar interrumpir la HNF. Sangrado vital: protamina IV lenta, 1 mg por 100 UI residuales (máx. 50 mg/dosis), solo por decisión del equipo ECMO</td></tr>
+        <tr><td class="par">Trombosis o disfunción del oxigenador</td><td>Evaluar circuito, flujo, gradiente, intercambio gaseoso y hemólisis. No resolverlo solo aumentando HNF</td></tr>
+        <tr><td class="par">Sospecha de TIH</td><td><b>Retirar toda heparina</b>, incluida la de la purga, y pasar a inhibidor directo de trombina (bivalirudina o argatrobán)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="foot">
+    <p><b>Hoja Resumen v1.1</b> · extraído de la Guía de anticoagulación y hemostasia en ECMO e Impella (UCI) · pendiente de validación local · no sustituye a la guía ni a la prescripción médica.</p>
+    <p>2 / 5</p>
+  </footer>
+</section>
+
+<!-- ===================== HOJA 3 ===================== -->
+<section class="hoja">
+
+  <header class="bar">
+    <div>
+      <p class="eyebrow">UCI · ECMO · Impella · ECPELLA</p>
+      <h1>Hoja Resumen <span>· hemorragia y TIH</span></h1>
+    </div>
+    <dl class="ver">
+      <div><dt>Hoja</dt><dd>3 / 5</dd></div>
+      <div><dt>Versión</dt><dd>1.1</dd></div>
+    </dl>
+    <button class="pbtn" onclick="window.print()">Imprimir</button>
+  </header>
+
+  <div class="card">
+    <h2><span class="tag">09</span>Hemorragia · escalones de actuación</h2>
+    <table>
+      <colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+      <thead><tr><th>Gravedad</th><th>Actuación</th></tr></thead>
+      <tbody>
+        <tr><td class="par">Sangrado menor sin repercusión</td><td>Hemostasia local, vigilancia y valorar reducir el objetivo de anticoagulación</td></tr>
+        <tr><td class="par">Clínicamente significativo</td><td>Valorar reducción o suspensión temporal de HNF y corrección dirigida de la coagulopatía</td></tr>
+        <tr><td class="par stop">Grave o potencialmente mortal</td><td>Suspensión inmediata de HNF, control urgente del foco, valorar reversión con protamina y soporte transfusional dirigido</td></tr>
+        <tr><td class="par">Refractaria</td><td>Reevaluar foco y circuito. Agentes prohemostáticos de rescate <b>con Hematología</b></td></tr>
+      </tbody>
+    </table>
+    <h3 class="sub">Objetivos hemostáticos mientras sangra</h3>
+    <div class="rules" style="grid-template-columns:repeat(4,1fr);gap:1mm 2mm">
+      <p><b>Hb</b> 8–9 g/dl <small>individualizar</small></p>
+      <p><b>Plaquetas</b> ≥ 100.000/µl <small>en hemorragia grave</small></p>
+      <p><b>Fibrinógeno</b> ≥ 150–200 mg/dl</p>
+      <p><b>INR</b> &lt; 1,5</p>
+      <p><b>Calcio iónico</b> 1,1–1,3 mmol/l</p>
+      <p><b>Temperatura</b> ≥ 36 °C</p>
+      <p><b>pH</b> ≥ 7,30</p>
+      <p><b>TTPa / anti-Xa</b> individualizar</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="tag">10</span>Reposición y fármacos hemostáticos <em>dosis orientativas</em></h2>
+    <table>
+      <colgroup><col style="width:26%"><col style="width:22%"><col style="width:52%"></colgroup>
+      <thead><tr><th>Tratamiento</th><th>Indicación</th><th>Posología y consideraciones</th></tr></thead>
+      <tbody>
+        <tr><td class="par">Sulfato de protamina</td><td>Hemorragia grave con efecto residual de HNF</td><td><b>1 mg por cada 100 UI</b> de HNF residual estimada; ajustar a la dosis de las últimas 2–3 h. IV lenta, máx. 50 mg por administración. Reservar para hemorragia grave: la suspensión suele bastar. Vigilar hipotensión y trombosis del circuito</td></tr>
+        <tr><td class="par">Concentrado de fibrinógeno</td><td>Hipofibrinogenemia con sangrado</td><td>25–50 mg/kg ajustado al déficit y al preparado; control posterior</td></tr>
+        <tr><td class="par">Concentrado de plaquetas</td><td>Trombocitopenia con hemorragia</td><td>Una dosis terapéutica de adulto y reevaluación clínica y analítica</td></tr>
+        <tr><td class="par">Plasma fresco congelado</td><td>Déficit múltiple de factores con sangrado</td><td>10–15 ml/kg inicial, individualizando respuesta y tolerancia al volumen</td></tr>
+        <tr><td class="par">Complejo protrombínico 4 factores</td><td>Hemorragia grave con déficit de II, VII, IX y X</td><td>Uso restringido; dosis individualizada según indicación, preparado y valoración por Hematología</td></tr>
+        <tr><td class="par">Ácido tranexámico</td><td>Hemorragia con hiperfibrinólisis</td><td>Uso selectivo; individualizar dosis, función renal y riesgo trombótico</td></tr>
+        <tr><td class="par">Desmopresina</td><td>Disfunción plaquetaria o von Willebrand adquirido</td><td><b>0,3 µg/kg IV en 20–30 min</b>. Vigilar natremia, balance y respuesta</td></tr>
+        <tr><td class="par">rFVIIa</td><td>Hemorragia refractaria potencialmente mortal</td><td>Rescate excepcional: 25–50 µg/kg IV, sin pauta universal validada. Requiere valoración multidisciplinar</td></tr>
+      </tbody>
+    </table>
+    <p class="hint stop"><b>Durante la hemorragia no se baja la anticoagulación sin mirar el circuito:</b> si se suspende la HNF, revisar el circuito con linterna cada turno y vigilar ΔP, gases y hemólisis, porque el riesgo de trombosis del oxigenador sube en horas.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="tag">11</span>TIH · escala 4T y conducta</h2>
+    <table>
+      <colgroup><col style="width:28%"><col style="width:26%"><col style="width:24%"><col style="width:22%"></colgroup>
+      <thead><tr><th>Criterio</th><th>2 puntos</th><th>1 punto</th><th>0 puntos</th></tr></thead>
+      <tbody>
+        <tr><td class="par">Trombocitopenia</td><td>Descenso &gt; 50 % y nadir ≥ 20.000/µl</td><td>Descenso 30–50 % o nadir 10.000–19.000/µl</td><td>Descenso &lt; 30 % o nadir &lt; 10.000/µl</td></tr>
+        <tr><td class="par">Tiempo de aparición</td><td>Días 5–10, o ≤ 24 h con exposición en los últimos 30 días</td><td>Cronología compatible pero incierta, tras el día 10, o ≤ 24 h con exposición hace 30–100 días</td><td>Descenso antes del día 4 sin exposición reciente</td></tr>
+        <tr><td class="par">Trombosis u otras manifestaciones</td><td>Nueva trombosis confirmada, necrosis cutánea o reacción sistémica tras bolo IV</td><td>Trombosis progresiva, recurrente o sospechada; lesiones no necróticas</td><td>Sin manifestaciones trombóticas</td></tr>
+        <tr><td class="par">Otras causas de trombocitopenia</td><td>Ninguna alternativa evidente</td><td>Otras causas posibles</td><td>Otra causa claramente establecida</td></tr>
+      </tbody>
+    </table>
+    <table style="margin-top:1.6mm">
+      <colgroup><col style="width:14%"><col style="width:14%"><col style="width:72%"></colgroup>
+      <thead><tr><th>Puntos</th><th>Probabilidad</th><th>Actuación</th></tr></thead>
+      <tbody>
+        <tr><td class="par c mono">0–3</td><td class="c">Baja</td><td>Mantener HNF si está indicada e investigar otras causas</td></tr>
+        <tr><td class="par c mono">4–5</td><td class="c">Intermedia</td><td><b>Suspender HNF</b>, solicitar anti-PF4 e iniciar anticoagulación alternativa si no hay contraindicación</td></tr>
+        <tr><td class="par c mono stop">6–8</td><td class="c stop">Alta</td><td>Suspender de inmediato toda heparina —también la purga—, iniciar inhibidor directo y solicitar confirmación diagnóstica</td></tr>
+      </tbody>
+    </table>
+    <p class="hint"><b>Con TIH confirmada</b> no se reintroduce heparina (tampoco las HBPM por reactividad cruzada), ni AVK en fase aguda antes de recuperar plaquetas ≥ 150 × 10⁹/l. La purga del Impella pasa a <b>bicarbonato</b> sin detenerse.</p>
+  </div>
+
+  <footer class="foot">
+    <p><b>Hoja Resumen v1.1</b> · extraído de la Guía de anticoagulación y hemostasia en ECMO e Impella (UCI) · pendiente de validación local · no sustituye a la guía ni a la prescripción médica.</p>
+    <p>3 / 5</p>
+  </footer>
+</section>
+
+<!-- ===================== HOJA 4 ===================== -->
+<section class="hoja">
+
+  <header class="bar">
+    <div>
+      <p class="eyebrow">UCI · ECMO · Impella · ECPELLA</p>
+      <h1>Hoja Resumen <span>· inhibidores directos de trombina</span></h1>
+    </div>
+    <dl class="ver">
+      <div><dt>Hoja</dt><dd>4 / 5</dd></div>
+      <div><dt>Versión</dt><dd>1.1</dd></div>
+    </dl>
+    <button class="pbtn" onclick="window.print()">Imprimir</button>
+  </header>
+
+  <div class="dos">
+
+    <!-- BIVALIRUDINA -->
+    <div class="card">
+      <h2><span class="tag">12</span>Bivalirudina <em>5 mg/ml</em></h2>
+      <table>
+        <colgroup><col style="width:52%"><col style="width:48%"></colgroup>
+        <thead><tr><th>Preparación de la perfusión</th><th>Cantidad</th></tr></thead>
+        <tbody>
+          <tr><td class="par">Bivalirudina</td><td class="mono">250 mg</td></tr>
+          <tr><td class="par">Diluyente</td><td>Solo SF 0,9 % hasta 50 ml</td></tr>
+          <tr><td class="par">Volumen final</td><td class="mono">50 ml</td></tr>
+          <tr><td class="par tgt">Concentración</td><td class="tgt mono">5 mg/ml</td></tr>
+        </tbody>
+      </table>
+      <h3 class="sub">Inicio</h3>
+      <table>
+        <colgroup><col style="width:55%"><col style="width:45%"></colgroup>
+        <thead><tr><th>Situación</th><th>Dosis inicial</th></tr></thead>
+        <tbody>
+          <tr><td class="par">Función renal conservada</td><td class="mono">0,02–0,05 mg/kg/h</td></tr>
+          <tr><td class="par">Riesgo hemorrágico elevado</td><td>Extremo inferior del rango</td></tr>
+          <tr><td class="par">Insuficiencia renal significativa</td><td>Reducción individualizada</td></tr>
+          <tr><td class="par">Diálisis continua</td><td>Individualizar según aclaramiento</td></tr>
+          <tr><td class="par stop">Bolo inicial</td><td><b>No administrar sistemáticamente</b></td></tr>
+        </tbody>
+      </table>
+      <h3 class="sub">Velocidad de perfusión (ml/h)</h3>
+      <table>
+        <colgroup><col style="width:22%"><col style="width:19.5%"><col style="width:19.5%"><col style="width:19.5%"><col style="width:19.5%"></colgroup>
+        <thead><tr><th>Peso</th><th>0,025<span class="n">mg/kg/h</span></th><th>0,05</th><th>0,10</th><th>0,15</th></tr></thead>
+        <tbody>
+          <tr><td class="par">50 kg</td><td class="c mono">0,25</td><td class="c mono">0,50</td><td class="c mono">1,00</td><td class="c mono">1,50</td></tr>
+          <tr><td class="par">60 kg</td><td class="c mono">0,30</td><td class="c mono">0,60</td><td class="c mono">1,20</td><td class="c mono">1,80</td></tr>
+          <tr><td class="par">70 kg</td><td class="c mono">0,35</td><td class="c mono">0,70</td><td class="c mono">1,40</td><td class="c mono">2,10</td></tr>
+          <tr><td class="par">80 kg</td><td class="c mono">0,40</td><td class="c mono">0,80</td><td class="c mono">1,60</td><td class="c mono">2,40</td></tr>
+          <tr><td class="par">90 kg</td><td class="c mono">0,45</td><td class="c mono">0,90</td><td class="c mono">1,80</td><td class="c mono">2,70</td></tr>
+          <tr><td class="par">100 kg</td><td class="c mono">0,50</td><td class="c mono">1,00</td><td class="c mono">2,00</td><td class="c mono">3,00</td></tr>
+          <tr><td class="par">110 kg</td><td class="c mono">0,55</td><td class="c mono">1,10</td><td class="c mono">2,20</td><td class="c mono">3,30</td></tr>
+          <tr><td class="par">120 kg</td><td class="c mono">0,60</td><td class="c mono">1,20</td><td class="c mono">2,40</td><td class="c mono">3,60</td></tr>
+        </tbody>
+      </table>
+      <h3 class="sub">Ajuste por ratio de TTPa</h3>
+      <table>
+        <colgroup><col style="width:26%"><col style="width:19%"><col style="width:31%"><col style="width:24%"></colgroup>
+        <thead><tr><th>Ratio</th><th>aPTT</th><th>Ajuste</th><th>Nueva V</th></tr></thead>
+        <tbody>
+          <tr><td class="par mono">&lt;1,20</td><td class="mono">&lt;36 s</td><td class="up">Valorar causa y +20 %</td><td class="mono">×1,20</td></tr>
+          <tr><td class="par mono">1,20–&lt;1,50</td><td class="mono">36–&lt;45</td><td class="up">+10–15 %</td><td class="mono">×1,10–1,15</td></tr>
+          <tr><td class="par mono tgt">1,50–2,00</td><td class="mono">45–60</td><td>Mantener</td><td class="mono">V actual</td></tr>
+          <tr><td class="par mono">&gt;2,00–2,50</td><td class="mono">&gt;60–75</td><td class="dn">−10–15 %</td><td class="mono">×0,85–0,90</td></tr>
+          <tr><td class="par mono">&gt;2,50–3,00</td><td class="mono">&gt;75–90</td><td class="dn">−20 % previa valoración</td><td class="mono">×0,80</td></tr>
+          <tr><td class="par mono stop">&gt;3,00</td><td class="mono">&gt;90</td><td>Avisar; considerar suspender</td><td>Según prescripción</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ARGATROBÁN -->
+    <div class="card">
+      <h2><span class="tag">13</span>Argatrobán <em>1 mg/ml</em></h2>
+      <table>
+        <colgroup><col style="width:52%"><col style="width:48%"></colgroup>
+        <thead><tr><th>Preparación de la perfusión</th><th>Cantidad</th></tr></thead>
+        <tbody>
+          <tr><td class="par">Argatrobán</td><td class="mono">50 mg</td></tr>
+          <tr><td class="par">Diluyente</td><td>Hasta completar 50 ml</td></tr>
+          <tr><td class="par">Volumen final</td><td class="mono">50 ml</td></tr>
+          <tr><td class="par tgt">Concentración</td><td class="tgt mono">1 mg/ml (1.000 µg/ml)</td></tr>
+        </tbody>
+      </table>
+      <h3 class="sub">Inicio</h3>
+      <table>
+        <colgroup><col style="width:55%"><col style="width:45%"></colgroup>
+        <thead><tr><th>Situación</th><th>Dosis inicial</th></tr></thead>
+        <tbody>
+          <tr><td class="par">Función hepática conservada</td><td class="mono">0,2 µg/kg/min</td></tr>
+          <tr><td class="par">Insuficiencia renal aislada</td><td>No requiere ajuste renal específico</td></tr>
+          <tr><td class="par">Disfunción o congestión hepática, shock</td><td class="mono">0,05–0,1 µg/kg/min</td></tr>
+          <tr><td class="par">Insuficiencia hepática grave</td><td>Evitar o valorar alternativa</td></tr>
+          <tr><td class="par stop">Bolo inicial</td><td><b>No administrar</b></td></tr>
+        </tbody>
+      </table>
+      <h3 class="sub">Velocidad de perfusión (ml/h)</h3>
+      <table>
+        <colgroup><col style="width:22%"><col style="width:19.5%"><col style="width:19.5%"><col style="width:19.5%"><col style="width:19.5%"></colgroup>
+        <thead><tr><th>Peso</th><th>0,1<span class="n">µg/kg/min</span></th><th>0,2</th><th>0,3</th><th>0,5</th></tr></thead>
+        <tbody>
+          <tr><td class="par">50 kg</td><td class="c mono">0,30</td><td class="c mono">0,60</td><td class="c mono">0,90</td><td class="c mono">1,50</td></tr>
+          <tr><td class="par">60 kg</td><td class="c mono">0,36</td><td class="c mono">0,72</td><td class="c mono">1,08</td><td class="c mono">1,80</td></tr>
+          <tr><td class="par">70 kg</td><td class="c mono">0,42</td><td class="c mono">0,84</td><td class="c mono">1,26</td><td class="c mono">2,10</td></tr>
+          <tr><td class="par">80 kg</td><td class="c mono">0,48</td><td class="c mono">0,96</td><td class="c mono">1,44</td><td class="c mono">2,40</td></tr>
+          <tr><td class="par">90 kg</td><td class="c mono">0,54</td><td class="c mono">1,08</td><td class="c mono">1,62</td><td class="c mono">2,70</td></tr>
+          <tr><td class="par">100 kg</td><td class="c mono">0,60</td><td class="c mono">1,20</td><td class="c mono">1,80</td><td class="c mono">3,00</td></tr>
+          <tr><td class="par">110 kg</td><td class="c mono">0,66</td><td class="c mono">1,32</td><td class="c mono">1,98</td><td class="c mono">3,30</td></tr>
+          <tr><td class="par">120 kg</td><td class="c mono">0,72</td><td class="c mono">1,44</td><td class="c mono">2,16</td><td class="c mono">3,60</td></tr>
+        </tbody>
+      </table>
+      <h3 class="sub">Ajuste por ratio de TTPa</h3>
+      <table>
+        <colgroup><col style="width:26%"><col style="width:19%"><col style="width:31%"><col style="width:24%"></colgroup>
+        <thead><tr><th>Ratio</th><th>aPTT</th><th>Ajuste</th><th>Nueva V</th></tr></thead>
+        <tbody>
+          <tr><td class="par mono">&lt;1,50</td><td class="mono">&lt;45 s</td><td class="up">Valorar causa y +20 %</td><td class="mono">×1,20</td></tr>
+          <tr><td class="par mono">1,50–&lt;2,00</td><td class="mono">45–&lt;60</td><td class="up">+10–15 %</td><td class="mono">×1,10–1,15</td></tr>
+          <tr><td class="par mono tgt">2,00–2,50</td><td class="mono">60–75</td><td>Mantener</td><td class="mono">V actual</td></tr>
+          <tr><td class="par mono">&gt;2,50–3,00</td><td class="mono">&gt;75–90</td><td class="dn">−10–15 %</td><td class="mono">×0,85–0,90</td></tr>
+          <tr><td class="par mono stop">&gt;3,00</td><td class="mono">&gt;90</td><td>Valoración médica inmediata</td><td>Según prescripción</td></tr>
+        </tbody>
+      </table>
+      <p class="hint stop"><b>TTPa &gt; 100 s o sangrado grave:</b> suspender la perfusión y reevaluar, según prescripción.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:2.4mm">
+    <h2><span class="tag">14</span>Reglas comunes de los inhibidores directos <em>los dos se monitorizan con TTPa, nunca con anti-Xa</em></h2>
+    <div class="rules" style="grid-template-columns:repeat(3,1fr)">
+      <p><b>Control inicial:</b> TTPa y ratio a las <b>2 h</b> del inicio y tras cada ajuste; después cada 4–6 h.</p>
+      <p><b>Laboratorio:</b> Hb y plaquetas cada 6–12 h; fibrinógeno y TP/INR cada 12–24 h; función renal y hepática diarias.</p>
+      <p><b>Hemólisis:</b> LDH y marcadores diarios; vigilancia continua del circuito.</p>
+      <p><b>Bivalirudina:</b> eliminación renal parcial — reducir en insuficiencia renal; el TTPa responde rápido por su vida media corta (~25 min).</p>
+      <p><b>Argatrobán:</b> metabolismo hepático, vida media 40–50 min, <b>interfiere el INR</b>: la transición a AVK exige criterio de Hematología.</p>
+      <p><b>Sin antídoto específico</b> en ninguno de los dos: ante sangrado grave se suspende la perfusión y se avisa.</p>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <p><b>Hoja Resumen v1.1</b> · extraído de la Guía de anticoagulación y hemostasia en ECMO e Impella (UCI) · pendiente de validación local · no sustituye a la guía ni a la prescripción médica.</p>
+    <p>4 / 5</p>
+  </footer>
+</section>
+
+<!-- ===================== HOJA 5 ===================== -->
+<section class="hoja">
+
+  <header class="bar">
+    <div>
+      <p class="eyebrow">UCI · ECMO · Impella · ECPELLA</p>
+      <h1>Hoja Resumen <span>· Impella, destete y reinicio</span></h1>
+    </div>
+    <dl class="ver">
+      <div><dt>Hoja</dt><dd>5 / 5</dd></div>
+      <div><dt>Versión</dt><dd>1.1</dd></div>
+    </dl>
+    <button class="pbtn" onclick="window.print()">Imprimir</button>
+  </header>
+
+  <div class="card">
+    <h2><span class="tag">15</span>Purga del Impella <em>no se interrumpe nunca</em></h2>
+    <table>
+      <colgroup><col style="width:22%"><col style="width:78%"></colgroup>
+      <thead><tr><th>Elemento</th><th>Pauta</th></tr></thead>
+      <tbody>
+        <tr><td class="par">Sistema</td><td>Purga continua obligatoria en todas las bombas: lubrica el motor e impide la entrada de sangre</td></tr>
+        <tr><td class="par">Solución por defecto</td><td class="mono">HNF 25 UI/ml en SG 5 %</td></tr>
+        <tr><td class="par">Alternativa sin heparina</td><td class="mono">12,5 ml de bicarbonato 1 M en 500 ml de SG 5 %</td></tr>
+        <tr><td class="par">Flujo</td><td>Lo ajusta automáticamente la consola · <b>la bolsa no debe vaciarse nunca</b></td></tr>
+      </tbody>
+    </table>
+    <p class="hint stop"><b>Regla clave:</b> la purga no se interrumpe ni ante sangrado. Si la heparina de la purga está contraindicada —TIH, hemorragia—, se cambia la solución a bicarbonato <b>sin detener la purga</b>. No se extrae nunca muestra de la purga.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="tag">16</span>Anticoagulación sistémica en Impella <em>objetivo distinto del ECMO</em></h2>
+    <table>
+      <colgroup><col style="width:32%"><col style="width:68%"></colgroup>
+      <thead><tr><th>Momento</th><th>Objetivo / dosis</th></tr></thead>
+      <tbody>
+        <tr><td class="par">Antes de la inserción</td><td class="mono">ACT 250–300 s</td></tr>
+        <tr><td class="par">Perfusión de mantenimiento</td><td class="mono">HNF 4–8 UI/kg/h <small>(1–2 mg/kg/24 h; 1 mg = 100 UI)</small></td></tr>
+        <tr><td class="par">ACT de mantenimiento</td><td class="mono">160–180 s</td></tr>
+        <tr><td class="par tgt">TTPa de mantenimiento</td><td class="tgt mono">60–80 s</td></tr>
+        <tr><td class="par">Sangrado o riesgo elevado</td><td>Aceptar TTPa 45–55 s o suspender temporalmente la HNF sistémica, por consenso de Intensivos, Cardiología y Cirugía Cardiaca. <b>La purga se mantiene siempre</b></td></tr>
+      </tbody>
+    </table>
+    <p class="hint">En ECMO la diana es anti-Xa 0,30–0,70 UI/ml; en Impella el objetivo sistémico es <b>TTPa 60–80 s / ACT 160–180 s</b>. En ECPELLA conviven las dos: la HNF del ECMO y la purga del Impella.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="tag">17</span>Complicaciones propias del Impella</h2>
+    <table>
+      <colgroup><col style="width:24%"><col style="width:36%"><col style="width:40%"></colgroup>
+      <thead><tr><th>Complicación</th><th>Signos</th><th>Actuación</th></tr></thead>
+      <tbody>
+        <tr><td class="par">Trombosis o hemólisis</td><td>Hb libre y LDH altas, ictericia, orina oscura, alarmas de motor</td><td>Optimizar anticoagulación sistémica, comprobar la purga y revisar la posición por ecocardiografía; puede requerir reposicionar o cambiar el dispositivo</td></tr>
+        <tr><td class="par">Isquemia de la extremidad</td><td>Acceso habitualmente femoral</td><td>Valoración diaria de pulso, color y temperatura</td></tr>
+        <tr><td class="par">Sangrado</td><td>Según localización y repercusión</td><td>Reducir o suspender la HNF sistémica, <b>nunca la purga</b>; soporte transfusional</td></tr>
+        <tr><td class="par stop">Sospecha de TIH</td><td>Plaquetas &gt; 50 % de descenso o evento trombótico</td><td>Suspender toda heparina, incluida la de la purga; cambiarla a bicarbonato sin detenerla e iniciar bivalirudina o argatrobán</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="dos">
+    <div class="card">
+      <h2><span class="tag">18</span>Destete y decanulación</h2>
+      <table>
+        <colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+        <thead><tr><th>Momento</th><th>Anticoagulación</th></tr></thead>
+        <tbody>
+          <tr><td class="par">Prueba de destete <small>(1–2 l/min o pinzamiento)</small></td><td>Mantener diana plena 0,30–0,70; anti-Xa cada 12 h y tras cada cambio de flujo</td></tr>
+          <tr><td class="par">Decanulación percutánea</td><td>Suspender HNF IV <b>30–60 min antes</b>; retirar con <b>ACT &lt; 150 s</b>; compresión y vendaje. Protamina no rutinaria; no bajar la diana antes de retirar</td></tr>
+          <tr><td class="par">Decanulación quirúrgica</td><td>Heparina en curso según el cirujano; revertir solo si lo pide; registrar la HNF de las últimas 3 h</td></tr>
+          <tr><td class="par">ECPELLA: retirada del ECMO</td><td>Suspender solo la HNF IV; mantener la purga; reiniciar sin bolo tras hemostasia con diana de Impella</td></tr>
+          <tr><td class="par">Destete del Impella</td><td>Bajar de P a P2 progresivamente; asegurar heparinización si el flujo es &lt; 1,5 l/min de forma prolongada</td></tr>
+          <tr><td class="par">Retirada del Impella</td><td>Pasar el catéter de VI a aorta en P2; suspender HNF IV; retirar el introductor con ACT &lt; 150 s. Purga en marcha hasta extraerlo del todo</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2><span class="tag">19</span>Reinicio de la anticoagulación</h2>
+      <table>
+        <colgroup><col style="width:38%"><col style="width:34%"><col style="width:28%"></colgroup>
+        <thead><tr><th>Situación</th><th>Pauta</th><th>Control</th></tr></thead>
+        <tbody>
+          <tr><td class="par">Hemostasia correcta, sin indicación de anticoagulación</td><td>Tromboprofilaxis a las 12–24 h</td><td>Vigilar el punto de inserción</td></tr>
+          <tr><td class="par">Indicación previa: FA, trombo en VI, TVP o válvula mecánica</td><td>HNF terapéutica <b>sin bolo</b> a las 6–12 h</td><td>Anti-Xa a las 4–6 h</td></tr>
+          <tr><td class="par">TIH confirmada</td><td>Mantener el inhibidor directo; no reintroducir heparina</td><td>TTPa según fármaco; AVK solo con plaquetas ≥ 150 × 10⁹/l</td></tr>
+        </tbody>
+      </table>
+      <p class="hint"><b>Errores que no se deben cometer:</b> reiniciar con bolo «porque el circuito lleva horas parado»; dar protamina de rutina en la decanulación percutánea; bajar la diana de anticoagulación antes de retirar las cánulas; suspender la purga del Impella durante el destete.</p>
+    </div>
+  </div>
+
+
+  <div class="card" style="margin-top:2.4mm">
+    <h2><span class="tag">20</span>Antes de firmar el relevo <em>seis comprobaciones</em></h2>
+    <div class="rules" style="grid-template-columns:repeat(3,1fr);margin-top:.2mm">
+      <p><b>Peso y ritmo:</b> el peso de dosificación es el real y UI/h y ml/h coinciden con la prescripción.</p>
+      <p><b>Etiqueta:</b> concentración escrita y doble comprobación de la jeringa o bolsa en curso.</p>
+      <p><b>Luz exclusiva</b> con válvula antirreflujo; sin bolos ni lavados por esa luz.</p>
+      <p><b>Purga:</b> composición correcta, flujo y presión registrados, bolsa con volumen.</p>
+      <p><b>Último control:</b> valor, hora y ajuste aplicado con firma; siguiente extracción programada.</p>
+      <p><b>Circuito:</b> revisión con linterna y ΔP a flujo comparable, anotados.</p>
+    </div>
+  </div>
+  <footer class="foot">
+    <p><b>Hoja Resumen v1.1</b> · extraído de la Guía de anticoagulación y hemostasia en ECMO e Impella (UCI) · pendiente de validación local · no sustituye a la guía ni a la prescripción médica.</p>
+    <p>5 / 5</p>
+  </footer>
+</section>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
