@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador Cardiohelp · Getinge</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <div class="consola" id="consola">
+    <img class="carcasa" src="assets/consola.jpg" alt="Consola Cardiohelp de Getinge, vista frontal" draggable="false">
+
+    <div class="pantalla" id="pantalla">
+      <img id="imagenPantalla" alt="" draggable="false" hidden>
+      <div class="barra" id="barra" hidden><img src="assets/barra-llena.png" alt="" draggable="false"></div>
+    </div>
+
+    <img class="piloto" id="pilotoEncendido" src="assets/piloto-encendido.png" alt="" draggable="false" hidden>
+
+    <button class="boton boton-s" type="button" data-boton="s" aria-label="Botón S"></button>
+    <button class="boton boton-cero" type="button" data-boton="cero" aria-label="Botón 0 l/min"></button>
+    <button class="boton boton-bloqueo" type="button" data-boton="bloqueo" aria-label="Botón de bloqueo"></button>
+    <button class="boton boton-encendido" type="button" data-boton="encendido" aria-label="Botón de encendido"></button>
+    <button class="boton rueda" type="button" data-boton="rueda" aria-label="Rueda giratoria"></button>
+  </div>
+
+  <div class="pie">
+    <p id="estado" role="status"></p>
+    <button type="button" id="reiniciar">Reiniciar</button>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

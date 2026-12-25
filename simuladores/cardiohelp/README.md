@@ -1,0 +1,20 @@
+# Simulador Cardiohelp (Getinge)
+
+Simulador construido a partir de fotos reales de la consola, pantalla a pantalla. Sustituirá al de `simuladores/ecmo-cardiohelp-hls/`. No forma parte de la aplicación de la UCCC.
+
+Para abrirlo, haz doble clic en `index.html`.
+
+## Secuencia disponible
+
+1. Apagado, conectado a la red.
+2. Botón de encendido: se ilumina su piloto y aparece el bootloader (`Validating Firmware`).
+3. Pantalla de carga con barra de 20 segmentos.
+
+Los 3 s del bootloader y los 6 s de la barra son provisionales.
+
+Pendiente de imágenes: lo que aparece al terminar la carga, el apagado y los botones S, 0 l/min, bloqueo y rueda.
+
+## Añadir una pantalla
+
+1. Guarda la foto de la pantalla, enderezada a 744 × 558, en `assets/`.
+2. Añade su estado en `ESTADOS`, dentro de `app.js`.
