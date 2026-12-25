@@ -7,7 +7,7 @@ Para abrirlo, haz doble clic en `index.html`.
 ## Secuencia disponible
 
 1. Apagado, conectado a la red.
-2. Botón de encendido: se ilumina su piloto y aparece el bootloader (`Validating Firmware`).
+2. Pulsación corta del botón de encendido: se ilumina su piloto y aparece el bootloader (`Validating Firmware`).
 3. Pantalla de carga con barra de 20 segmentos.
 
 Los 3 s del bootloader y los 6 s de la barra son provisionales.
