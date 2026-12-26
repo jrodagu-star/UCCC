@@ -13,7 +13,7 @@
   const cifra = (dato, x, y, texto, extra = '') => `<text data-dato="${dato}" x="${x}" y="${y}" fill="#2d40c7" ${extra}>${texto}</text>`;
 
   function informar() {
-    const situacion = { pantalla: actual, vista, override, bloqueado };
+    const situacion = { pantalla: actual, vista, override, bloqueado, modo };
     const texto = JSON.stringify(situacion);
     if (texto === ultimaVista) return;
     ultimaVista = texto;
@@ -43,7 +43,9 @@
       informar();
     },
     girar(cambio) {
-      enviar('girar', { cambio });
+      // En modo LPM el giro pide l/min: se traducen a revoluciones con la relación actual del caso.
+      const porLitro = datos?.flujo > 0.5 ? datos.rpm / datos.flujo : 380;
+      enviar('girar', { cambio: modo === 'lpm' ? Math.round(cambio * LPM_POR_PASO * porLitro) : cambio });
     },
     calibrar() {
       estado.textContent = 'En los casos clínicos las lecturas las marca el caso: la calibración no las cambia.';
@@ -67,6 +69,7 @@
     }
     override = previa.override;
     bloqueado = previa.bloqueado;
+    modo = previa.modo;
     vista = previa.vista;
     ir(['bootloader', 'carga'].includes(previa.pantalla) ? 'principal' : previa.pantalla);
   });
