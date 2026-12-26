@@ -118,7 +118,15 @@ const ESTADOS = {
     fotoSinOverride: true,
     texto: 'Menú de terapias. La X lo cierra.',
     reloj: true,
-    botones: { cerrar: 'vista', thapp: 'thapps' }
+    botones: { cerrar: 'vista', thapp: 'thapps', rotor: 'bomba' }
+  },
+  bomba: {
+    encendido: true,
+    pantalla: 'assets/pantalla-bomba.jpg',
+    limpia: true,
+    texto: 'Ajuste de bomba. Las flechas eligen el modo de control, RPM o LPM; ✓ confirma y ✗ cancela.',
+    reloj: true,
+    botones: { cancelar: 'vista', aceptar: 'vista' }
   },
   thapps: {
     encendido: true,
@@ -220,10 +228,17 @@ const ZONAS = {
   menu: [
     ['ajustes', 'Icono de engranajes', 428, 207, 125, 123],
     ['thapp', 'thApp', 569, 207, 124, 123],
-    ['rotor', 'Icono del rotor con flecha', 710, 207, 125, 123],
+    ['rotor', 'Ajuste de bomba (rotor)', 710, 207, 125, 123],
     ['carpeta', 'Icono de carpeta con flecha', 428, 348, 125, 123],
     ['perfiles', 'Icono de pantallas con campana', 569, 348, 124, 123],
     ['cerrar', 'Cerrar (X)', 710, 348, 125, 123]
+  ],
+  bomba: [
+    ['modo-rpm', 'Flecha arriba (RPM)', 54, 376, 308, 72],
+    ['modo-lpm', 'Flecha abajo (LPM)', 54, 594, 308, 72],
+    ['continuo', 'Pump mode: Continuous', 490, 372, 296, 76],
+    ['cancelar', 'Cancelar (X)', 578, 650, 92, 92],
+    ['aceptar', 'Aceptar (✓)', 710, 650, 92, 92]
   ],
   thapps: [
     ['va-ecls', 'v-a ECLS', 60, 322, 156, 180],
@@ -265,6 +280,22 @@ const MS_DESBLOQUEO = 1000;
 const ANTES_DE_GIRAR = { flujo: 0.05, pven: 3, part: -10, pint: -11 };
 const RPM_MAX = 5000;
 const GRADOS_POR_RPM = 0.1;
+// En modo LPM cada salto de 10 de la rueda son 0,05 l/min.
+const LPM_POR_PASO = 0.005;
+const LPM_MAX = 7;
+
+// Recuadro del valor que controla la rueda [x, y, ancho, alto] y sus colores [recuadro, fondo] en cada foto.
+// El de LPM es el mismo recuadro desplazado a la celda del flujo.
+const CAJA_PRINCIPAL = [440, 192, 384, 79];
+const CAJA_VISTA = [576, 141, 248, 77];
+const DESPLAZAMIENTO_LPM = -405;
+const COLOR_CAJA = {
+  principal: ['#6f6bbd', '#bfd5f7'],
+  menu: ['#6f6bbd', '#bfd5f7'],
+  bomba: ['#3d419a', '#bcdaf2'],
+  bateria: ['#6f6dc1', '#c7def6'],
+  resto: ['#7175d6', '#d0e9f8']
+};
 
 // Dónde escribe cada pantalla sus números: [x del borde derecho, línea base] sobre 1024 × 768.
 const CELDAS = {
@@ -291,6 +322,9 @@ let override = false;
 let esperandoS = false; // el equipo real pide el triángulo y S a la vez; aquí van seguidos.
 let bloqueado = false;
 let primeraLlave = false;
+let modo = 'rpm'; // magnitud que fija la rueda: 'rpm' o 'lpm'
+let eleccion = 'rpm'; // modo marcado en el ajuste de bomba, antes de confirmar
+let consigna = 0; // l/min pedidos en modo LPM
 let inercia = null;
 let mostrada = null;
 
@@ -351,6 +385,7 @@ function objetivo() {
   // Sin calibrar, el sensor marca -0.04 con la bomba parada, como en las capturas.
   let flujo = calibrado ? 0 : -0.04;
   if (rpm > 0) flujo = rpm <= 850 ? -0.04 : Math.min(7, -0.04 + (rpm - 850) * (5.65 / 2150));
+  if (modo === 'lpm' && consigna > 0) flujo = consigna;
   return { flujo, pven: 77 - 102 * r, part: 81 + 127 * r, pint: 80 + 145 * r };
 }
 
@@ -358,7 +393,7 @@ function pintarValores() {
   globalThis.caso?.aplicar();
   const e = ESTADOS[actual];
   // Las pantallas "limpia" no traen números en la foto: se escriben siempre.
-  const escribir = Boolean(e.reloj) && (medidas !== null || Boolean(e.limpia));
+  const escribir = Boolean(e.reloj) && (medidas !== null || modo === 'lpm' || Boolean(e.limpia));
   const datos = medidas || ANTES_DE_GIRAR;
   const alarma = Boolean(e.reloj) && medidas !== null && Math.round(medidas.flujo * 100) < 0;
   const enVista = VISTAS.includes(actual);
@@ -371,6 +406,7 @@ function pintarValores() {
   $('alarmaEslabones').hidden = !(alarma && (enVista || actual === 'menu'));
   $('alarmaEslabones').src = `assets/alarma-eslabones${actual === 'eslabones' ? '-activa' : ''}.png`;
   $('reloj').style.color = alarma ? '#fff' : '';
+  $('listaLpm').hidden = !(actual === 'bomba' && eleccion === 'lpm');
   $('ventanaBloqueo').hidden = $('pilotoBloqueo').hidden = !bloqueado;
   $('candadoCerrado').toggleAttribute('hidden', !bloqueado);
   $('candadoCerrado').style.color = alarma ? '#ffd8ea' : '#7f8672';
@@ -393,13 +429,23 @@ function pintarValores() {
     pint: entero(datos.pint),
     dp: entero(datos.dp ?? Math.round(datos.pint) - Math.round(datos.part))
   };
-  $('valores').innerHTML = Object.entries(CELDAS[actual] || CELDAS.emergente).map(([dato, [x, y]]) => {
+  $('valores').innerHTML = (modo === 'lpm' ? recuadroLpm() : '') + Object.entries(CELDAS[actual] || CELDAS.emergente).map(([dato, [x, y]]) => {
     let color = COLOR_CIFRAS[actual] || '#2d40c7';
-    if (dato === 'rpm') color = '#eef6ff';
-    if (dato === 'flujo' && alarma) color = '#c23a72';
+    if (dato === (modo === 'lpm' ? 'flujo' : 'rpm')) color = '#eef6ff';
+    if (dato === 'flujo' && alarma) color = modo === 'lpm' ? '#ffc4dc' : '#c23a72';
     return `<text data-dato="${dato}" x="${x}" y="${y}" fill="${color}">${textos[dato]}</text>`;
   }).join('');
   globalThis.caso?.pintar();
+}
+
+// En modo LPM el recuadro pasa de las revoluciones al flujo.
+function recuadroLpm() {
+  const [x, y, ancho, alto] = ['principal', 'menu'].includes(actual) ? CAJA_PRINCIPAL : CAJA_VISTA;
+  const [color, fondo] = COLOR_CAJA[actual] || COLOR_CAJA.resto;
+  const rect = (rx, ry, rw, rh, relleno) => `<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="${relleno}"/>`;
+  // En el menú de terapias la ventana tapa las revoluciones.
+  const tapar = actual === 'menu' ? '' : rect(x - 3, y - 3, ancho + 6, alto + 6, fondo);
+  return tapar + rect(x + DESPLAZAMIENTO_LPM, y, ancho, alto, color);
 }
 
 // El flujo y las presiones siguen a las revoluciones con algo de retraso.
@@ -431,16 +477,43 @@ function girar(cambio) {
     globalThis.caso.girar(cambio);
     return;
   }
+  if (modo === 'lpm') girarFlujo(cambio);
+  else girarRevoluciones(cambio);
+}
+
+function girarRevoluciones(cambio) {
   const nuevas = Math.min(RPM_MAX, Math.max(0, rpm + cambio));
   if (nuevas === rpm) return;
   rpm = nuevas;
+  seguirBomba(`${rpm} rpm. Para resetear la alarma de burbujas hay que volver a 0 rpm.`);
+}
+
+// En modo LPM la rueda fija el flujo y la bomba busca las revoluciones que lo dan.
+function girarFlujo(cambio) {
+  const nueva = Math.min(LPM_MAX, Math.max(0, Math.round((consigna + cambio * LPM_POR_PASO) * 100) / 100));
+  if (nueva === consigna) return;
+  consigna = nueva;
+  rpm = consigna ? Math.round((850 + (consigna + 0.04) * (2150 / 5.65)) / 10) * 10 : 0;
+  medidas ||= { ...ANTES_DE_GIRAR };
+  medidas.flujo = objetivo().flujo;
+  seguirBomba(`${consigna.toFixed(2)} l/min en modo LPM (${rpm} rpm).`);
+}
+
+function seguirBomba(mensaje) {
   medidas ||= { ...ANTES_DE_GIRAR };
   $('ruedaGiro').style.transform = `rotate(${rpm * GRADOS_POR_RPM}deg)`;
-  if (rpm) estado.textContent = `${rpm} rpm. Para resetear la alarma de burbujas hay que volver a 0 rpm.`;
+  if (rpm) estado.textContent = mensaje;
   else if (calibrado) estado.textContent = 'Revoluciones a cero.';
   else estado.textContent = 'Revoluciones a cero. Pinza la línea roja por encima del sensor de burbujas y calibra el flujo a «zero» desde el botón V̇.';
   pintarValores();
   if (inercia === null) inercia = setTimeout(acercar, 100);
+}
+
+function cambiarModo(nuevo) {
+  if (nuevo === modo) return;
+  // Al pasar a LPM se mantiene el flujo que hay en ese momento.
+  consigna = rpm ? Math.max(0, Math.round(objetivo().flujo * 100) / 100) : 0;
+  modo = nuevo;
 }
 
 function pararBomba() {
@@ -449,6 +522,8 @@ function pararBomba() {
   medidas = null;
   calibrado = false;
   rpm = 0;
+  modo = 'rpm';
+  consigna = 0;
   $('ruedaGiro').style.transform = '';
 }
 
@@ -457,6 +532,7 @@ function ir(nombre) {
   actual = nombre;
   esperandoS = false;
   if (VISTAS.includes(nombre)) vista = nombre;
+  if (nombre === 'bomba') eleccion = modo;
   const e = ESTADOS[nombre];
 
   $('pilotoEncendido').hidden = !e.encendido;
@@ -561,6 +637,24 @@ function pulsar(id, nombre = NOMBRES[id]) {
     estado.textContent = 'Con el global override activado, este botón queda deshabilitado.';
     return;
   }
+  if (actual === 'bomba') {
+    if (id === 'modo-rpm' || id === 'modo-lpm') {
+      eleccion = id.slice(5);
+      pintarValores();
+      estado.textContent = `Modo ${eleccion.toUpperCase()} marcado. Confírmalo con ✓.`;
+      return;
+    }
+    if (id === 'continuo') {
+      estado.textContent = 'Pump mode: Continuous aparece desactivado y no se puede cambiar.';
+      return;
+    }
+    if (id === 'aceptar') {
+      cambiarModo(eleccion);
+      ir(vista);
+      estado.textContent = modo === 'lpm' ? 'Modo LPM: la rueda cambia los l/min.' : 'Modo RPM: la rueda cambia las revoluciones.';
+      return;
+    }
+  }
   if (actual === 'calibracion-flujo' && id === 'aceptar') {
     calibrarFlujo();
     return;
@@ -654,7 +748,7 @@ rueda.addEventListener('keydown', (evento) => {
 
 // Precarga para que no haya parpadeo al cambiar de pantalla.
 ['no', 'si', 'si-oscuro'].forEach((n) => { new Image().src = `assets/override-${n}.png`; });
-new Image().src = 'assets/ventana-bloqueo.jpg';
+['ventana-bloqueo', 'bomba-lpm'].forEach((n) => { new Image().src = `assets/${n}.jpg`; });
 Object.values(ESTADOS).forEach((e) => {
   if (e.pantalla) new Image().src = e.pantalla;
   if (e.pantalla && e.reloj && !e.limpia) new Image().src = e.pantalla.replace('.jpg', '-vivo.jpg');

@@ -24,6 +24,7 @@ Para abrirlo, haz doble clic en `index.html`.
 15. Global override: se pulsa el triángulo tachado (debajo de la cuadrícula) y después el botón S; en el equipo real van a la vez. El triángulo se pone rojo, la campana queda deshabilitada y las alarmas desactivadas. Pulsar otra vez el triángulo rojo lo desactiva (pendiente de confirmar).
 16. La pestaña de los eslabones muestra los sensores de burbujas venoso y arterial.
 17. El botón del candado bloquea el sistema: aparece `System locked`, se enciende su piloto naranja y el candado de la barra se cierra. Se desbloquea tocando el símbolo 1 y después el 2, o manteniendo pulsado el botón 1 s. Mientras está bloqueado no actúan la pantalla, la rueda ni los demás botones (lo de la rueda y los botones está pendiente de confirmar).
+18. El icono del rotor, a la derecha de thApp en el menú, abre el ajuste de bomba (`Pump settings`). Las flechas eligen el modo de control y ✓ lo confirma. En RPM la rueda cambia las revoluciones; en LPM cambia los l/min (0 a 7, en pasos de 0,05) y las revoluciones se ajustan solas. El recuadro oscuro marcando el flujo en modo LPM, los pasos y el límite de 7 l/min están pendientes de confirmar.
 
 Las presiones y el flujo a 0, 850 y 3000 rpm salen de las capturas; los valores intermedios y por encima de 3000 rpm están interpolados.
 
