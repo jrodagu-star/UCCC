@@ -16,6 +16,8 @@ main{width:min(100%,1298px,calc((100vh - 96px) * 1298 / 790));min-width:300px}
 .pantalla > img.parche-bloqueo{left:10.352%;top:15.755%;width:79.785%;height:68.88%}
 .pantalla > img.parche-lista{left:5.273%;top:58.464%;width:29.98%;height:12.5%}
 .pantalla > img.parche-grabando{left:48.828%;top:38.802%;width:29.98%;height:11.068%}
+.pantalla > img.parche-menu-bateria{left:83.691%;top:24.74%;width:14.844%;height:14.323%}
+.pantalla > img.parche-boton-bateria{left:83.398%;top:83.594%;width:15.43%;height:14.844%}
 .pantalla > img.parche-aviso{left:24.023%;top:29.818%;width:53.027%;height:44.141%}
 .valores{position:absolute;inset:0;width:100%;height:100%;font:99px Arial,"Liberation Sans",sans-serif;text-anchor:end;pointer-events:none}
 .barra{position:absolute;left:4.704%;top:63.799%;width:89.651%;height:8.244%;clip-path:inset(0 100% 0 0)}
@@ -26,6 +28,7 @@ main{width:min(100%,1298px,calc((100vh - 96px) * 1298 / 790));min-width:300px}
 .zona:focus-visible{outline:2px solid #3478dc}
 .zona:active{background:rgba(20,30,70,.18)}
 .piloto{position:absolute;left:91.026%;top:33.734%;width:2.157%}
+.piloto-red{position:absolute;left:91.64%;top:5.06%;width:1.85%}
 .piloto-bloqueo{position:absolute;left:81.77%;top:34.43%;width:1.46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffe66b 0 30%,#ffb21c 65%,#e08a12);box-shadow:0 0 .7em .25em rgba(255,178,28,.75)}
 
 .boton{position:absolute;border:0;border-radius:50%;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -36,17 +39,17 @@ main{width:min(100%,1298px,calc((100vh - 96px) * 1298 / 790));min-width:300px}
 .boton-s{left:79.276%;top:21.962%}
 .boton-cero{left:88.829%;top:21.962%}
 .boton-bloqueo{left:79.122%;top:37.468%;touch-action:none}
-.boton-encendido{left:88.675%;top:37.468%}
+.boton-encendido{left:88.675%;top:37.468%;touch-action:none}
 .rueda{left:74.884%;top:56.329%;width:21.263%;height:34.937%;cursor:grab;touch-action:none}
 .rueda:active{background:transparent;cursor:grabbing}
 .rueda-giro{position:absolute;left:77.504%;top:59.873%;width:16.949%;pointer-events:none}
 
 .pie{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-top:12px}
-.pie p{color:#b9bfc9}
+.pie p{flex:1;color:#b9bfc9}
 .pie button{flex:none;padding:6px 14px;border:1px solid #555b66;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
 .pie button:hover{background:#30343b}
 
 /* Incrustada en el programa de casos clínicos (caso.js). */
 html.caso body{min-height:0;display:block;padding:0;background:transparent}
 html.caso main{width:100%;min-width:0}
-html.caso #reiniciar,html.demo .pie{display:none}
+html.caso #reiniciar,html.caso #red,html.demo .pie{display:none}

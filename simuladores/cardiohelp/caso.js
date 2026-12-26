@@ -22,6 +22,7 @@
 
   globalThis.caso = {
     burbuja: () => Boolean(datos?.burbuja),
+    enBateria: () => Boolean(datos?.bateria),
     aplicar() {
       if (!datos) return;
       const { flujo, pven, part, pint, dp } = datos;
@@ -37,8 +38,12 @@
       if (FONDO[actual]) extra += celda(660, 620, 166, 48, FONDO[actual]) + cifra('svo2', 818, 668, Math.round(datos.svo2));
       if (actual === 'presiones') extra += celda(590, 432, 236, 102, FONDO.presiones) + cifra('tart', 818, 520, datos.tart.toFixed(1));
       if (actual === 'bateria' && datos.bateria) {
-        extra += celda(186, 455, 100, 40, '#afd0f8') + celda(314, 455, 100, 40, '#afd0f8')
-          + cifra('bat1', 278, 487, '64 %', 'style="font-size:32px"') + cifra('bat2', 406, 487, '58 %', 'style="font-size:32px"');
+        // Baterías a medio gastar: se vacía la parte alta de cada una y se reescriben las cifras.
+        const vacio = '#c9e5f6';
+        extra += celda(228, 345, 36, 39, vacio) + celda(355, 345, 36, 45, vacio)
+          + celda(200, 472, 95, 38, vacio) + celda(327, 472, 95, 38, vacio) + celda(530, 350, 295, 58, vacio)
+          + cifra('bat1', 285, 502, '64 %', 'style="font-size:33px"') + cifra('bat2', 412, 502, '58 %', 'style="font-size:33px"')
+          + cifra('autonomia', 815, 399, '6h : 02min', 'style="font-size:56px"');
       }
       $('valores').innerHTML += extra;
       informar();

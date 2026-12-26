@@ -29,12 +29,14 @@ Para abrirlo, haz doble clic en `index.html`.
 20. Brightness/volume: brillo de 1 a 10 (la pantalla se oscurece) y volumen de 1 a 3. ✓ guarda y ✗ descarta. El simulador no reproduce sonido. Los botones de la nota musical y de la luna están pendientes de imágenes.
 21. El icono de la carpeta con flecha del menú, bajo el engranaje, abre `Recording`. Las flechas eligen el intervalo entre 3 s y 10 min. El botón superior de la carpeta avisa de que se borrarán los datos anteriores; con ✓ empieza la grabación, la barra superior muestra su icono y el botón pasa a un cuadrado, que la detiene. La exportación a USB aparece desactivada. El simulador no guarda datos. La lista de intervalos (3, 15, 30 y 45 s; 1, 2, 5 y 10 min), los 30 s de partida y que la grabación siga al cerrar la ventana están pendientes de confirmar.
 22. El icono de las pantallas con campana del menú, bajo thApp, abre `Alarm history`: fecha, hora y nombre de las seis últimas alarmas, la más reciente arriba. Cada alarma se apunta cuando salta y se resalta la que muestra la barra superior. ✓ cierra. El historial se borra con Reiniciar. Las seis filas, el color rojo de `LPM below limit` y el formato de 24 h (como el reloj del simulador) no salen en las fotos.
+23. Funcionamiento con batería: en el simulador se desconecta con el botón `Desconectar de la red`, bajo la consola. Se apaga el piloto de red, la barra muestra `Switched to battery supply`, el icono del menú se colorea, el botón inferior derecho se pone amarillo y la ventana de baterías marca 97 % y 9h : 36min. La parte inferior de esa ventana y del botón amarillo quedan fuera de la foto.
+24. Para apagar se mantiene pulsado 3 s el botón de encendido. Se detienen la bomba y la grabación; los ajustes y el historial se conservan. Con el sistema bloqueado no apaga. Que apague con la bomba en marcha y que no apague bloqueado están pendientes de confirmar.
 
 Las presiones y el flujo a 0, 850 y 3000 rpm salen de las capturas; los valores intermedios y por encima de 3000 rpm están interpolados.
 
 Los 3 s del bootloader y los 6 s de la barra son provisionales.
 
-Pendiente de imágenes: el apagado, cómo queda marcada y confirmada cada terapia, el resto de opciones del menú, el resto de zonas táctiles, el botón 0 l/min, el resto de usos del botón S, y los pasos del reseteo de la alarma de burbujas posteriores a calibrar el flujo.
+Pendiente de imágenes: lo que muestra la pantalla al apagar, cómo queda marcada y confirmada cada terapia, el resto de opciones del menú, el resto de zonas táctiles, el botón 0 l/min, el resto de usos del botón S, y los pasos del reseteo de la alarma de burbujas posteriores a calibrar el flujo.
 
 ## Añadir una pantalla
 

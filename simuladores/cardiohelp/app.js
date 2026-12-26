@@ -7,7 +7,7 @@ const ESTADOS = {
   apagado: {
     encendido: false,
     pantalla: null,
-    texto: 'Apagado y conectado a la red. Pulsa el botón de encendido.',
+    texto: 'Apagado. Pulsa el botón de encendido.',
     botones: { encendido: 'bootloader' }
   },
   bootloader: {
@@ -357,6 +357,7 @@ const ZONAS_BLOQUEO = [
   ['llave-2', 'Símbolo 2 para desbloquear', 812, 540, 98, 100]
 ];
 const MS_DESBLOQUEO = 1000;
+const MS_APAGADO = 3000;
 
 // Presiones: 3 / -10 / -11 antes de arrancar la bomba; 77 / 81 / 80 con ella parada después, y -25 / 208 / 225 a 3000 rpm.
 const ANTES_DE_GIRAR = { flujo: 0.05, pven: 3, part: -10, pint: -11 };
@@ -374,6 +375,8 @@ const GRABACION_DE_FABRICA = { activa: false, intervalo: 2, marcado: 2, primera:
 const ALARMA_BURBUJA = 'Arterial bubble detected';
 const ALARMA_FLUJO = 'LPM below limit';
 const FILAS_HISTORIAL = 6;
+const ALARMA_BATERIA = 'Switched to battery supply';
+const FOTO_BATERIA_SIN_RED = 'assets/pantalla-bateria-red-fuera.jpg';
 
 // Recuadro del valor que controla la rueda [x, y, ancho, alto] y sus colores [recuadro, fondo] en cada foto.
 // El de LPM es el mismo recuadro desplazado a la celda del flujo.
@@ -426,6 +429,7 @@ let sonidoLuzPrevio = sonidoLuz; // lo que se recupera al cancelar
 let grabacion = { ...GRABACION_DE_FABRICA };
 let historial = []; // alarmas saltadas, la más reciente primero
 let alarmasActivas = [];
+let desenchufada = false;
 let inercia = null;
 let mostrada = null;
 
@@ -434,6 +438,9 @@ function detener() {
   temporizadores = [];
   clearInterval(tictac);
 }
+
+// En los casos clínicos la red la marca el caso.
+const enBateria = () => (globalThis.caso ? globalThis.caso.enBateria() : desenchufada);
 
 function marcarHora() {
   $('reloj').textContent = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
@@ -494,13 +501,15 @@ function pintarValores() {
   globalThis.caso?.aplicar();
   const e = ESTADOS[actual];
   // Las pantallas "limpia" no traen números en la foto: se escriben siempre.
-  const escribir = Boolean(e.reloj) && (medidas !== null || modo === 'lpm' || Boolean(e.limpia));
+  const sinRed = enBateria();
+  const fotoBateria = sinRed && actual === 'bateria';
+  const escribir = Boolean(e.reloj) && (medidas !== null || modo === 'lpm' || Boolean(e.limpia) || fotoBateria);
   const datos = medidas || ANTES_DE_GIRAR;
   const alarma = Boolean(e.reloj) && medidas !== null && Math.round(medidas.flujo * 100) < 0;
   const enVista = VISTAS.includes(actual);
   if (e.reloj) registrarAlarmas(alarma);
 
-  const foto = e.pantalla && (escribir && !e.limpia ? e.pantalla.replace('.jpg', '-vivo.jpg') : e.pantalla);
+  const foto = fotoBateria ? FOTO_BATERIA_SIN_RED : e.pantalla && (escribir && !e.limpia ? e.pantalla.replace('.jpg', '-vivo.jpg') : e.pantalla);
   if (foto && foto !== mostrada) imagenPantalla.src = mostrada = foto;
 
   $('alarmaBarra').hidden = !alarma;
@@ -520,8 +529,12 @@ function pintarValores() {
   $('avisoGrabacion').hidden = actual !== 'aviso-grabacion';
 
   const parche = $('parcheOverride');
-  parche.hidden = !(e.reloj && override === Boolean(e.fotoSinOverride));
+  parche.hidden = !(e.reloj && override === Boolean(e.fotoSinOverride && !fotoBateria));
   if (!parche.hidden) parche.src = `assets/override-${override ? 'si' : 'no'}${override && e.fondoOscuro ? '-oscuro' : ''}.png`;
+  $('pilotoRed').hidden = !sinRed;
+  $('iconoMenuBateria').hidden = $('botonBateria').hidden = !(e.reloj && sinRed);
+  $('avisoBateria').toggleAttribute('hidden', !(e.reloj && sinRed && !alarma));
+  $('red').textContent = desenchufada ? 'Conectar a la red' : 'Desconectar de la red';
 
   if (!escribir) {
     $('valores').innerHTML = '';
@@ -553,6 +566,7 @@ function registrarAlarmas(flujoBajo) {
   const activas = [];
   if (!globalThis.caso || globalThis.caso.burbuja()) activas.push(ALARMA_BURBUJA);
   if (flujoBajo) activas.push(ALARMA_FLUJO);
+  if (enBateria()) activas.push(ALARMA_BATERIA);
   const ahora = new Date();
   for (const texto of activas.filter((a) => !alarmasActivas.includes(a))) {
     const fecha = ahora.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit' });
@@ -564,7 +578,7 @@ function registrarAlarmas(flujoBajo) {
 
 // Se resalta la entrada de la alarma que muestra la barra superior.
 function filasHistorial(flujoBajo) {
-  const enBarra = flujoBajo ? ALARMA_FLUJO : alarmasActivas.find((a) => a === ALARMA_BURBUJA);
+  const enBarra = [flujoBajo && ALARMA_FLUJO, ALARMA_BATERIA, ALARMA_BURBUJA].find((a) => alarmasActivas.includes(a));
   const resaltada = historial.findIndex((a) => a.texto === enBarra);
   return historial.map(({ fecha, hora, texto }, i) => {
     const y = 341 + i * 47.4;
@@ -594,7 +608,8 @@ function marcarIntervalo(indice) {
 // En modo LPM el recuadro pasa de las revoluciones al flujo.
 function recuadroLpm() {
   const [x, y, ancho, alto] = ['principal', 'menu'].includes(actual) ? CAJA_PRINCIPAL : CAJA_VISTA;
-  const [color, fondo] = COLOR_CAJA[actual] || COLOR_CAJA.resto;
+  const clave = actual === 'bateria' && enBateria() ? 'historial' : actual;
+  const [color, fondo] = COLOR_CAJA[clave] || COLOR_CAJA.resto;
   const rect = (rx, ry, rw, rh, relleno) => `<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="${relleno}"/>`;
   // En el menú de terapias la ventana tapa las revoluciones.
   const tapar = actual === 'menu' ? '' : rect(x - 3, y - 3, ancho + 6, alto + 6, fondo);
@@ -697,12 +712,10 @@ function ir(nombre) {
     pararBomba();
     override = false;
     bloqueado = false;
-    sonidoLuz = { ...AJUSTES_DE_FABRICA };
-    grabacion = { ...GRABACION_DE_FABRICA };
-    historial = [];
+    grabacion.activa = false;
     alarmasActivas = [];
   }
-  estado.textContent = e.texto;
+  estado.textContent = nombre === 'bateria' && enBateria() ? 'Funcionando con batería. El ✓ cierra esta ventana.' : e.texto;
 
   barra.hidden = !e.barra;
   llenar(0);
@@ -863,44 +876,67 @@ function pulsar(id, nombre = NOMBRES[id]) {
     calibrarFlujo();
     return;
   }
+  if (id === 'encendido' && ESTADOS[actual].encendido) {
+    estado.textContent = 'Para apagar, mantén pulsado 3 s el botón de encendido.';
+    return;
+  }
   const destino = ESTADOS[actual].botones?.[id];
   if (destino) ir(destino === 'vista' ? vista : destino);
   else if (rpm > 0 && ['alarma', 'campana'].includes(id)) estado.textContent = 'Para resetear la alarma de burbujas, primero pon las revoluciones a cero.';
   else estado.textContent = `${nombre}: todavía sin programar en este momento del simulador.`;
 }
 
-document.querySelectorAll('[data-boton]').forEach((b) => {
-  if (b.dataset.boton !== 'bloqueo') b.addEventListener('click', () => pulsar(b.dataset.boton));
-});
+// El candado desbloquea manteniéndolo 1 s y el de encendido apaga manteniéndolo 3 s.
+const PULSACION_LARGA = {
+  bloqueo: { ms: MS_DESBLOQUEO, activa: () => bloqueado, accion: () => bloquear(false) },
+  encendido: { ms: MS_APAGADO, activa: () => ESTADOS[actual].encendido && !bloqueado, accion: () => ir('apagado') }
+};
 
-// El botón del candado bloquea con una pulsación y desbloquea manteniéndolo 1 s.
-const botonBloqueo = document.querySelector('[data-boton="bloqueo"]');
-let pulsacion = null;
-let ignorarClic = false;
-function empezarPulsacion() {
-  ignorarClic = false;
-  clearTimeout(pulsacion);
-  if (!bloqueado) return;
-  pulsacion = setTimeout(() => {
-    ignorarClic = true; // el clic que llega al soltar no debe volver a bloquear.
-    bloquear(false);
-  }, MS_DESBLOQUEO);
-}
-const soltar = () => clearTimeout(pulsacion);
-botonBloqueo.addEventListener('pointerdown', empezarPulsacion);
-['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach((tipo) => botonBloqueo.addEventListener(tipo, soltar));
-botonBloqueo.addEventListener('keydown', (evento) => {
-  if (!['Enter', ' '].includes(evento.key)) return;
-  if (evento.repeat || bloqueado) evento.preventDefault();
-  if (!evento.repeat) empezarPulsacion();
+document.querySelectorAll('[data-boton]').forEach((b) => {
+  const id = b.dataset.boton;
+  const larga = PULSACION_LARGA[id];
+  if (!larga) {
+    b.addEventListener('click', () => pulsar(id));
+    return;
+  }
+  let pulsacion = null;
+  let ignorarClic = false;
+  const empezar = () => {
+    ignorarClic = false;
+    clearTimeout(pulsacion);
+    if (!larga.activa()) return;
+    pulsacion = setTimeout(() => {
+      ignorarClic = true; // el clic que llega al soltar no cuenta como pulsación corta.
+      larga.accion();
+    }, larga.ms);
+  };
+  const soltar = () => clearTimeout(pulsacion);
+  b.addEventListener('pointerdown', empezar);
+  ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach((tipo) => b.addEventListener(tipo, soltar));
+  b.addEventListener('keydown', (evento) => {
+    if (!['Enter', ' '].includes(evento.key)) return;
+    if (evento.repeat || larga.activa()) evento.preventDefault();
+    if (!evento.repeat) empezar();
+  });
+  b.addEventListener('keyup', soltar);
+  b.addEventListener('contextmenu', (evento) => evento.preventDefault());
+  b.addEventListener('click', () => {
+    if (!ignorarClic) pulsar(id);
+    ignorarClic = false;
+  });
 });
-botonBloqueo.addEventListener('keyup', soltar);
-botonBloqueo.addEventListener('contextmenu', (evento) => evento.preventDefault());
-botonBloqueo.addEventListener('click', () => {
-  if (!ignorarClic) pulsar('bloqueo');
-  ignorarClic = false;
+$('reiniciar').addEventListener('click', () => {
+  desenchufada = false;
+  sonidoLuz = { ...AJUSTES_DE_FABRICA };
+  grabacion = { ...GRABACION_DE_FABRICA };
+  historial = [];
+  ir('apagado');
 });
-$('reiniciar').addEventListener('click', () => ir('apagado'));
+$('red').addEventListener('click', () => {
+  desenchufada = !desenchufada;
+  pintarValores();
+  estado.textContent = desenchufada ? 'Desconectada de la red: la consola sigue con la batería.' : 'Conectada a la red.';
+});
 
 const rueda = $('rueda');
 let arrastre = null;
@@ -952,7 +988,7 @@ rueda.addEventListener('keydown', (evento) => {
 
 // Precarga para que no haya parpadeo al cambiar de pantalla.
 ['no', 'si', 'si-oscuro'].forEach((n) => { new Image().src = `assets/override-${n}.png`; });
-['ventana-bloqueo', 'bomba-lpm', 'grabacion-aviso', 'grabacion-en-curso'].forEach((n) => { new Image().src = `assets/${n}.jpg`; });
+['ventana-bloqueo', 'bomba-lpm', 'grabacion-aviso', 'grabacion-en-curso', 'pantalla-bateria-red-fuera', 'menu-bateria', 'boton-bateria'].forEach((n) => { new Image().src = `assets/${n}.jpg`; });
 Object.values(ESTADOS).forEach((e) => {
   if (e.pantalla) new Image().src = e.pantalla;
   if (e.pantalla && e.reloj && !e.limpia) new Image().src = e.pantalla.replace('.jpg', '-vivo.jpg');
