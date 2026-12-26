@@ -1,25 +1,27 @@
 # Simulador ECMO Cardiohelp · set HLS
 
-Programa independiente de aprendizaje. No forma parte todavía de la aplicación de la UCCC.
+Programa independiente de aprendizaje. Se publica con un enlace directo y el menú de la aplicación de la UCCC no lo enlaza todavía.
+
+La consola es la de `../cardiohelp/`, hecha a partir de fotos del equipo. El programa la incrusta y le pasa las lecturas del caso clínico; los giros de la rueda vuelven al programa.
 
 ## Cómo abrirlo
 
 1. Abre la carpeta `simuladores/ecmo-cardiohelp-hls`.
-2. Haz doble clic en `index.html`.
+2. Haz doble clic en `index.html`. La carpeta `simuladores/cardiohelp` tiene que estar al lado.
 
 También puede servirse en local:
 
 ```bash
-npx --yes serve simuladores/ecmo-cardiohelp-hls
+npx --yes serve simuladores
 ```
 
 ## Contenido
 
 - Circuito HLS con puntos interactivos
-- Consola con una pantalla por función: arranque, presiones, sangre, menú, terapia y batería
-- En la pantalla de presiones, flujo, rpm, Pven, Part, ΔP y SvO₂ cambian con el simulador
-- En la pantalla de sangre, temperaturas, Hb, Hct y SvO₂
-- Presiones Pven, Pint, Part y ΔP bajo la pantalla
+- Consola Cardiohelp fotográfica: pantalla principal, presiones, eslabones, menú de terapias, batería, alarmas, calibraciones, global override y rueda
+- Flujo, rpm, presiones y SvO₂ en pantalla según el caso clínico
+- Bajo la consola: alarma del caso, Pven, Pint, Part, ΔP, SvO₂, Hb, Hct y temperaturas
+- La pantalla de sangre y las alarmas del equipo que faltan se añadirán cuando haya fotos
 - Mezclador Sechrist para la FdO₂ y caudalímetros para el sweep
 - Procedimientos de montaje, consola, cebado, conexión y mando de emergencia
 - 17 escenarios de ECMO-VA y ECMO-VV

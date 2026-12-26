@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador ECMO Cardiohelp · Set HLS</title>
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=20261226k">
 </head>
 <body>
 <header class="topbar">
@@ -41,17 +41,7 @@
       </div>
     </div>
     <div class="hero-screen">
-      <div class="console-face" data-face="hero">
-        <img src="assets/consola-cardiohelp.jpg" alt="Consola Cardiohelp con flujo, rpm, temperaturas, hemoglobina, hematocrito y SvO₂">
-        <span class="cv flow" data-k="flow"></span>
-        <span class="cv rpm" data-k="rpm"></span>
-        <span class="cv tven" data-k="tven"></span>
-        <span class="cv tart" data-k="tart"></span>
-        <span class="cv hb" data-k="hb"></span>
-        <span class="cv hct" data-k="hct"></span>
-        <span class="cv svo2" data-k="svo2"></span>
-        <span class="cv-alarm" data-k="alarm" hidden></span>
-      </div>
+      <iframe class="consola-marco" id="heroConsola" src="../cardiohelp/index.html?v=20261226k&amp;caso&amp;demo" title="Consola Cardiohelp con las lecturas de una ECMO-VA estable" tabindex="-1"></iframe>
     </div>
   </div>
   <div class="cards4">
@@ -75,7 +65,7 @@
 </section>
 
 <section class="panel" id="tab-consola">
-  <div class="section-head"><h2>Consola Cardiohelp</h2><p>Cada función abre su pantalla: arranque, presiones, sangre, menú, terapia y batería. En la foto, inicio vuelve a presiones, la cuadrícula abre el menú, thApp elige la terapia y el icono de batería muestra la carga. Los números cambian con el simulador. El mezclador marca la FdO₂ y los caudalímetros, el sweep.</p></div>
+  <div class="section-head"><h2>Consola Cardiohelp</h2><p>Enciende, navega y gira la rueda sobre la consola: pestañas de presiones y eslabones, menú de terapias, batería, alarmas y calibraciones, y global override (triángulo y S). Las lecturas son las del caso cargado. El mezclador marca la FdO₂ y los caudalímetros, el sweep.</p></div>
   <div class="console-layout">
     <div id="slotConsola"></div>
     <aside class="info-card">
@@ -87,7 +77,7 @@
         <li><strong>Pven</strong>: presión de entrada. Muy negativa: sospecha de drenaje insuficiente.</li>
         <li><strong>Part</strong>: presión de salida. Alta: resistencia en el retorno.</li>
         <li><strong>ΔP</strong>: Pint − Part, caída de presión en el oxigenador.</li>
-        <li><strong>SvO₂, Hb, Hct y temperaturas</strong>: sonda venosa y sensor arterial.</li>
+        <li><strong>SvO₂, Hb, Hct y temperaturas</strong>: sonda venosa y sensor arterial. Hb, Hct y temperatura venosa se leen debajo de la consola.</li>
         <li><strong>FdO₂</strong> del mezclador oxigena; el <strong>sweep</strong> de los caudalímetros elimina CO₂.</li>
       </ul>
     </aside>
@@ -195,53 +185,20 @@
 
 <div class="device" id="device">
   <div class="device-top"><span>CARDIOHELP · PARÁMETROS A VIGILAR</span><div class="leds"><i class="led on" title="Red"></i><i class="led bat" title="Batería"></i></div></div>
-  <div class="screen-keys" role="tablist" aria-label="Pantallas de la consola">
-    <button type="button" data-screen="arranque">Arranque</button>
-    <button type="button" data-screen="presiones" aria-pressed="true">Presiones</button>
-    <button type="button" data-screen="sangre">Sangre</button>
-    <button type="button" data-screen="menu">Menú</button>
-    <button type="button" data-screen="terapia">Terapia</button>
-    <button type="button" data-screen="bateria">Batería</button>
-  </div>
-  <div class="console-screen">
-    <div class="console-face screen-presiones" data-face="device">
-      <img id="deviceImg" src="assets/pantalla-presiones.jpg" alt="Pantalla de presiones del Cardiohelp">
-      <span class="cv flow" data-k="flow"></span>
-      <span class="cv rpm" data-k="rpm"></span>
-      <span class="cv tven" data-k="tven"></span>
-      <span class="cv tart" data-k="tart"></span>
-      <span class="cv hb" data-k="hb"></span>
-      <span class="cv hct" data-k="hct"></span>
-      <span class="cv svo2" data-k="svo2"></span>
-      <span class="cv-alarm" data-k="alarm" hidden></span>
-      <span class="pv flow" data-p="flow"></span>
-      <span class="pv rpm" data-p="rpm"></span>
-      <span class="pv pven" data-p="pven"></span>
-      <span class="pv part" data-p="part"></span>
-      <span class="pv dp" data-p="dp"></span>
-      <span class="pv svo2" data-p="svo2"></span>
-      <span class="pv-alarm" data-p="alarm"></span>
-      <span class="batpct a" data-p="bat1"></span>
-      <span class="batpct b" data-p="bat2"></span>
-      <span class="batsrc" data-p="batsrc"></span>
-      <button class="hot home" type="button" data-screen="presiones" aria-label="Pantalla de inicio"></button>
-      <button class="hot grid" type="button" data-screen="menu" aria-label="Menú de funciones"></button>
-      <button class="hot page" type="button" data-go="pagina" aria-label="Cambiar página de parámetros"></button>
-      <button class="hot battery" type="button" data-screen="bateria" aria-label="Batería"></button>
-      <button class="hot thapp" type="button" data-screen="terapia" aria-label="Elegir terapia"></button>
-      <button class="hot close" type="button" data-screen="presiones" aria-label="Cerrar menú"></button>
-      <button class="hot va" type="button" data-therapy="va" aria-label="Terapia v-a ECLS"></button>
-      <button class="hot vv" type="button" data-therapy="vv" aria-label="Terapia v-v ECLS"></button>
-      <button class="hot other" type="button" data-therapy="otra" aria-label="Otras terapias"></button>
-      <button class="hot cancel" type="button" data-screen="menu" aria-label="Cancelar terapia"></button>
-      <button class="hot ok" type="button" data-screen="presiones" aria-label="Confirmar terapia"></button>
-    </div>
-  </div>
+  <p class="alarma-caso" id="alarmaCaso" role="status"></p>
+  <iframe class="consola-marco" id="consola" src="../cardiohelp/index.html?v=20261226k&amp;caso" title="Consola Cardiohelp del simulador"></iframe>
   <div class="watch-pressures" aria-label="Presiones del circuito">
     <div><span>Pven</span><b data-k="pven">—</b></div>
     <div><span>Pint</span><b data-k="pint">—</b></div>
     <div><span>Part</span><b data-k="part">—</b></div>
     <div><span>ΔP</span><b data-k="dp">—</b></div>
+  </div>
+  <div class="watch-pressures watch-blood" aria-label="Parámetros de la sangre">
+    <div><span>SvO₂</span><b data-k="svo2">—</b></div>
+    <div><span>Hb</span><b data-k="hb">—</b></div>
+    <div><span>Hct</span><b data-k="hct">—</b></div>
+    <div><span>T venosa</span><b data-k="tven">—</b></div>
+    <div><span>T arterial</span><b data-k="tart">—</b></div>
   </div>
   <div class="knob-row">
     <button class="btn sm" id="rpmDown" type="button">− rpm</button>
@@ -278,8 +235,8 @@
 </div>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="js/data.js"></script>
-<script src="js/sim.js"></script>
-<script src="js/app.js"></script>
+<script src="js/data.js?v=20261226k"></script>
+<script src="js/sim.js?v=20261226k"></script>
+<script src="js/app.js?v=20261226k"></script>
 </body>
 </html>

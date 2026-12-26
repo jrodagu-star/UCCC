@@ -40,3 +40,8 @@ main{width:min(100%,1298px,calc((100vh - 96px) * 1298 / 790));min-width:300px}
 .pie p{color:#b9bfc9}
 .pie button{flex:none;padding:6px 14px;border:1px solid #555b66;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
 .pie button:hover{background:#30343b}
+
+/* Incrustada en el programa de casos clínicos (caso.js). */
+html.caso body{min-height:0;display:block;padding:0;background:transparent}
+html.caso main{width:100%;min-width:0}
+html.caso #reiniciar,html.demo .pie{display:none}

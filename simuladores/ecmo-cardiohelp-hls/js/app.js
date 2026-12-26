@@ -7,17 +7,11 @@ let tab = 'inicio';
 let modePref = 'va';
 const model = new EcmoModel();
 const heroModel = new EcmoModel();
-const heroFace = $('.console-face[data-face="hero"]');
-const deviceFace = $('.console-face[data-face="device"]');
-let screen = 'presiones';
-const SCREENS = {
-  arranque: ['assets/pantalla-arranque.jpg', 'Pantalla de arranque Maquet Getinge'],
-  presiones: ['assets/pantalla-presiones.jpg', 'Pantalla de inicio con flujo, rpm, Pven, Part, ΔP y SvO₂'],
-  sangre: ['assets/consola-cardiohelp.jpg', 'Pantalla de parámetros de la sangre'],
-  menu: ['assets/pantalla-menu.jpg', 'Menú de funciones del Cardiohelp'],
-  terapia: ['assets/pantalla-terapia.jpg', 'Selección del tipo de terapia'],
-  bateria: ['assets/pantalla-bateria.jpg', 'Estado de las baterías'],
-};
+const consola = $('#consola');
+const heroConsola = $('#heroConsola');
+let situacion = null; // pantalla abierta en la consola, para recuperarla al cambiar de pestaña
+let giro = 0;
+let giroT;
 
 const LPM_SCALE = [[10, 94], [8, 150], [6, 206], [4, 272], [2, 341], [0, 396]];
 const ML_SCALE = [[1000, 112], [800, 158], [600, 204], [400, 273], [200, 321], [100, 365], [0, 400]];
@@ -58,64 +52,16 @@ function angleToFio2(deg) {
   if (d > 265) d = d < 312 ? 265 : 0;
   return Math.round(21 + (d / 265) * 79);
 }
-function paintFace(face, m) {
-  if (!face) return;
-  const set = (k, text, warn) => {
-    const el = face.querySelector(`[data-k="${k}"]`);
-    if (!el) return;
-    el.textContent = text;
-    el.classList.toggle('warn', !!warn);
+const enviado = new WeakMap();
+function enviarConsola(marco, m, restaurar) {
+  const datos = {
+    flujo: Math.round(m.flow * 100) / 100, rpm: Math.round(m.rpm), pven: m.pven, part: m.part, pint: m.pint, dp: m.dp,
+    svo2: m.svo2, tart: m.tart, burbuja: m.bubble, bateria: m.battery,
   };
-  set('flow', fmt1(m.flow), m.flow < 2);
-  set('rpm', String(Math.round(m.rpm)), m.rpm < 1500);
-  set('tven', fmt1(m.tven), m.tven < 35 || m.tven > 38);
-  set('tart', fmt1(m.tart), false);
-  set('hb', fmt1(m.hb), m.hb < 8);
-  set('hct', fmt1(m.hct), false);
-  set('svo2', fmt1(m.svo2), m.svo2 < 65);
-  const alarm = face.querySelector('[data-k="alarm"]');
-  if (m.alarm) {
-    alarm.hidden = false;
-    alarm.textContent = m.alarm.title;
-    alarm.classList.toggle('mid', m.alarm.level !== 'high');
-  } else alarm.hidden = true;
-}
-function setScreen(name) {
-  if (!SCREENS[name]) return;
-  screen = name;
-  deviceFace.className = 'console-face screen-' + name;
-  const img = $('#deviceImg');
-  img.src = SCREENS[name][0];
-  img.alt = SCREENS[name][1];
-  $$('.screen-keys button').forEach(b => b.setAttribute('aria-pressed', b.dataset.screen === name));
-  paintDevice(model);
-  if (name === 'arranque') {
-    clearTimeout(setScreen.bootT);
-    setScreen.bootT = setTimeout(() => { if (screen === 'arranque') setScreen('presiones'); }, 1600);
-  }
-}
-function paintDevice(m) {
-  if (!deviceFace) return;
-  paintFace(deviceFace, m);
-  const set = (k, text, warn) => {
-    const el = deviceFace.querySelector(`[data-p="${k}"]`);
-    if (!el) return;
-    el.textContent = text;
-    el.classList.toggle('warn', !!warn);
-  };
-  set('flow', fmt1(m.flow), m.flow < 2);
-  set('rpm', String(Math.round(m.rpm)), m.rpm < 1500);
-  set('pven', String(Math.round(m.pven)), m.pven < -80);
-  set('part', String(Math.round(m.part)), m.part > 300);
-  set('dp', String(Math.round(m.dp)), m.dp > 50);
-  set('svo2', fmt1(m.svo2), m.svo2 < 65);
-  const alarm = deviceFace.querySelector('[data-p="alarm"]');
-  alarm.textContent = m.alarm ? m.alarm.title : 'Sin alarmas';
-  alarm.classList.toggle('on', !!m.alarm);
-  const pct = m.battery ? '64 %' : '100 %';
-  set('bat1', pct, m.battery);
-  set('bat2', m.battery ? '58 %' : '100 %', m.battery);
-  set('batsrc', m.battery ? 'En batería' : 'Conectado a red', m.battery);
+  const texto = JSON.stringify(datos);
+  if (!restaurar && enviado.get(marco) === texto) return;
+  enviado.set(marco, texto);
+  marco.contentWindow?.postMessage({ canal: 'cardiohelp', tipo: 'estado', datos, restaurar }, '*');
 }
 function paintGas(m) {
   const low = Math.min(1, Math.max(0, m.sweep)) * 1000;
@@ -152,18 +98,33 @@ function placeConsole(where) {
   if (device.parentElement !== slot) slot.appendChild(device);
 }
 
-$$('.screen-keys button').forEach(b => b.onclick = () => setScreen(b.dataset.screen));
-deviceFace.addEventListener('click', (e) => {
-  const hot = e.target.closest('.hot');
-  if (!hot) return;
-  if (hot.dataset.screen) setScreen(hot.dataset.screen);
-  if (hot.dataset.go === 'pagina') setScreen(screen === 'sangre' ? 'presiones' : 'sangre');
-  if (hot.dataset.therapy === 'va' || hot.dataset.therapy === 'vv') {
-    const btn = $(`[data-mode="${hot.dataset.therapy}"]`);
-    if (btn) btn.click();
-    setScreen('presiones');
-  }
-  if (hot.dataset.therapy === 'otra') toast('Este simulador practica v-a ECLS y v-v ECLS');
+// La rueda manda muchos pasos seguidos: la maniobra se valora cuando se detiene.
+function girarRueda(cambio) {
+  model.setRpm(model.rpm + cambio);
+  giro += cambio;
+  paintPatient();
+  clearTimeout(giroT);
+  giroT = setTimeout(() => {
+    if (Math.abs(giro) >= 100) engine.onConsole(giro > 0 ? 'rpm-up' : 'rpm-down', true);
+    giro = 0;
+    paintPatient();
+  }, 700);
+}
+
+window.addEventListener('message', (e) => {
+  const d = e.data;
+  if (d?.canal !== 'cardiohelp') return;
+  const marco = [consola, heroConsola].find(f => f.contentWindow === e.source);
+  if (!marco) return;
+  if (d.tipo === 'alto') marco.style.height = d.alto + 'px';
+  else if (marco === heroConsola) {
+    if (d.tipo === 'listo') { enviado.delete(marco); enviarConsola(marco, heroModel); }
+  } else if (d.tipo === 'listo') {
+    enviado.delete(marco);
+    enviarConsola(marco, model, situacion);
+  } else if (d.tipo === 'vista') situacion = d.situacion;
+  else if (d.tipo === 'girar') girarRueda(d.cambio);
+  else if (d.tipo === 'terapia') $(`[data-mode="${d.modo}"]`)?.click();
 });
 
 $$('[data-mode]').forEach(b => b.onclick = () => {
@@ -196,7 +157,21 @@ function paintPatient() {
   setP('pint', m.pint, false);
   setP('part', m.part, m.part > 300);
   setP('dp', m.dp, m.dp > 50);
-  paintDevice(m);
+  const setB = (k, text, warn) => {
+    const el = press.querySelector(`[data-k="${k}"]`);
+    el.textContent = text;
+    el.classList.toggle('warn', !!warn);
+  };
+  setB('svo2', fmt1(m.svo2) + ' %', m.svo2 < 65);
+  setB('hb', fmt1(m.hb) + ' g/dL', m.hb < 8);
+  setB('hct', fmt1(m.hct) + ' %', false);
+  setB('tven', fmt1(m.tven) + ' °C', m.tven < 35 || m.tven > 38);
+  setB('tart', fmt1(m.tart) + ' °C', false);
+  const alarma = $('#alarmaCaso');
+  const textoAlarma = m.alarm ? 'Alarma del caso: ' + m.alarm.title : 'El caso no tiene alarmas activas';
+  if (alarma.textContent !== textoAlarma) alarma.textContent = textoAlarma;
+  alarma.className = 'alarma-caso' + (m.alarm ? (m.alarm.level === 'high' ? ' alta' : ' media') : '');
+  enviarConsola(consola, m);
   paintGas(m);
 }
 
@@ -371,9 +346,6 @@ function procAct(id) {
   proc.done[next] = true;
   if (st.alarm) proc.alarm = st.alarm;
   if (st.clearAlarm) proc.alarm = null;
-  if (st.a === 'inicializar') setScreen('arranque');
-  if (st.a === 'terapia') setScreen('terapia');
-  if (st.a === 'baterias') setScreen('bateria');
   procLog('good', stepLabel(st));
   flash('good');
   if (proc.done.every(Boolean)) procLog('good', 'Procedimiento docente completado.');
@@ -387,6 +359,7 @@ const engine = {
     const s = SCENARIOS.find(x => x.id === id);
     this.s = s; this.done = s.steps.map(() => false); this.resolved = false;
     model.resetFrom(s);
+    clearTimeout(giroT); giro = 0;
     modePref = s.mode;
     $$('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x.dataset.mode === modePref));
     $$('#scenList button').forEach(b => b.classList.toggle('on', b.dataset.id === id));
@@ -443,11 +416,11 @@ const engine = {
       g.appendChild(wrap);
     });
   },
-  onConsole(id) {
-    if (!this.s || !this.s.steps.length) return;
-    this.act(id, true);
+  onConsole(id, conRueda) {
+    if (!this.s || !this.s.steps.length || (conRueda && this.resolved)) return;
+    this.act(id, conRueda);
   },
-  act(id, fromConsole) {
+  act(id, conRueda) {
     if (!this.s) return;
     if (this.resolved) { this.log('info', 'Escenario resuelto. Elige otro o pulsa Reiniciar.'); return; }
     const s = this.s;
@@ -458,7 +431,7 @@ const engine = {
       const prev = this.done.findIndex((d, i) => !d && i < idx);
       if (prev >= 0) { this.log('warn', 'Todavía no: antes, «' + s.steps[prev].label + '».'); flash('bad'); return; }
       this.done[idx] = true; flash('good');
-      this.applyEffect(id);
+      this.applyEffect(id, conRueda);
       this.log('good', s.steps[idx].label);
       this.renderSteps(); this.check(); paintPatient();
       return;
@@ -467,10 +440,10 @@ const engine = {
     if (!s.steps.length) { this.log('info', 'Escenario libre: observa cómo cambian flujo y presiones.'); return; }
     const fb = (s.wrong && s.wrong[id]) || DEFAULT_FEEDBACK[id] || 'No indicado ahora.';
     this.log('bad', fb); flash('bad');
-    if (id === 'rpm-up' && s.chatter) { model.setRpm(model.rpm + 200); model.chatter = true; }
+    if (id === 'rpm-up' && s.chatter) { if (!conRueda) model.setRpm(model.rpm + 200); model.chatter = true; }
   },
-  applyEffect(id) {
-    if (id === 'rpm-down') model.setRpm(Math.max(1800, model.rpm - 300));
+  applyEffect(id, conRueda) {
+    if (id === 'rpm-down' && !conRueda) model.setRpm(Math.max(1800, model.rpm - 300));
     if (id === 'volumen' || id === 'acodar' || id === 'rpm-down') {
       model.chatter = false;
       model.pven = -48;
@@ -488,7 +461,11 @@ const engine = {
       this.resolved = true;
       doneSet.add(this.s.id); persist();
       model.alarm = null; model.chatter = false; model.pumpStop = false; model.clamped = false;
-      if (model.flow < 3) { model.s = { ...model.s, flow: 4.0 }; model.flow = 4.0; }
+      if (!model.rpm) {
+        const { rpm, flow, pven, pint, part, dp } = SCENARIOS[0];
+        Object.assign(model, { rpm, flow, pven, pint, part, dp });
+        model.s = { ...model.s, rpm, flow, pven, pint, part, dp };
+      } else if (model.flow < 3) { model.s = { ...model.s, flow: 4.0 }; model.flow = 4.0; }
       this.log('good', 'Problema resuelto.');
       this.explain(true); this.renderList(); toast('Escenario resuelto');
     }
@@ -573,7 +550,7 @@ let last = performance.now();
 function loop(now) {
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
   if (tab === 'sim' || tab === 'consola') { model.tick(dt); paintPatient(); }
-  if (tab === 'inicio') { heroModel.tick(dt); paintFace(heroFace, heroModel); }
+  if (tab === 'inicio') { heroModel.tick(dt); enviarConsola(heroConsola, heroModel); }
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);

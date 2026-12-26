@@ -1,4 +1,4 @@
-/* Modelo docente del Cardiohelp. La pantalla usa la foto de la consola. */
+/* Modelo docente del Cardiohelp: calcula las lecturas que muestra la consola. */
 class EcmoModel {
   constructor() {
     this.mode = 'va';
@@ -40,7 +40,7 @@ class EcmoModel {
   }
   setRpm(v) {
     if (this.pumpStop && !this.manual) return;
-    this.rpm = Math.max(0, Math.min(5000, Math.round(v / 50) * 50));
+    this.rpm = Math.max(0, Math.min(5000, Math.round(v / 10) * 10));
   }
   tick(dt) {
     this.t += dt;
@@ -53,7 +53,7 @@ class EcmoModel {
     const wobble = this.chatter ? Math.sin(this.t * 9) * 0.55 : Math.sin(this.t * 2.2) * 0.04;
     const base = this.s.flow;
     const rpmRatio = this.s.rpm ? this.rpm / this.s.rpm : 1;
-    this.flow = Math.max(-2, base * rpmRatio + wobble);
+    this.flow = this.rpm ? Math.max(-2, base * rpmRatio + wobble) : 0;
     if (this.chatter) this.pven = this.s.pven + Math.sin(this.t * 9) * 18;
     else this.pven = this.s.pven - (this.rpm - this.s.rpm) * 0.02;
     this.dp = Math.max(0, this.s.dp * (0.7 + 0.3 * Math.abs(this.flow) / Math.max(0.5, Math.abs(this.s.flow))));
