@@ -31,6 +31,10 @@ Para abrirlo, haz doble clic en `index.html`.
 22. El icono de las pantallas con campana del menú, bajo thApp, abre `Alarm history`: fecha, hora y nombre de las seis últimas alarmas, la más reciente arriba. Cada alarma se apunta cuando salta y se resalta la que muestra la barra superior. ✓ cierra. El historial se borra con Reiniciar. Las seis filas, el color rojo de `LPM below limit` y el formato de 24 h (como el reloj del simulador) no salen en las fotos.
 23. Funcionamiento con batería: en el simulador se desconecta con el botón `Desconectar de la red`, bajo la consola. Se apaga el piloto de red, la barra muestra `Switched to battery supply`, el icono del menú se colorea, el botón inferior derecho se pone amarillo y la ventana de baterías marca 97 % y 9h : 36min. La parte inferior de esa ventana y del botón amarillo quedan fuera de la foto.
 24. Para apagar se mantiene pulsado 3 s el botón de encendido. Se detienen la bomba y la grabación; los ajustes y el historial se conservan. Con el sistema bloqueado no apaga. Que apague con la bomba en marcha y que no apague bloqueado están pendientes de confirmar.
+25. La pestaña de la ambulancia muestra en grande flujo, revoluciones, pVen y SvO₂.
+26. La pestaña del tubo muestra flujo, revoluciones, Tven, Tart, Hb, Hct y SvO₂. Fuera de los casos clínicos, temperaturas, Hb, Hct y SvO₂ son los de la foto (solo Tart tiene valor, 23.1).
+27. En la pestaña de los eslabones, con la alarma de burbuja activa el sensor arterial se pone amarillo con una ✗; sin ella muestra ✓.
+28. La pestaña del reloj tiene tres cronómetros y una cuenta atrás, como describe el manual de uso de Getinge: un toque en el tiempo lo pone en marcha o lo para y mantenerlo 1 s lo pone a cero. El símbolo de la cuenta atrás abre su ajuste (h, min, s). Al agotarse salta «Countdown time elapsed» (prioridad baja): el símbolo se pone amarillo, la alarma queda en el historial y se quita confirmando el ajuste. La ventana de ajuste está dibujada a partir de la figura del manual, sin foto del equipo.
 
 Las presiones y el flujo a 0, 850 y 3000 rpm salen de las capturas; los valores intermedios y por encima de 3000 rpm están interpolados.
 

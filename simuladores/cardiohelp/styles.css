@@ -16,6 +16,8 @@ main{width:min(100%,1298px,calc((100vh - 96px) * 1298 / 790));min-width:300px}
 .pantalla > img.parche-bloqueo{left:10.352%;top:15.755%;width:79.785%;height:68.88%}
 .pantalla > img.parche-lista{left:5.273%;top:58.464%;width:29.98%;height:12.5%}
 .pantalla > img.parche-grabando{left:48.828%;top:38.802%;width:29.98%;height:11.068%}
+.pantalla > img.parche-burbuja{left:42.383%;top:69.922%;width:38.281%;height:17.839%}
+.zona.mantener{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .pantalla > img.parche-menu-bateria{left:83.691%;top:24.74%;width:14.844%;height:14.323%}
 .pantalla > img.parche-boton-bateria{left:83.398%;top:83.594%;width:15.43%;height:14.844%}
 .pantalla > img.parche-aviso{left:24.023%;top:29.818%;width:53.027%;height:44.141%}

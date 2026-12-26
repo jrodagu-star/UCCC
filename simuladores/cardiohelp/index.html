@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador Cardiohelp · Getinge</title>
-<link rel="stylesheet" href="styles.css?v=20261226r">
+<link rel="stylesheet" href="styles.css?v=20261226s">
 </head>
 <body>
 <main>
@@ -19,13 +19,14 @@
       <img class="parche parche-eslabones" id="alarmaEslabones" src="assets/alarma-eslabones.png" alt="" draggable="false" hidden>
       <img class="parche parche-override" id="parcheOverride" src="assets/override-no.png" alt="" draggable="false" hidden>
       <img class="parche parche-lista" id="listaLpm" src="assets/bomba-lpm.jpg" alt="" draggable="false" hidden>
+      <img class="parche parche-burbuja" id="burbujaArterial" src="assets/burbuja-arterial.jpg" alt="" draggable="false" hidden>
       <img class="parche parche-grabando" id="botonGrabando" src="assets/grabacion-en-curso.jpg" alt="" draggable="false" hidden>
       <svg class="valores" id="valores" viewBox="0 0 1024 768" preserveAspectRatio="none" aria-hidden="true"></svg>
       <img class="parche parche-aviso" id="avisoGrabacion" src="assets/grabacion-aviso.jpg" alt="Warning. Previously recorded data will be deleted. Proceed?" draggable="false" hidden>
       <div class="barra" id="barra" hidden><img src="assets/barra-llena.png" alt="" draggable="false"></div>
       <svg class="valores" id="candadoCerrado" viewBox="0 0 1024 768" preserveAspectRatio="none" aria-hidden="true" hidden><path d="M730 20.3C726 21 724.5 25 724.5 32" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg>
       <svg class="valores" id="iconoGrabacion" viewBox="0 0 1024 768" preserveAspectRatio="none" aria-hidden="true" hidden><path d="M774 35h9v-5l11 8-11 8v-5h-9z" fill="currentColor"/><path d="M793 50V27h11l4 4h16v6M793 50l9-13h30l-9 13z M836 9v57" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
-      <svg class="valores" id="avisoBateria" viewBox="0 0 1024 768" preserveAspectRatio="none" aria-hidden="true" hidden><rect x="70" y="10" width="630" height="55" fill="#f1feb7"/><text x="76" y="52" font-size="36" text-anchor="start" textLength="424" lengthAdjust="spacingAndGlyphs" fill="#8a967c">Switched to battery supply</text></svg>
+      <svg class="valores" id="avisoBarra" viewBox="0 0 1024 768" preserveAspectRatio="none" aria-hidden="true" hidden><rect x="70" y="10" width="630" height="55" fill="#f1feb7"/><text id="textoAviso" x="76" y="52" font-size="36" text-anchor="start" textLength="424" lengthAdjust="spacingAndGlyphs" fill="#8a967c">Switched to battery supply</text></svg>
       <img class="parche parche-menu-bateria" id="iconoMenuBateria" src="assets/menu-bateria.jpg" alt="" draggable="false" hidden>
       <img class="parche parche-boton-bateria" id="botonBateria" src="assets/boton-bateria.jpg" alt="" draggable="false" hidden>
       <img class="parche parche-bloqueo" id="ventanaBloqueo" src="assets/ventana-bloqueo.jpg" alt="System locked. To unlock press the Unlock button for 1 s, or touch symbols 1, 2 consecutively." draggable="false" hidden>
@@ -53,7 +54,7 @@
     <button type="button" id="reiniciar">Reiniciar</button>
   </div>
 </main>
-<script src="app.js?v=20261226r"></script>
-<script src="caso.js?v=20261226r"></script>
+<script src="app.js?v=20261226s"></script>
+<script src="caso.js?v=20261226s"></script>
 </body>
 </html>
