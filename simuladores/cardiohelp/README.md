@@ -18,14 +18,16 @@ Para abrirlo, haz doble clic en `index.html`.
 10. En la vista de presiones, el icono pVen abre sus alarmas. El botón 0 con las dos flechas abre el aviso de calibración (`Is the system free of liquids?`). Al aceptar (✓) se vuelve a las alarmas de pVen, y al aceptar otra vez se vuelve a presiones. El ✗ del aviso también vuelve a las alarmas de pVen.
 11. Los iconos pArt y pInt funcionan igual que pVen: alarmas, calibración con el botón 0 y vuelta a sus alarmas y a presiones. La calibración se hace antes del purgado del circuito.
 
-12. La rueda cambia las revoluciones de 0 a 5000: arrastrando en círculo, con la rueda del ratón o con las flechas (Re Pág y Av Pág saltan 100). El flujo y las presiones las siguen con algo de retraso. Con la bomba en marcha y flujo negativo (por debajo de unas 850 rpm) salta `LPM below limit`.
-13. Para resetear la alarma de burbujas primero hay que volver a 0 rpm.
+12. La rueda cambia las revoluciones de 0 a 5000: arrastrando en círculo, con la rueda del ratón o con las flechas (Re Pág y Av Pág saltan 100). El flujo y las presiones las siguen con algo de retraso. Con flujo negativo (límite bajo 0.0: bomba parada sin calibrar o por debajo de unas 850 rpm) salta `LPM below limit`.
+13. Para resetear la alarma de burbujas primero hay que volver a 0 rpm. Después se pinza la línea roja por encima del sensor de burbujas y se calibra el flujo a cero.
+14. El botón V̇ (sensor de flujo) abre sus alarmas, con límites 8.0 y 0.0 lpm. El botón 0 con las dos flechas pregunta si el tubo está pinzado antes y después del sensor; con ✓ el flujo queda en 0.00. No calibra con la bomba en marcha.
+15. La pestaña de los eslabones muestra los sensores de burbujas venoso y arterial.
 
 Las presiones y el flujo a 0, 850 y 3000 rpm salen de las capturas; los valores intermedios y por encima de 3000 rpm están interpolados.
 
 Los 3 s del bootloader y los 6 s de la barra son provisionales.
 
-Pendiente de imágenes: el apagado, cómo queda marcada y confirmada cada terapia, el resto de opciones del menú, el resto de zonas táctiles, los botones S, 0 l/min y bloqueo, y con qué botón se resetea la alarma de burbujas una vez a 0 rpm.
+Pendiente de imágenes: el apagado, cómo queda marcada y confirmada cada terapia, el resto de opciones del menú, el resto de zonas táctiles, los botones S, 0 l/min y bloqueo, y los pasos del reseteo de la alarma de burbujas posteriores a calibrar el flujo.
 
 ## Añadir una pantalla
 
