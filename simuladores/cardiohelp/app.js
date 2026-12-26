@@ -26,6 +26,8 @@ const ESTADOS = {
   principal: {
     encendido: true,
     pantalla: 'assets/pantalla-principal.jpg',
+    fotoSinOverride: true,
+    fondoOscuro: true,
     texto: 'Pantalla principal. Alarma activa: Arterial bubble detected.',
     reloj: true,
     botones: { cuadricula: 'menu', alimentacion: 'bateria', 'pestana-lista': 'presiones', 'pestana-eslabones': 'eslabones', flujo: 'flujo' }
@@ -113,6 +115,7 @@ const ESTADOS = {
   menu: {
     encendido: true,
     pantalla: 'assets/pantalla-menu-terapias.jpg',
+    fotoSinOverride: true,
     texto: 'Menú de terapias. La X lo cierra.',
     reloj: true,
     botones: { cerrar: 'vista', thapp: 'thapps' }
@@ -120,6 +123,7 @@ const ESTADOS = {
   thapps: {
     encendido: true,
     pantalla: 'assets/pantalla-thapps.jpg',
+    fotoSinOverride: true,
     texto: 'thApps: elige el tipo de terapia.',
     reloj: true,
     botones: { cancelar: 'vista', confirmar: 'vista' }
@@ -127,6 +131,7 @@ const ESTADOS = {
   bateria: {
     encendido: true,
     pantalla: 'assets/pantalla-bateria.jpg',
+    fotoSinOverride: true,
     texto: 'Baterías al 100 %, con la consola conectada a la red. El ✓ cierra esta ventana.',
     reloj: true,
     botones: { aceptar: 'vista' }
@@ -147,7 +152,7 @@ const ZONAS = {
     ['svo2', 'SvO₂', 430, 482, 402, 198],
     ['inicio', 'Icono de casa', 856, 74, 154, 112],
     ['cuadricula', 'Menú de terapias', 856, 190, 154, 112],
-    ['silenciar', 'S con alarma tachada', 854, 318, 154, 90],
+    ['silenciar', 'Global override (alarma tachada)', 854, 318, 154, 90],
     ['campana', 'Campana', 854, 424, 154, 90],
     ['alimentacion', 'Alimentación y batería', 854, 642, 156, 114],
     ['pestana-inicio', 'Pestaña de la casa', 16, 684, 138, 74],
@@ -171,8 +176,8 @@ const ZONAS = {
     ['svo2', 'SvO₂', 428, 530, 402, 150],
     ['inicio', 'Icono de casa', 856, 74, 154, 112],
     ['cuadricula', 'Menú de terapias', 856, 190, 154, 112],
-    ['silenciar', 'Alarma tachada', 854, 318, 154, 90],
-    ['campana', 'Sirena tachada', 854, 424, 154, 90],
+    ['silenciar', 'Global override (alarma tachada)', 854, 318, 154, 90],
+    ['campana', 'Campana', 854, 424, 154, 90],
     ['alimentacion', 'Alimentación y batería', 854, 642, 156, 114],
     ['pestana-inicio', 'Pestaña de la casa', 16, 684, 138, 74],
     ['pestana-lista', 'Cambio de pantalla', 156, 684, 134, 74],
@@ -275,6 +280,8 @@ let tictac = null;
 let rpm = 0;
 let medidas = null; // null hasta girar la rueda o calibrar: se ven las fotos originales.
 let calibrado = false;
+let override = false;
+let esperandoS = false; // el equipo real pide el triángulo y S a la vez; aquí van seguidos.
 let inercia = null;
 let mostrada = null;
 
@@ -315,6 +322,13 @@ ZONAS.eslabones = [
   ['burbujas-art', 'Sensor de burbujas arterial', 428, 530, 402, 150]
 ];
 
+// El override se puede activar desde cualquier pantalla que muestre la columna derecha.
+Object.entries(ESTADOS).forEach(([nombre, e]) => {
+  if (e.reloj && !ZONAS[nombre].some(([id]) => id === 'silenciar')) {
+    ZONAS[nombre] = [...ZONAS[nombre], ...ZONAS.principal.filter(([id]) => ['silenciar', 'campana'].includes(id))];
+  }
+});
+
 // Las ventanas emergentes se cierran volviendo a la vista desde la que se abrieron.
 const VISTAS = ['principal', 'presiones', 'eslabones'];
 let vista = 'principal';
@@ -347,6 +361,10 @@ function pintarValores() {
   $('alarmaEslabones').hidden = !(alarma && (enVista || actual === 'menu'));
   $('alarmaEslabones').src = `assets/alarma-eslabones${actual === 'eslabones' ? '-activa' : ''}.png`;
   $('reloj').style.color = alarma ? '#fff' : '';
+
+  const parche = $('parcheOverride');
+  parche.hidden = !(e.reloj && override === Boolean(e.fotoSinOverride));
+  if (!parche.hidden) parche.src = `assets/override-${override ? 'si' : 'no'}${override && e.fondoOscuro ? '-oscuro' : ''}.png`;
 
   if (!escribir) {
     $('valores').innerHTML = '';
@@ -414,12 +432,16 @@ function pararBomba() {
 function ir(nombre) {
   detener();
   actual = nombre;
+  esperandoS = false;
   if (VISTAS.includes(nombre)) vista = nombre;
   const e = ESTADOS[nombre];
 
   $('pilotoEncendido').hidden = !e.encendido;
   imagenPantalla.hidden = !e.pantalla;
-  if (nombre === 'apagado') pararBomba();
+  if (nombre === 'apagado') {
+    pararBomba();
+    override = false;
+  }
   estado.textContent = e.texto;
 
   barra.hidden = !e.barra;
@@ -453,14 +475,40 @@ function calibrarFlujo() {
   estado.textContent = 'Flujo calibrado a cero.';
 }
 
+function cambiarOverride(activo) {
+  override = activo;
+  pintarValores();
+  estado.textContent = activo
+    ? 'Global override activado: alarmas desactivadas.'
+    : 'Global override desactivado.';
+}
+
 function pulsar(id, nombre = NOMBRES[id]) {
+  const armado = esperandoS;
+  esperandoS = false;
+  if (id === 's' && armado) {
+    cambiarOverride(true);
+    return;
+  }
+  if (id === 'silenciar') {
+    if (override) cambiarOverride(false);
+    else {
+      esperandoS = true;
+      estado.textContent = 'Global override: ahora pulsa el botón S de la consola (en el equipo real, los dos a la vez).';
+    }
+    return;
+  }
+  if (id === 'campana' && override) {
+    estado.textContent = 'Con el global override activado, este botón queda deshabilitado.';
+    return;
+  }
   if (actual === 'calibracion-flujo' && id === 'aceptar') {
     calibrarFlujo();
     return;
   }
   const destino = ESTADOS[actual].botones?.[id];
   if (destino) ir(destino === 'vista' ? vista : destino);
-  else if (rpm > 0 && ['alarma', 'silenciar', 'campana'].includes(id)) estado.textContent = 'Para resetear la alarma de burbujas, primero pon las revoluciones a cero.';
+  else if (rpm > 0 && ['alarma', 'campana'].includes(id)) estado.textContent = 'Para resetear la alarma de burbujas, primero pon las revoluciones a cero.';
   else estado.textContent = `${nombre}: todavía sin programar en este momento del simulador.`;
 }
 
@@ -518,6 +566,7 @@ rueda.addEventListener('keydown', (evento) => {
 });
 
 // Precarga para que no haya parpadeo al cambiar de pantalla.
+['no', 'si', 'si-oscuro'].forEach((n) => { new Image().src = `assets/override-${n}.png`; });
 Object.values(ESTADOS).forEach((e) => {
   if (e.pantalla) new Image().src = e.pantalla;
   if (e.pantalla && e.reloj && !e.limpia) new Image().src = e.pantalla.replace('.jpg', '-vivo.jpg');

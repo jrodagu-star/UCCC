@@ -21,7 +21,8 @@ Para abrirlo, haz doble clic en `index.html`.
 12. La rueda cambia las revoluciones de 0 a 5000: arrastrando en círculo, con la rueda del ratón o con las flechas (Re Pág y Av Pág saltan 100). El flujo y las presiones las siguen con algo de retraso. Con flujo negativo (límite bajo 0.0: bomba parada sin calibrar o por debajo de unas 850 rpm) salta `LPM below limit`.
 13. Para resetear la alarma de burbujas primero hay que volver a 0 rpm. Después se pinza la línea roja por encima del sensor de burbujas y se calibra el flujo a cero.
 14. El botón V̇ (sensor de flujo) abre sus alarmas, con límites 8.0 y 0.0 lpm. El botón 0 con las dos flechas pregunta si el tubo está pinzado antes y después del sensor; con ✓ el flujo queda en 0.00. No calibra con la bomba en marcha.
-15. La pestaña de los eslabones muestra los sensores de burbujas venoso y arterial.
+15. Global override: se pulsa el triángulo tachado (debajo de la cuadrícula) y después el botón S; en el equipo real van a la vez. El triángulo se pone rojo, la campana queda deshabilitada y las alarmas desactivadas. Pulsar otra vez el triángulo rojo lo desactiva (pendiente de confirmar).
+16. La pestaña de los eslabones muestra los sensores de burbujas venoso y arterial.
 
 Las presiones y el flujo a 0, 850 y 3000 rpm salen de las capturas; los valores intermedios y por encima de 3000 rpm están interpolados.
 
