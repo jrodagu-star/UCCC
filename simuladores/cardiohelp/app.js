@@ -28,7 +28,14 @@ const ESTADOS = {
     pantalla: 'assets/pantalla-principal.jpg',
     texto: 'Pantalla principal. Alarma activa: Arterial bubble detected.',
     reloj: true,
-    botones: {}
+    botones: { cuadricula: 'menu' }
+  },
+  menu: {
+    encendido: true,
+    pantalla: 'assets/pantalla-menu-terapias.jpg',
+    texto: 'Menú de terapias. La X lo cierra.',
+    reloj: true,
+    botones: { cerrar: 'principal' }
   }
 };
 
@@ -45,7 +52,7 @@ const ZONAS = {
     ['dp', 'Δp', 16, 482, 410, 198],
     ['svo2', 'SvO₂', 430, 482, 402, 198],
     ['inicio', 'Icono de casa', 856, 74, 154, 112],
-    ['cuadricula', 'Icono de cuadrícula', 856, 190, 154, 112],
+    ['cuadricula', 'Menú de terapias', 856, 190, 154, 112],
     ['silenciar', 'S con alarma tachada', 854, 318, 154, 90],
     ['campana', 'Campana', 854, 424, 154, 90],
     ['alimentacion', 'Alimentación y batería', 854, 642, 156, 114],
@@ -55,6 +62,14 @@ const ZONAS = {
     ['pestana-ambulancia', 'Pestaña de la ambulancia', 426, 684, 134, 74],
     ['pestana-eslabones', 'Pestaña de los eslabones', 562, 684, 134, 74],
     ['pestana-cronometro', 'Pestaña del cronómetro', 698, 684, 134, 74]
+  ],
+  menu: [
+    ['ajustes', 'Icono de engranajes', 428, 207, 125, 123],
+    ['thapp', 'thApp', 569, 207, 124, 123],
+    ['rotor', 'Icono del rotor con flecha', 710, 207, 125, 123],
+    ['carpeta', 'Icono de carpeta con flecha', 428, 348, 125, 123],
+    ['perfiles', 'Icono de pantallas con campana', 569, 348, 124, 123],
+    ['cerrar', 'Cerrar (X)', 710, 348, 125, 123]
   ]
 };
 

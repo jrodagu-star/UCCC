@@ -10,10 +10,11 @@ Para abrirlo, haz doble clic en `index.html`.
 2. Pulsación corta del botón de encendido: se ilumina su piloto y aparece el bootloader (`Validating Firmware`).
 3. Pantalla de carga con barra de 20 segmentos.
 4. Pantalla principal con la alarma `Arterial bubble detected`. El reloj marca la hora del ordenador y cada zona táctil dice su nombre al pulsarla.
+5. El icono de la cuadrícula, bajo la casa, abre el menú de terapias. La X lo cierra.
 
 Los 3 s del bootloader y los 6 s de la barra son provisionales.
 
-Pendiente de imágenes: el apagado, las zonas táctiles, los botones S, 0 l/min y bloqueo, y la rueda.
+Pendiente de imágenes: el apagado, las opciones del menú de terapias, el resto de zonas táctiles, los botones S, 0 l/min y bloqueo, y la rueda.
 
 ## Añadir una pantalla
 
