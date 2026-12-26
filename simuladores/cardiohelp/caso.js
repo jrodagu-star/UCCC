@@ -13,7 +13,7 @@
   const cifra = (dato, x, y, texto, extra = '') => `<text data-dato="${dato}" x="${x}" y="${y}" fill="#2d40c7" ${extra}>${texto}</text>`;
 
   function informar() {
-    const situacion = { pantalla: actual, vista, override, bloqueado, modo };
+    const situacion = { pantalla: actual, vista, override, bloqueado, modo, sonidoLuz, sonidoLuzPrevio };
     const texto = JSON.stringify(situacion);
     if (texto === ultimaVista) return;
     ultimaVista = texto;
@@ -70,8 +70,10 @@
     override = previa.override;
     bloqueado = previa.bloqueado;
     modo = previa.modo;
+    sonidoLuz = previa.sonidoLuz;
     vista = previa.vista;
     ir(['bootloader', 'carga'].includes(previa.pantalla) ? 'principal' : previa.pantalla);
+    sonidoLuzPrevio = previa.sonidoLuzPrevio;
   });
 
   document.documentElement.classList.add('caso');

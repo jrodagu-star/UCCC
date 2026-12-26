@@ -118,7 +118,23 @@ const ESTADOS = {
     fotoSinOverride: true,
     texto: 'Menú de terapias. La X lo cierra.',
     reloj: true,
-    botones: { cerrar: 'vista', thapp: 'thapps', rotor: 'bomba' }
+    botones: { cerrar: 'vista', thapp: 'thapps', rotor: 'bomba', ajustes: 'ajustes' }
+  },
+  ajustes: {
+    encendido: true,
+    pantalla: 'assets/pantalla-ajustes.jpg',
+    limpia: true,
+    texto: 'Ajustes. La casa vuelve a la pantalla principal y la cuadrícula al menú de terapias.',
+    reloj: true,
+    botones: { inicio: 'principal', cuadricula: 'menu', alimentacion: 'bateria', brillo: 'brillo' }
+  },
+  brillo: {
+    encendido: true,
+    pantalla: 'assets/pantalla-brillo.jpg',
+    limpia: true,
+    texto: 'Brillo y volumen. ✓ guarda los cambios y ✗ los descarta.',
+    reloj: true,
+    botones: { cancelar: 'ajustes', aceptar: 'ajustes' }
   },
   bomba: {
     encendido: true,
@@ -226,12 +242,33 @@ const ZONAS = {
     ['aceptar', 'Aceptar (✓)', 708, 650, 92, 92]
   ],
   menu: [
-    ['ajustes', 'Icono de engranajes', 428, 207, 125, 123],
+    ['ajustes', 'Ajustes (engranaje)', 428, 207, 125, 123],
     ['thapp', 'thApp', 569, 207, 124, 123],
     ['rotor', 'Ajuste de bomba (rotor)', 710, 207, 125, 123],
     ['carpeta', 'Icono de carpeta con flecha', 428, 348, 125, 123],
     ['perfiles', 'Icono de pantallas con campana', 569, 348, 124, 123],
     ['cerrar', 'Cerrar (X)', 710, 348, 125, 123]
+  ],
+  ajustes: [
+    ['informacion', 'System information', 18, 226, 406, 174],
+    ['bloqueo-programado', 'System lock', 428, 226, 404, 174],
+    ['brillo', 'Brightness/volume', 18, 404, 406, 174],
+    ['servicio', 'Service', 428, 404, 404, 174],
+    ['idioma', 'Language', 18, 582, 406, 172],
+    ['fecha', 'Time/date', 428, 582, 404, 172],
+    ['inicio', 'Icono de casa', 856, 74, 154, 112],
+    ['cuadricula', 'Menú de terapias', 856, 190, 154, 112],
+    ['alimentacion', 'Alimentación y batería', 854, 642, 156, 114]
+  ],
+  brillo: [
+    ['menos-brillo', 'Bajar brillo', 66, 340, 92, 92],
+    ['mas-brillo', 'Subir brillo', 655, 338, 92, 92],
+    ['menos-volumen', 'Bajar volumen', 66, 482, 92, 92],
+    ['mas-volumen', 'Subir volumen', 356, 480, 92, 92],
+    ['tonos', 'Botón de la nota musical', 66, 624, 140, 76],
+    ['noche', 'Botón de la luna', 263, 624, 186, 76],
+    ['cancelar', 'Cancelar (X)', 576, 650, 92, 92],
+    ['aceptar', 'Aceptar (✓)', 710, 650, 92, 92]
   ],
   bomba: [
     ['modo-rpm', 'Flecha arriba (RPM)', 54, 376, 308, 72],
@@ -283,6 +320,9 @@ const GRADOS_POR_RPM = 0.1;
 // En modo LPM cada salto de 10 de la rueda son 0,05 l/min.
 const LPM_POR_PASO = 0.005;
 const LPM_MAX = 7;
+const BRILLO_MAX = 10;
+const VOLUMEN_MAX = 3;
+const AJUSTES_DE_FABRICA = { brillo: BRILLO_MAX, volumen: 1 };
 
 // Recuadro del valor que controla la rueda [x, y, ancho, alto] y sus colores [recuadro, fondo] en cada foto.
 // El de LPM es el mismo recuadro desplazado a la celda del flujo.
@@ -293,6 +333,8 @@ const COLOR_CAJA = {
   principal: ['#6f6bbd', '#bfd5f7'],
   menu: ['#6f6bbd', '#bfd5f7'],
   bomba: ['#3d419a', '#bcdaf2'],
+  ajustes: ['#3c3f92', '#badcf2'],
+  brillo: ['#3c4099', '#c4def3'],
   bateria: ['#6f6dc1', '#c7def6'],
   resto: ['#7175d6', '#d0e9f8']
 };
@@ -325,6 +367,8 @@ let primeraLlave = false;
 let modo = 'rpm'; // magnitud que fija la rueda: 'rpm' o 'lpm'
 let eleccion = 'rpm'; // modo marcado en el ajuste de bomba, antes de confirmar
 let consigna = 0; // l/min pedidos en modo LPM
+let sonidoLuz = { ...AJUSTES_DE_FABRICA };
+let sonidoLuzPrevio = sonidoLuz; // lo que se recupera al cancelar
 let inercia = null;
 let mostrada = null;
 
@@ -406,6 +450,7 @@ function pintarValores() {
   $('alarmaEslabones').hidden = !(alarma && (enVista || actual === 'menu'));
   $('alarmaEslabones').src = `assets/alarma-eslabones${actual === 'eslabones' ? '-activa' : ''}.png`;
   $('reloj').style.color = alarma ? '#fff' : '';
+  $('pantalla').style.filter = sonidoLuz.brillo < BRILLO_MAX ? `brightness(${0.4 + 0.06 * sonidoLuz.brillo})` : '';
   $('listaLpm').hidden = !(actual === 'bomba' && eleccion === 'lpm');
   $('ventanaBloqueo').hidden = $('pilotoBloqueo').hidden = !bloqueado;
   $('candadoCerrado').toggleAttribute('hidden', !bloqueado);
@@ -420,6 +465,8 @@ function pintarValores() {
     globalThis.caso?.pintar();
     return;
   }
+  const segmentos = (cuantos, y) => Array.from({ length: cuantos }, (_, i) => `<rect x="${200 + i * 42.75}" y="${y}" width="29" height="30" rx="7" fill="#2c3178"/>`).join('');
+  const niveles = actual === 'brillo' ? segmentos(sonidoLuz.brillo, 370) + segmentos(sonidoLuz.volumen, 512) : '';
   const entero = (v) => String(Math.round(v) || 0);
   const textos = {
     flujo: medidas ? (Math.round(datos.flujo * 100) / 100 || 0).toFixed(2) : '----',
@@ -429,7 +476,7 @@ function pintarValores() {
     pint: entero(datos.pint),
     dp: entero(datos.dp ?? Math.round(datos.pint) - Math.round(datos.part))
   };
-  $('valores').innerHTML = (modo === 'lpm' ? recuadroLpm() : '') + Object.entries(CELDAS[actual] || CELDAS.emergente).map(([dato, [x, y]]) => {
+  $('valores').innerHTML = niveles + (modo === 'lpm' ? recuadroLpm() : '') + Object.entries(CELDAS[actual] || CELDAS.emergente).map(([dato, [x, y]]) => {
     let color = COLOR_CIFRAS[actual] || '#2d40c7';
     if (dato === (modo === 'lpm' ? 'flujo' : 'rpm')) color = '#eef6ff';
     if (dato === 'flujo' && alarma) color = modo === 'lpm' ? '#ffc4dc' : '#c23a72';
@@ -533,6 +580,7 @@ function ir(nombre) {
   esperandoS = false;
   if (VISTAS.includes(nombre)) vista = nombre;
   if (nombre === 'bomba') eleccion = modo;
+  if (nombre === 'brillo') sonidoLuzPrevio = { ...sonidoLuz };
   const e = ESTADOS[nombre];
 
   $('pilotoEncendido').hidden = !e.encendido;
@@ -541,6 +589,7 @@ function ir(nombre) {
     pararBomba();
     override = false;
     bloqueado = false;
+    sonidoLuz = { ...AJUSTES_DE_FABRICA };
   }
   estado.textContent = e.texto;
 
@@ -636,6 +685,21 @@ function pulsar(id, nombre = NOMBRES[id]) {
   if (id === 'campana' && override) {
     estado.textContent = 'Con el global override activado, este botón queda deshabilitado.';
     return;
+  }
+  if (id === 'bloqueo-programado') {
+    estado.textContent = 'System lock aparece desactivado y no se puede pulsar.';
+    return;
+  }
+  if (actual === 'brillo') {
+    const [sentido, ajuste] = id.split('-');
+    if (ajuste) {
+      const maximo = ajuste === 'brillo' ? BRILLO_MAX : VOLUMEN_MAX;
+      sonidoLuz[ajuste] = Math.min(maximo, Math.max(1, sonidoLuz[ajuste] + (sentido === 'mas' ? 1 : -1)));
+      pintarValores();
+      estado.textContent = `${ajuste === 'brillo' ? 'Brillo' : 'Volumen'} ${sonidoLuz[ajuste]} de ${maximo}.`;
+      return;
+    }
+    if (id === 'cancelar') sonidoLuz = { ...sonidoLuzPrevio };
   }
   if (actual === 'bomba') {
     if (id === 'modo-rpm' || id === 'modo-lpm') {
