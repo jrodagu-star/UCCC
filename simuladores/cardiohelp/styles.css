@@ -12,6 +12,7 @@ main{width:min(100%,1298px,calc((100vh - 96px) * 1298 / 790));min-width:300px}
 .pantalla > img.parche-barra{left:0;top:0;height:8.602%}
 .pantalla > img.parche-flujo{left:2.151%;top:10.394%;width:13.978%;height:13.262%;clip-path:inset(6.9% 3.5% 3.9% 4.2% round 45%)}
 .pantalla > img.parche-eslabones{left:54.839%;top:88.71%;width:13.306%;height:10.036%;clip-path:inset(3.9% 2.2% 2.6% 1.5%)}
+.pantalla > img.parche-override{left:82.796%;top:40.143%;width:16.667%;height:28.136%}
 .valores{position:absolute;inset:0;width:100%;height:100%;font:99px Arial,"Liberation Sans",sans-serif;text-anchor:end;pointer-events:none}
 .barra{position:absolute;left:4.704%;top:63.799%;width:89.651%;height:8.244%;clip-path:inset(0 100% 0 0)}
 .barra img{display:block;width:100%;height:100%}
