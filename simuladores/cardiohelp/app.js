@@ -118,7 +118,7 @@ const ESTADOS = {
     fotoSinOverride: true,
     texto: 'Menú de terapias. La X lo cierra.',
     reloj: true,
-    botones: { cerrar: 'vista', thapp: 'thapps', rotor: 'bomba', ajustes: 'ajustes', carpeta: 'grabacion' }
+    botones: { cerrar: 'vista', thapp: 'thapps', rotor: 'bomba', ajustes: 'ajustes', carpeta: 'grabacion', perfiles: 'historial' }
   },
   ajustes: {
     encendido: true,
@@ -159,6 +159,14 @@ const ESTADOS = {
     texto: 'Se borrarán los datos grabados antes. ✓ empieza la grabación y ✗ cancela.',
     reloj: true,
     botones: { cancelar: 'grabacion', aceptar: 'grabacion' }
+  },
+  historial: {
+    encendido: true,
+    pantalla: 'assets/pantalla-historial.jpg',
+    limpia: true,
+    texto: 'Historial de alarmas, la más reciente arriba. El ✓ cierra la ventana.',
+    reloj: true,
+    botones: { inicio: 'principal', cuadricula: 'menu', alimentacion: 'bateria', aceptar: 'vista' }
   },
   thapps: {
     encendido: true,
@@ -262,7 +270,7 @@ const ZONAS = {
     ['thapp', 'thApp', 569, 207, 124, 123],
     ['rotor', 'Ajuste de bomba (rotor)', 710, 207, 125, 123],
     ['carpeta', 'Grabación de datos (carpeta con flecha)', 428, 348, 125, 123],
-    ['perfiles', 'Icono de pantallas con campana', 569, 348, 124, 123],
+    ['perfiles', 'Historial de alarmas (pantallas con campana)', 569, 348, 124, 123],
     ['cerrar', 'Cerrar (X)', 710, 348, 125, 123]
   ],
   ajustes: [
@@ -307,6 +315,12 @@ const ZONAS = {
   'aviso-grabacion': [
     ['cancelar', 'No (X)', 288, 462, 92, 92],
     ['aceptar', 'Sí (✓)', 666, 462, 92, 92]
+  ],
+  historial: [
+    ['aceptar', 'Aceptar (✓)', 710, 650, 92, 92],
+    ['inicio', 'Icono de casa', 856, 74, 154, 112],
+    ['cuadricula', 'Menú de terapias', 856, 190, 154, 112],
+    ['alimentacion', 'Alimentación y batería', 854, 642, 156, 114]
   ],
   thapps: [
     ['va-ecls', 'v-a ECLS', 60, 322, 156, 180],
@@ -357,6 +371,9 @@ const AJUSTES_DE_FABRICA = { brillo: BRILLO_MAX, volumen: 1 };
 const INTERVALOS = ['3 s', '15 s', '30 s', '45 s', '1 min', '2 min', '5 min', '10 min'];
 const FILAS_LISTA = 4;
 const GRABACION_DE_FABRICA = { activa: false, intervalo: 2, marcado: 2, primera: 0 };
+const ALARMA_BURBUJA = 'Arterial bubble detected';
+const ALARMA_FLUJO = 'LPM below limit';
+const FILAS_HISTORIAL = 6;
 
 // Recuadro del valor que controla la rueda [x, y, ancho, alto] y sus colores [recuadro, fondo] en cada foto.
 // El de LPM es el mismo recuadro desplazado a la celda del flujo.
@@ -372,6 +389,7 @@ const COLOR_CAJA = {
   bateria: ['#6f6dc1', '#c7def6'],
   grabacion: ['#3a3f9a', '#b9d3ea'],
   'aviso-grabacion': ['#3a3f9a', '#b9d3ea'],
+  historial: ['#3b3f9a', '#bbd6ec'],
   resto: ['#7175d6', '#d0e9f8']
 };
 
@@ -406,6 +424,8 @@ let consigna = 0; // l/min pedidos en modo LPM
 let sonidoLuz = { ...AJUSTES_DE_FABRICA };
 let sonidoLuzPrevio = sonidoLuz; // lo que se recupera al cancelar
 let grabacion = { ...GRABACION_DE_FABRICA };
+let historial = []; // alarmas saltadas, la más reciente primero
+let alarmasActivas = [];
 let inercia = null;
 let mostrada = null;
 
@@ -478,6 +498,7 @@ function pintarValores() {
   const datos = medidas || ANTES_DE_GIRAR;
   const alarma = Boolean(e.reloj) && medidas !== null && Math.round(medidas.flujo * 100) < 0;
   const enVista = VISTAS.includes(actual);
+  if (e.reloj) registrarAlarmas(alarma);
 
   const foto = e.pantalla && (escribir && !e.limpia ? e.pantalla.replace('.jpg', '-vivo.jpg') : e.pantalla);
   if (foto && foto !== mostrada) imagenPantalla.src = mostrada = foto;
@@ -518,13 +539,40 @@ function pintarValores() {
     pint: entero(datos.pint),
     dp: entero(datos.dp ?? Math.round(datos.pint) - Math.round(datos.part))
   };
-  $('valores').innerHTML = niveles + (enGrabacion ? listaIntervalos() : '') + (modo === 'lpm' ? recuadroLpm() : '') + Object.entries(CELDAS[actual] || CELDAS.emergente).map(([dato, [x, y]]) => {
+  $('valores').innerHTML = niveles + (enGrabacion ? listaIntervalos() : '') + (actual === 'historial' ? filasHistorial(alarma) : '') + (modo === 'lpm' ? recuadroLpm() : '') + Object.entries(CELDAS[actual] || CELDAS.emergente).map(([dato, [x, y]]) => {
     let color = COLOR_CIFRAS[actual] || '#2d40c7';
     if (dato === (modo === 'lpm' ? 'flujo' : 'rpm')) color = '#eef6ff';
     if (dato === 'flujo' && alarma) color = modo === 'lpm' ? '#ffc4dc' : '#c23a72';
     return `<text data-dato="${dato}" x="${x}" y="${y}" fill="${color}">${textos[dato]}</text>`;
   }).join('');
   globalThis.caso?.pintar();
+}
+
+// Cada alarma se apunta en el historial en el momento en que salta.
+function registrarAlarmas(flujoBajo) {
+  const activas = [];
+  if (!globalThis.caso || globalThis.caso.burbuja()) activas.push(ALARMA_BURBUJA);
+  if (flujoBajo) activas.push(ALARMA_FLUJO);
+  const ahora = new Date();
+  for (const texto of activas.filter((a) => !alarmasActivas.includes(a))) {
+    const fecha = ahora.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit' });
+    const hora = ahora.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+    historial = [{ fecha, hora, texto }, ...historial].slice(0, FILAS_HISTORIAL);
+  }
+  alarmasActivas = activas;
+}
+
+// Se resalta la entrada de la alarma que muestra la barra superior.
+function filasHistorial(flujoBajo) {
+  const enBarra = flujoBajo ? ALARMA_FLUJO : alarmasActivas.find((a) => a === ALARMA_BURBUJA);
+  const resaltada = historial.findIndex((a) => a.texto === enBarra);
+  return historial.map(({ fecha, hora, texto }, i) => {
+    const y = 341 + i * 47.4;
+    const roja = i === resaltada && texto === ALARMA_FLUJO;
+    const fondo = i === resaltada ? `<rect x="17" y="${y}" width="812" height="46" fill="${roja ? '#cc5e7f' : '#eef79a'}"/>` : '';
+    const celda = (x, valor) => `<text x="${x}" y="${y + 34}" font-size="29" text-anchor="start" fill="${roja ? '#fff' : '#66739f'}">${valor}</text>`;
+    return fondo + celda(20, fecha) + celda(128, hora) + celda(242, texto);
+  }).join('');
 }
 
 // La lista solo se desplaza cuando la selección se sale de las cuatro filas visibles.
@@ -651,6 +699,8 @@ function ir(nombre) {
     bloqueado = false;
     sonidoLuz = { ...AJUSTES_DE_FABRICA };
     grabacion = { ...GRABACION_DE_FABRICA };
+    historial = [];
+    alarmasActivas = [];
   }
   estado.textContent = e.texto;
 
