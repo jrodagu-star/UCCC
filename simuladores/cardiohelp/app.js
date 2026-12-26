@@ -35,7 +35,7 @@ const ESTADOS = {
     pantalla: 'assets/pantalla-presiones.jpg',
     texto: 'Vista de presiones. La pestaña de la casa vuelve a la pantalla principal.',
     reloj: true,
-    botones: { cuadricula: 'menu', alimentacion: 'bateria', inicio: 'principal', 'pestana-inicio': 'principal', svo2: 'svo2', pven: 'pven', part: 'part' }
+    botones: { cuadricula: 'menu', alimentacion: 'bateria', inicio: 'principal', 'pestana-inicio': 'principal', svo2: 'svo2', pven: 'pven', part: 'part', pint: 'pint' }
   },
   svo2: {
     encendido: true,
@@ -71,6 +71,20 @@ const ESTADOS = {
     texto: 'Calibración de presión: se hace antes del purgado del circuito. El aparato pregunta si el sistema está libre de líquidos. ✓ confirma y ✗ cancela.',
     reloj: true,
     botones: { cancelar: 'part', aceptar: 'part' }
+  },
+  pint: {
+    encendido: true,
+    pantalla: 'assets/pantalla-pint.jpg',
+    texto: 'Alarmas de presión pInt. El botón 0 con las dos flechas calibra el sensor. ✓ o ✗ cierran la ventana.',
+    reloj: true,
+    botones: { calibrar: 'calibracion-pint', cancelar: 'vista', aceptar: 'vista' }
+  },
+  'calibracion-pint': {
+    encendido: true,
+    pantalla: 'assets/pantalla-calibracion-pint.jpg',
+    texto: 'Calibración de presión: se hace antes del purgado del circuito. El aparato pregunta si el sistema está libre de líquidos. ✓ confirma y ✗ cancela.',
+    reloj: true,
+    botones: { cancelar: 'pint', aceptar: 'pint' }
   },
   menu: {
     encendido: true,
@@ -235,6 +249,8 @@ function pintarZonas(nombre) {
 }
 
 ZONAS['calibracion-part'] = ZONAS.calibracion;
+ZONAS['calibracion-pint'] = ZONAS.calibracion;
+ZONAS.pint = ZONAS.part.map(([id, nombre, ...caja]) => [id, nombre.replace('pArt', 'pInt'), ...caja]);
 
 // Las ventanas emergentes se cierran volviendo a la vista desde la que se abrieron.
 const VISTAS = ['principal', 'presiones'];
