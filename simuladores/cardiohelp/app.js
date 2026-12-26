@@ -28,14 +28,38 @@ const ESTADOS = {
     pantalla: 'assets/pantalla-principal.jpg',
     texto: 'Pantalla principal. Alarma activa: Arterial bubble detected.',
     reloj: true,
-    botones: { cuadricula: 'menu', alimentacion: 'bateria', 'pestana-lista': 'presiones' }
+    botones: { cuadricula: 'menu', alimentacion: 'bateria', 'pestana-lista': 'presiones', 'pestana-eslabones': 'eslabones', flujo: 'flujo' }
   },
   presiones: {
     encendido: true,
     pantalla: 'assets/pantalla-presiones.jpg',
     texto: 'Vista de presiones. La pestaña de la casa vuelve a la pantalla principal.',
     reloj: true,
-    botones: { cuadricula: 'menu', alimentacion: 'bateria', inicio: 'principal', 'pestana-inicio': 'principal', svo2: 'svo2', pven: 'pven', part: 'part', pint: 'pint' }
+    botones: { cuadricula: 'menu', alimentacion: 'bateria', inicio: 'principal', 'pestana-inicio': 'principal', 'pestana-eslabones': 'eslabones', flujo: 'flujo', svo2: 'svo2', pven: 'pven', part: 'part', pint: 'pint' }
+  },
+  eslabones: {
+    encendido: true,
+    pantalla: 'assets/pantalla-eslabones.jpg',
+    limpia: true,
+    texto: 'Vista de la pestaña de los eslabones, con los sensores de burbujas venoso y arterial.',
+    reloj: true,
+    botones: { cuadricula: 'menu', alimentacion: 'bateria', inicio: 'principal', 'pestana-inicio': 'principal', 'pestana-lista': 'presiones', flujo: 'flujo', pven: 'pven', part: 'part', pint: 'pint' }
+  },
+  flujo: {
+    encendido: true,
+    pantalla: 'assets/pantalla-flujo.jpg',
+    limpia: true,
+    texto: 'Alarmas de flujo (sensor V̇). El botón 0 con las dos flechas calibra el flujo a cero. ✓ o ✗ cierran la ventana.',
+    reloj: true,
+    botones: { calibrar: 'calibracion-flujo', cancelar: 'vista', aceptar: 'vista' }
+  },
+  'calibracion-flujo': {
+    encendido: true,
+    pantalla: 'assets/pantalla-calibracion-flujo.jpg',
+    limpia: true,
+    texto: 'Calibración de flujo: el tubo tiene que estar pinzado antes y después del sensor de flujo. ✓ calibra a cero y ✗ cancela.',
+    reloj: true,
+    botones: { cancelar: 'flujo', aceptar: 'flujo' }
   },
   svo2: {
     encendido: true,
@@ -207,6 +231,19 @@ const ZONAS = {
   ],
   bateria: [
     ['aceptar', 'Aceptar (✓)', 708, 650, 92, 92]
+  ],
+  flujo: [
+    ['limite-alto', 'Límite alto de flujo', 50, 332, 264, 62],
+    ['limite-bajo', 'Límite bajo de flujo', 50, 419, 264, 62],
+    ['mas', 'Subir (+)', 450, 306, 90, 104],
+    ['menos', 'Bajar (−)', 450, 412, 90, 106],
+    ['calibrar', 'Calibrar a cero', 614, 304, 188, 76],
+    ['cancelar', 'Cancelar (X)', 574, 650, 92, 92],
+    ['aceptar', 'Aceptar (✓)', 708, 650, 92, 92]
+  ],
+  'calibracion-flujo': [
+    ['cancelar', 'No (X)', 197, 461, 92, 92],
+    ['aceptar', 'Sí (✓)', 576, 461, 92, 92]
   ]
 };
 
@@ -221,6 +258,7 @@ const GRADOS_POR_RPM = 0.1;
 const CELDAS = {
   principal: { flujo: [413, 267], rpm: [818, 267], pven: [413, 470], part: [818, 470], dp: [413, 668] },
   presiones: { flujo: [413, 215], rpm: [818, 215], pven: [413, 369], part: [818, 369], pint: [413, 520], dp: [413, 668] },
+  eslabones: { flujo: [413, 215], rpm: [818, 215], pven: [413, 369], part: [818, 369], pint: [413, 520] },
   menu: { flujo: [413, 267], pven: [413, 470], dp: [413, 668] },
   emergente: { flujo: [413, 215], rpm: [818, 215] }
 };
@@ -235,7 +273,8 @@ let actual = 'apagado';
 let temporizadores = [];
 let tictac = null;
 let rpm = 0;
-let medidas = null; // null mientras no se haya girado la rueda: se ven las fotos originales.
+let medidas = null; // null hasta girar la rueda o calibrar: se ven las fotos originales.
+let calibrado = false;
 let inercia = null;
 let mostrada = null;
 
@@ -270,8 +309,14 @@ ZONAS['calibracion-part'] = ZONAS.calibracion;
 ZONAS['calibracion-pint'] = ZONAS.calibracion;
 ZONAS.pint = ZONAS.part.map(([id, nombre, ...caja]) => [id, nombre.replace('pArt', 'pInt'), ...caja]);
 
+ZONAS.eslabones = [
+  ...ZONAS.presiones.filter(([id]) => !['tart', 'dp', 'svo2'].includes(id)),
+  ['burbujas-ven', 'Sensor de burbujas venoso', 16, 530, 408, 150],
+  ['burbujas-art', 'Sensor de burbujas arterial', 428, 530, 402, 150]
+];
+
 // Las ventanas emergentes se cierran volviendo a la vista desde la que se abrieron.
-const VISTAS = ['principal', 'presiones'];
+const VISTAS = ['principal', 'presiones', 'eslabones'];
 let vista = 'principal';
 
 function llenar(segmentos) {
@@ -280,37 +325,41 @@ function llenar(segmentos) {
 
 function objetivo() {
   const r = (rpm / 3000) ** 2;
-  let flujo = 0.05;
+  // Sin calibrar, el sensor marca -0.04 con la bomba parada, como en las capturas.
+  let flujo = calibrado ? 0 : -0.04;
   if (rpm > 0) flujo = rpm <= 850 ? -0.04 : Math.min(7, -0.04 + (rpm - 850) * (5.65 / 2150));
   return { flujo, pven: 77 - 102 * r, part: 81 + 127 * r, pint: 80 + 145 * r };
 }
 
 function pintarValores() {
   const e = ESTADOS[actual];
-  const vivo = medidas !== null && Boolean(e.reloj);
-  const alarma = vivo && rpm > 0 && Math.round(medidas.flujo * 100) < 0;
+  // Las pantallas "limpia" no traen números en la foto: se escriben siempre.
+  const escribir = Boolean(e.reloj) && (medidas !== null || Boolean(e.limpia));
+  const datos = medidas || ANTES_DE_GIRAR;
+  const alarma = Boolean(e.reloj) && medidas !== null && Math.round(medidas.flujo * 100) < 0;
   const enVista = VISTAS.includes(actual);
 
-  const foto = e.pantalla && (vivo ? e.pantalla.replace('.jpg', '-vivo.jpg') : e.pantalla);
+  const foto = e.pantalla && (escribir && !e.limpia ? e.pantalla.replace('.jpg', '-vivo.jpg') : e.pantalla);
   if (foto && foto !== mostrada) imagenPantalla.src = mostrada = foto;
 
   $('alarmaBarra').hidden = !alarma;
   $('alarmaFlujo').hidden = !(alarma && enVista);
   $('alarmaEslabones').hidden = !(alarma && (enVista || actual === 'menu'));
+  $('alarmaEslabones').src = `assets/alarma-eslabones${actual === 'eslabones' ? '-activa' : ''}.png`;
   $('reloj').style.color = alarma ? '#fff' : '';
 
-  if (!vivo) {
+  if (!escribir) {
     $('valores').innerHTML = '';
     return;
   }
   const entero = (v) => String(Math.round(v) || 0);
   const textos = {
-    flujo: (Math.round(medidas.flujo * 100) / 100 || 0).toFixed(2),
+    flujo: medidas ? (Math.round(datos.flujo * 100) / 100 || 0).toFixed(2) : '----',
     rpm: String(rpm),
-    pven: entero(medidas.pven),
-    part: entero(medidas.part),
-    pint: entero(medidas.pint),
-    dp: entero(Math.round(medidas.pint) - Math.round(medidas.part))
+    pven: entero(datos.pven),
+    part: entero(datos.part),
+    pint: entero(datos.pint),
+    dp: entero(Math.round(datos.pint) - Math.round(datos.part))
   };
   $('valores').innerHTML = Object.entries(CELDAS[actual] || CELDAS.emergente).map(([dato, [x, y]]) => {
     let color = COLOR_CIFRAS[actual] || '#2d40c7';
@@ -346,9 +395,9 @@ function girar(cambio) {
   rpm = nuevas;
   medidas ||= { ...ANTES_DE_GIRAR };
   $('ruedaGiro').style.transform = `rotate(${rpm * GRADOS_POR_RPM}deg)`;
-  estado.textContent = rpm
-    ? `${rpm} rpm. Para resetear la alarma de burbujas hay que volver a 0 rpm.`
-    : 'Revoluciones a cero: ya se puede resetear la alarma de burbujas.';
+  if (rpm) estado.textContent = `${rpm} rpm. Para resetear la alarma de burbujas hay que volver a 0 rpm.`;
+  else if (calibrado) estado.textContent = 'Revoluciones a cero.';
+  else estado.textContent = 'Revoluciones a cero. Pinza la línea roja por encima del sensor de burbujas y calibra el flujo a «zero» desde el botón V̇.';
   pintarValores();
   if (inercia === null) inercia = setTimeout(acercar, 100);
 }
@@ -357,6 +406,7 @@ function pararBomba() {
   clearTimeout(inercia);
   inercia = null;
   medidas = null;
+  calibrado = false;
   rpm = 0;
   $('ruedaGiro').style.transform = '';
 }
@@ -391,7 +441,23 @@ function ir(nombre) {
   if (e.despues) temporizadores.push(setTimeout(() => ir(e.despues.estado), e.despues.ms));
 }
 
+function calibrarFlujo() {
+  ir('flujo');
+  if (rpm > 0) {
+    estado.textContent = 'El flujo no se calibra con la bomba en marcha: primero pon las revoluciones a cero.';
+    return;
+  }
+  calibrado = true;
+  medidas = { ...(medidas || ANTES_DE_GIRAR), flujo: 0 };
+  pintarValores();
+  estado.textContent = 'Flujo calibrado a cero.';
+}
+
 function pulsar(id, nombre = NOMBRES[id]) {
+  if (actual === 'calibracion-flujo' && id === 'aceptar') {
+    calibrarFlujo();
+    return;
+  }
   const destino = ESTADOS[actual].botones?.[id];
   if (destino) ir(destino === 'vista' ? vista : destino);
   else if (rpm > 0 && ['alarma', 'silenciar', 'campana'].includes(id)) estado.textContent = 'Para resetear la alarma de burbujas, primero pon las revoluciones a cero.';
@@ -454,7 +520,7 @@ rueda.addEventListener('keydown', (evento) => {
 // Precarga para que no haya parpadeo al cambiar de pantalla.
 Object.values(ESTADOS).forEach((e) => {
   if (e.pantalla) new Image().src = e.pantalla;
-  if (e.pantalla && e.reloj) new Image().src = e.pantalla.replace('.jpg', '-vivo.jpg');
+  if (e.pantalla && e.reloj && !e.limpia) new Image().src = e.pantalla.replace('.jpg', '-vivo.jpg');
 });
 
 ir('apagado');
