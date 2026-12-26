@@ -35,7 +35,7 @@ const ESTADOS = {
     pantalla: 'assets/pantalla-presiones.jpg',
     texto: 'Vista de presiones. La pestaña de la casa vuelve a la pantalla principal.',
     reloj: true,
-    botones: { cuadricula: 'menu', alimentacion: 'bateria', inicio: 'principal', 'pestana-inicio': 'principal', svo2: 'svo2', pven: 'pven' }
+    botones: { cuadricula: 'menu', alimentacion: 'bateria', inicio: 'principal', 'pestana-inicio': 'principal', svo2: 'svo2', pven: 'pven', part: 'part' }
   },
   svo2: {
     encendido: true,
@@ -54,9 +54,23 @@ const ESTADOS = {
   calibracion: {
     encendido: true,
     pantalla: 'assets/pantalla-calibracion.jpg',
-    texto: 'Calibración de presión: el aparato pregunta si el sistema está libre de líquidos. ✓ confirma y ✗ cancela.',
+    texto: 'Calibración de presión: se hace antes del purgado del circuito. El aparato pregunta si el sistema está libre de líquidos. ✓ confirma y ✗ cancela.',
     reloj: true,
     botones: { cancelar: 'pven', aceptar: 'pven' }
+  },
+  part: {
+    encendido: true,
+    pantalla: 'assets/pantalla-part.jpg',
+    texto: 'Alarmas de presión pArt. El botón 0 con las dos flechas calibra el sensor. ✓ o ✗ cierran la ventana.',
+    reloj: true,
+    botones: { calibrar: 'calibracion-part', cancelar: 'vista', aceptar: 'vista' }
+  },
+  'calibracion-part': {
+    encendido: true,
+    pantalla: 'assets/pantalla-calibracion-part.jpg',
+    texto: 'Calibración de presión: se hace antes del purgado del circuito. El aparato pregunta si el sistema está libre de líquidos. ✓ confirma y ✗ cancela.',
+    reloj: true,
+    botones: { cancelar: 'part', aceptar: 'part' }
   },
   menu: {
     encendido: true,
@@ -151,6 +165,15 @@ const ZONAS = {
     ['cancelar', 'No (X)', 197, 464, 92, 92],
     ['aceptar', 'Sí (✓)', 576, 464, 92, 92]
   ],
+  part: [
+    ['limite-intervencion', 'Límite alto de intervención de pArt', 50, 302, 264, 62],
+    ['limite-alto', 'Límite alto de aviso de pArt', 50, 387, 264, 62],
+    ['mas', 'Subir (+)', 450, 365, 90, 104],
+    ['menos', 'Bajar (−)', 450, 471, 90, 104],
+    ['calibrar', 'Calibrar a cero', 614, 362, 188, 76],
+    ['cancelar', 'Cancelar (X)', 574, 650, 92, 92],
+    ['aceptar', 'Aceptar (✓)', 708, 650, 92, 92]
+  ],
   menu: [
     ['ajustes', 'Icono de engranajes', 428, 207, 125, 123],
     ['thapp', 'thApp', 569, 207, 124, 123],
@@ -210,6 +233,8 @@ function pintarZonas(nombre) {
     return zona;
   }));
 }
+
+ZONAS['calibracion-part'] = ZONAS.calibracion;
 
 // Las ventanas emergentes se cierran volviendo a la vista desde la que se abrieron.
 const VISTAS = ['principal', 'presiones'];

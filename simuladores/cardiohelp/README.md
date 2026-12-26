@@ -16,6 +16,7 @@ Para abrirlo, haz doble clic en `index.html`.
 8. La segunda pestaña del borde inferior cambia a la vista de presiones. La casa vuelve a la pantalla principal.
 9. En la vista de presiones, el icono SvO₂ abre sus alarmas. `Meas. cell detected: 3/8" HLS` es un mensaje informativo: la sonda venosa está conectada y reconoce la celda de medición de 3/8" del HLS Set. ✓ o ✗ cierran.
 10. En la vista de presiones, el icono pVen abre sus alarmas. El botón 0 con las dos flechas abre el aviso de calibración (`Is the system free of liquids?`). Al aceptar (✓) se vuelve a las alarmas de pVen, y al aceptar otra vez se vuelve a presiones. El ✗ del aviso también vuelve a las alarmas de pVen.
+11. El icono pArt funciona igual que pVen: alarmas, calibración con el botón 0 y vuelta a pArt y a presiones. La calibración se hace antes del purgado del circuito.
 
 Los 3 s del bootloader y los 6 s de la barra son provisionales.
 
