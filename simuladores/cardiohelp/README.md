@@ -14,6 +14,7 @@ Para abrirlo, haz doble clic en `index.html`.
 6. thApp, dentro del menú, abre la selección de terapia: v-a ECLS, v-v ECLS, VAD, MECC y PALP. La X y el ✓ vuelven a la pantalla principal.
 7. El botón de alimentación y batería, abajo a la derecha de la pantalla principal, muestra la carga de las dos baterías. El ✓ vuelve.
 8. La segunda pestaña del borde inferior cambia a la vista de presiones. La casa vuelve a la pantalla principal.
+9. En la vista de presiones, el icono SvO₂ abre sus alarmas. `Meas. cell detected: 3/8" HLS` es un mensaje informativo: la sonda venosa está conectada y reconoce la celda de medición de 3/8" del HLS Set. ✓ o ✗ cierran.
 
 Los 3 s del bootloader y los 6 s de la barra son provisionales.
 

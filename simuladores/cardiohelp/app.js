@@ -35,7 +35,14 @@ const ESTADOS = {
     pantalla: 'assets/pantalla-presiones.jpg',
     texto: 'Vista de presiones. La pestaña de la casa vuelve a la pantalla principal.',
     reloj: true,
-    botones: { cuadricula: 'menu', alimentacion: 'bateria', inicio: 'principal', 'pestana-inicio': 'principal' }
+    botones: { cuadricula: 'menu', alimentacion: 'bateria', inicio: 'principal', 'pestana-inicio': 'principal', svo2: 'svo2' }
+  },
+  svo2: {
+    encendido: true,
+    pantalla: 'assets/pantalla-svo2.jpg',
+    texto: 'Alarmas de SvO₂. «Meas. cell detected: 3/8" HLS» es un mensaje informativo normal: la sonda venosa está conectada y ha reconocido la celda de medición de 3/8" del HLS Set. ✓ o ✗ cierran la ventana.',
+    reloj: true,
+    botones: { cancelar: 'vista', aceptar: 'vista' }
   },
   menu: {
     encendido: true,
@@ -107,6 +114,15 @@ const ZONAS = {
     ['pestana-ambulancia', 'Pestaña de la ambulancia', 426, 684, 134, 74],
     ['pestana-eslabones', 'Pestaña de los eslabones', 562, 684, 134, 74],
     ['pestana-cronometro', 'Pestaña del cronómetro', 698, 684, 134, 74]
+  ],
+  svo2: [
+    ['limite-alto', 'Límite alto de SvO₂', 50, 332, 264, 62],
+    ['limite-bajo', 'Límite bajo de SvO₂', 50, 419, 264, 62],
+    ['mas', 'Subir (+)', 450, 306, 90, 104],
+    ['menos', 'Bajar (−)', 450, 412, 90, 106],
+    ['sensor', 'Botón inferior de la columna derecha', 614, 540, 188, 78],
+    ['cancelar', 'Cancelar (X)', 574, 650, 92, 92],
+    ['aceptar', 'Aceptar (✓)', 708, 650, 92, 92]
   ],
   menu: [
     ['ajustes', 'Icono de engranajes', 428, 207, 125, 123],
