@@ -210,7 +210,21 @@ const ZONAS = {
   ]
 };
 
-const NOMBRES = { s: 'S', cero: '0 l/min', bloqueo: 'Bloqueo', encendido: 'Encendido', rueda: 'Rueda' };
+const NOMBRES = { s: 'S', cero: '0 l/min', bloqueo: 'Bloqueo', encendido: 'Encendido' };
+
+// Presiones: 3 / -10 / -11 antes de arrancar la bomba; 77 / 81 / 80 con ella parada después, y -25 / 208 / 225 a 3000 rpm.
+const ANTES_DE_GIRAR = { flujo: 0.05, pven: 3, part: -10, pint: -11 };
+const RPM_MAX = 5000;
+const GRADOS_POR_RPM = 0.1;
+
+// Dónde escribe cada pantalla sus números: [x del borde derecho, línea base] sobre 1024 × 768.
+const CELDAS = {
+  principal: { flujo: [413, 267], rpm: [818, 267], pven: [413, 470], part: [818, 470], dp: [413, 668] },
+  presiones: { flujo: [413, 215], rpm: [818, 215], pven: [413, 369], part: [818, 369], pint: [413, 520], dp: [413, 668] },
+  menu: { flujo: [413, 267], pven: [413, 470], dp: [413, 668] },
+  emergente: { flujo: [413, 215], rpm: [818, 215] }
+};
+const COLOR_CIFRAS = { principal: '#2841a7', menu: '#2841a7' };
 
 const $ = (id) => document.getElementById(id);
 const imagenPantalla = $('imagenPantalla');
@@ -220,6 +234,10 @@ const estado = $('estado');
 let actual = 'apagado';
 let temporizadores = [];
 let tictac = null;
+let rpm = 0;
+let medidas = null; // null mientras no se haya girado la rueda: se ven las fotos originales.
+let inercia = null;
+let mostrada = null;
 
 function detener() {
   temporizadores.forEach(clearTimeout);
@@ -260,6 +278,89 @@ function llenar(segmentos) {
   barra.style.clipPath = `inset(0 ${100 - (segmentos / SEGMENTOS_BARRA) * 100}% 0 0)`;
 }
 
+function objetivo() {
+  const r = (rpm / 3000) ** 2;
+  let flujo = 0.05;
+  if (rpm > 0) flujo = rpm <= 850 ? -0.04 : Math.min(7, -0.04 + (rpm - 850) * (5.65 / 2150));
+  return { flujo, pven: 77 - 102 * r, part: 81 + 127 * r, pint: 80 + 145 * r };
+}
+
+function pintarValores() {
+  const e = ESTADOS[actual];
+  const vivo = medidas !== null && Boolean(e.reloj);
+  const alarma = vivo && rpm > 0 && Math.round(medidas.flujo * 100) < 0;
+  const enVista = VISTAS.includes(actual);
+
+  const foto = e.pantalla && (vivo ? e.pantalla.replace('.jpg', '-vivo.jpg') : e.pantalla);
+  if (foto && foto !== mostrada) imagenPantalla.src = mostrada = foto;
+
+  $('alarmaBarra').hidden = !alarma;
+  $('alarmaFlujo').hidden = !(alarma && enVista);
+  $('alarmaEslabones').hidden = !(alarma && (enVista || actual === 'menu'));
+  $('reloj').style.color = alarma ? '#fff' : '';
+
+  if (!vivo) {
+    $('valores').innerHTML = '';
+    return;
+  }
+  const entero = (v) => String(Math.round(v) || 0);
+  const textos = {
+    flujo: (Math.round(medidas.flujo * 100) / 100 || 0).toFixed(2),
+    rpm: String(rpm),
+    pven: entero(medidas.pven),
+    part: entero(medidas.part),
+    pint: entero(medidas.pint),
+    dp: entero(Math.round(medidas.pint) - Math.round(medidas.part))
+  };
+  $('valores').innerHTML = Object.entries(CELDAS[actual] || CELDAS.emergente).map(([dato, [x, y]]) => {
+    let color = COLOR_CIFRAS[actual] || '#2d40c7';
+    if (dato === 'rpm') color = '#eef6ff';
+    if (dato === 'flujo' && alarma) color = '#c23a72';
+    return `<text data-dato="${dato}" x="${x}" y="${y}" fill="${color}">${textos[dato]}</text>`;
+  }).join('');
+}
+
+// El flujo y las presiones siguen a las revoluciones con algo de retraso.
+function acercar() {
+  const meta = objetivo();
+  let quieto = true;
+  for (const dato in meta) {
+    const resto = meta[dato] - medidas[dato];
+    if (Math.abs(resto) < (dato === 'flujo' ? 0.005 : 0.5)) medidas[dato] = meta[dato];
+    else {
+      medidas[dato] += resto * (dato === 'flujo' ? 0.07 : 0.12);
+      quieto = false;
+    }
+  }
+  pintarValores();
+  inercia = quieto ? null : setTimeout(acercar, 100);
+}
+
+function girar(cambio) {
+  if (!ESTADOS[actual].reloj) {
+    estado.textContent = 'La rueda actúa cuando el sistema ha terminado de arrancar.';
+    return;
+  }
+  const nuevas = Math.min(RPM_MAX, Math.max(0, rpm + cambio));
+  if (nuevas === rpm) return;
+  rpm = nuevas;
+  medidas ||= { ...ANTES_DE_GIRAR };
+  $('ruedaGiro').style.transform = `rotate(${rpm * GRADOS_POR_RPM}deg)`;
+  estado.textContent = rpm
+    ? `${rpm} rpm. Para resetear la alarma de burbujas hay que volver a 0 rpm.`
+    : 'Revoluciones a cero: ya se puede resetear la alarma de burbujas.';
+  pintarValores();
+  if (inercia === null) inercia = setTimeout(acercar, 100);
+}
+
+function pararBomba() {
+  clearTimeout(inercia);
+  inercia = null;
+  medidas = null;
+  rpm = 0;
+  $('ruedaGiro').style.transform = '';
+}
+
 function ir(nombre) {
   detener();
   actual = nombre;
@@ -268,7 +369,7 @@ function ir(nombre) {
 
   $('pilotoEncendido').hidden = !e.encendido;
   imagenPantalla.hidden = !e.pantalla;
-  if (e.pantalla) imagenPantalla.src = e.pantalla;
+  if (nombre === 'apagado') pararBomba();
   estado.textContent = e.texto;
 
   barra.hidden = !e.barra;
@@ -286,12 +387,14 @@ function ir(nombre) {
     tictac = setInterval(marcarHora, 1000);
   }
 
+  pintarValores();
   if (e.despues) temporizadores.push(setTimeout(() => ir(e.despues.estado), e.despues.ms));
 }
 
 function pulsar(id, nombre = NOMBRES[id]) {
   const destino = ESTADOS[actual].botones?.[id];
   if (destino) ir(destino === 'vista' ? vista : destino);
+  else if (rpm > 0 && ['alarma', 'silenciar', 'campana'].includes(id)) estado.textContent = 'Para resetear la alarma de burbujas, primero pon las revoluciones a cero.';
   else estado.textContent = `${nombre}: todavía sin programar en este momento del simulador.`;
 }
 
@@ -300,9 +403,58 @@ document.querySelectorAll('[data-boton]').forEach((b) => {
 });
 $('reiniciar').addEventListener('click', () => ir('apagado'));
 
+const rueda = $('rueda');
+let arrastre = null;
+let rpmAlPulsar = null;
+let restoRaton = 0;
+
+function anguloDe(evento) {
+  const caja = rueda.getBoundingClientRect();
+  return Math.atan2(evento.clientY - caja.top - caja.height / 2, evento.clientX - caja.left - caja.width / 2) * (180 / Math.PI);
+}
+
+// Acumula recorrido hasta completar saltos de 10 rpm y devuelve lo que sobra.
+function girarAcumulado(total) {
+  const saltos = Math.trunc(total / 10) * 10;
+  if (saltos) girar(saltos);
+  return total - saltos;
+}
+
+rueda.addEventListener('pointerdown', (evento) => {
+  evento.preventDefault();
+  rueda.focus();
+  rueda.setPointerCapture(evento.pointerId);
+  rpmAlPulsar = rpm;
+  arrastre = { angulo: anguloDe(evento), resto: 0 };
+});
+rueda.addEventListener('pointermove', (evento) => {
+  if (!arrastre) return;
+  const angulo = anguloDe(evento);
+  const giro = ((angulo - arrastre.angulo + 540) % 360) - 180;
+  arrastre.angulo = angulo;
+  arrastre.resto = girarAcumulado(arrastre.resto + giro / GRADOS_POR_RPM);
+});
+['pointerup', 'pointercancel'].forEach((tipo) => rueda.addEventListener(tipo, () => { arrastre = null; }));
+rueda.addEventListener('click', () => {
+  if (rpmAlPulsar === null || rpmAlPulsar === rpm) estado.textContent = 'Gira la rueda arrastrando en círculo, con la rueda del ratón o con las flechas del teclado.';
+  rpmAlPulsar = null;
+});
+rueda.addEventListener('wheel', (evento) => {
+  evento.preventDefault();
+  const pixeles = evento.deltaMode === 1 ? evento.deltaY * 33 : evento.deltaY;
+  restoRaton = girarAcumulado(restoRaton - pixeles / 2);
+}, { passive: false });
+rueda.addEventListener('keydown', (evento) => {
+  const salto = { ArrowUp: 10, ArrowRight: 10, ArrowDown: -10, ArrowLeft: -10, PageUp: 100, PageDown: -100 }[evento.key];
+  if (!salto) return;
+  evento.preventDefault();
+  girar(salto);
+});
+
 // Precarga para que no haya parpadeo al cambiar de pantalla.
 Object.values(ESTADOS).forEach((e) => {
   if (e.pantalla) new Image().src = e.pantalla;
+  if (e.pantalla && e.reloj) new Image().src = e.pantalla.replace('.jpg', '-vivo.jpg');
 });
 
 ir('apagado');
