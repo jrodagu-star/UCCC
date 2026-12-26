@@ -28,7 +28,7 @@ const ESTADOS = {
     pantalla: 'assets/pantalla-principal.jpg',
     texto: 'Pantalla principal. Alarma activa: Arterial bubble detected.',
     reloj: true,
-    botones: { cuadricula: 'menu' }
+    botones: { cuadricula: 'menu', alimentacion: 'bateria' }
   },
   menu: {
     encendido: true,
@@ -43,6 +43,13 @@ const ESTADOS = {
     texto: 'thApps: elige el tipo de terapia.',
     reloj: true,
     botones: { cancelar: 'principal', confirmar: 'principal' }
+  },
+  bateria: {
+    encendido: true,
+    pantalla: 'assets/pantalla-bateria.jpg',
+    texto: 'Baterías al 100 %, con la consola conectada a la red. El ✓ vuelve a la pantalla principal.',
+    reloj: true,
+    botones: { aceptar: 'principal' }
   }
 };
 
@@ -86,6 +93,9 @@ const ZONAS = {
     ['palp', 'PALP', 262, 552, 138, 180],
     ['cancelar', 'Cancelar (X)', 574, 650, 92, 92],
     ['confirmar', 'Confirmar (✓)', 706, 650, 92, 92]
+  ],
+  bateria: [
+    ['aceptar', 'Aceptar (✓)', 708, 650, 92, 92]
   ]
 };
 
