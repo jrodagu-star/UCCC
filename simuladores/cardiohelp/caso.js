@@ -13,7 +13,7 @@
   const cifra = (dato, x, y, texto, extra = '') => `<text data-dato="${dato}" x="${x}" y="${y}" fill="#2d40c7" ${extra}>${texto}</text>`;
 
   function informar() {
-    const situacion = { pantalla: actual, vista, override, bloqueado, modo, sonidoLuz, sonidoLuzPrevio, grabacion };
+    const situacion = { pantalla: actual, vista, override, bloqueado, modo, sonidoLuz, sonidoLuzPrevio, grabacion, historial, alarmasActivas };
     const texto = JSON.stringify(situacion);
     if (texto === ultimaVista) return;
     ultimaVista = texto;
@@ -21,6 +21,7 @@
   }
 
   globalThis.caso = {
+    burbuja: () => Boolean(datos?.burbuja),
     aplicar() {
       if (!datos) return;
       const { flujo, pven, part, pint, dp } = datos;
@@ -72,6 +73,8 @@
     modo = previa.modo;
     sonidoLuz = previa.sonidoLuz;
     vista = previa.vista;
+    historial = previa.historial;
+    alarmasActivas = previa.alarmasActivas;
     ir(['bootloader', 'carga'].includes(previa.pantalla) ? 'principal' : previa.pantalla);
     sonidoLuzPrevio = previa.sonidoLuzPrevio;
     grabacion = previa.grabacion;
