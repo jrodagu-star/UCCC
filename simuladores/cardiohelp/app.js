@@ -28,28 +28,35 @@ const ESTADOS = {
     pantalla: 'assets/pantalla-principal.jpg',
     texto: 'Pantalla principal. Alarma activa: Arterial bubble detected.',
     reloj: true,
-    botones: { cuadricula: 'menu', alimentacion: 'bateria' }
+    botones: { cuadricula: 'menu', alimentacion: 'bateria', 'pestana-lista': 'presiones' }
+  },
+  presiones: {
+    encendido: true,
+    pantalla: 'assets/pantalla-presiones.jpg',
+    texto: 'Vista de presiones. La pestaña de la casa vuelve a la pantalla principal.',
+    reloj: true,
+    botones: { cuadricula: 'menu', alimentacion: 'bateria', inicio: 'principal', 'pestana-inicio': 'principal' }
   },
   menu: {
     encendido: true,
     pantalla: 'assets/pantalla-menu-terapias.jpg',
     texto: 'Menú de terapias. La X lo cierra.',
     reloj: true,
-    botones: { cerrar: 'principal', thapp: 'thapps' }
+    botones: { cerrar: 'vista', thapp: 'thapps' }
   },
   thapps: {
     encendido: true,
     pantalla: 'assets/pantalla-thapps.jpg',
     texto: 'thApps: elige el tipo de terapia.',
     reloj: true,
-    botones: { cancelar: 'principal', confirmar: 'principal' }
+    botones: { cancelar: 'vista', confirmar: 'vista' }
   },
   bateria: {
     encendido: true,
     pantalla: 'assets/pantalla-bateria.jpg',
-    texto: 'Baterías al 100 %, con la consola conectada a la red. El ✓ vuelve a la pantalla principal.',
+    texto: 'Baterías al 100 %, con la consola conectada a la red. El ✓ cierra esta ventana.',
     reloj: true,
-    botones: { aceptar: 'principal' }
+    botones: { aceptar: 'vista' }
   }
 };
 
@@ -71,7 +78,31 @@ const ZONAS = {
     ['campana', 'Campana', 854, 424, 154, 90],
     ['alimentacion', 'Alimentación y batería', 854, 642, 156, 114],
     ['pestana-inicio', 'Pestaña de la casa', 16, 684, 138, 74],
-    ['pestana-lista', 'Pestaña de la lista', 156, 684, 134, 74],
+    ['pestana-lista', 'Cambio de pantalla', 156, 684, 134, 74],
+    ['pestana-tubo', 'Pestaña del tubo de muestra', 292, 684, 132, 74],
+    ['pestana-ambulancia', 'Pestaña de la ambulancia', 426, 684, 134, 74],
+    ['pestana-eslabones', 'Pestaña de los eslabones', 562, 684, 134, 74],
+    ['pestana-cronometro', 'Pestaña del cronómetro', 698, 684, 134, 74]
+  ],
+  presiones: [
+    ['alarma', 'Barra de alarma', 8, 10, 694, 58],
+    ['candado', 'Candado de la pantalla', 704, 10, 64, 58],
+    ['reloj', 'Reloj', 770, 10, 250, 58],
+    ['flujo', 'Flujo (lpm)', 16, 74, 408, 148],
+    ['rpm', 'Revoluciones (rpm)', 428, 74, 402, 148],
+    ['pven', 'Pven', 16, 226, 408, 148],
+    ['part', 'Part', 428, 226, 402, 148],
+    ['pint', 'Pint', 16, 378, 408, 148],
+    ['tart', 'Tart', 428, 378, 402, 148],
+    ['dp', 'Δp', 16, 530, 408, 150],
+    ['svo2', 'SvO₂', 428, 530, 402, 150],
+    ['inicio', 'Icono de casa', 856, 74, 154, 112],
+    ['cuadricula', 'Menú de terapias', 856, 190, 154, 112],
+    ['silenciar', 'Alarma tachada', 854, 318, 154, 90],
+    ['campana', 'Sirena tachada', 854, 424, 154, 90],
+    ['alimentacion', 'Alimentación y batería', 854, 642, 156, 114],
+    ['pestana-inicio', 'Pestaña de la casa', 16, 684, 138, 74],
+    ['pestana-lista', 'Cambio de pantalla', 156, 684, 134, 74],
     ['pestana-tubo', 'Pestaña del tubo de muestra', 292, 684, 132, 74],
     ['pestana-ambulancia', 'Pestaña de la ambulancia', 426, 684, 134, 74],
     ['pestana-eslabones', 'Pestaña de los eslabones', 562, 684, 134, 74],
@@ -137,6 +168,10 @@ function pintarZonas(nombre) {
   }));
 }
 
+// Las ventanas emergentes se cierran volviendo a la vista desde la que se abrieron.
+const VISTAS = ['principal', 'presiones'];
+let vista = 'principal';
+
 function llenar(segmentos) {
   barra.style.clipPath = `inset(0 ${100 - (segmentos / SEGMENTOS_BARRA) * 100}% 0 0)`;
 }
@@ -144,6 +179,7 @@ function llenar(segmentos) {
 function ir(nombre) {
   detener();
   actual = nombre;
+  if (VISTAS.includes(nombre)) vista = nombre;
   const e = ESTADOS[nombre];
 
   $('pilotoEncendido').hidden = !e.encendido;
@@ -171,7 +207,7 @@ function ir(nombre) {
 
 function pulsar(id, nombre = NOMBRES[id]) {
   const destino = ESTADOS[actual].botones?.[id];
-  if (destino) ir(destino);
+  if (destino) ir(destino === 'vista' ? vista : destino);
   else estado.textContent = `${nombre}: todavía sin programar en este momento del simulador.`;
 }
 

@@ -13,6 +13,7 @@ Para abrirlo, haz doble clic en `index.html`.
 5. El icono de la cuadrícula, bajo la casa, abre el menú de terapias. La X lo cierra.
 6. thApp, dentro del menú, abre la selección de terapia: v-a ECLS, v-v ECLS, VAD, MECC y PALP. La X y el ✓ vuelven a la pantalla principal.
 7. El botón de alimentación y batería, abajo a la derecha de la pantalla principal, muestra la carga de las dos baterías. El ✓ vuelve.
+8. La segunda pestaña del borde inferior cambia a la vista de presiones. La casa vuelve a la pantalla principal.
 
 Los 3 s del bootloader y los 6 s de la barra son provisionales.
 
