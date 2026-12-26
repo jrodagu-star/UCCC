@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador ECMO Cardiohelp · Set HLS</title>
+<link rel="stylesheet" href="css/styles.css?v=20261226k">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 17h5l2-7 4 14 3-9 2 2h4" fill="none" stroke="#3db8a0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><strong>Simulador ECMO</strong><span>Cardiohelp · set HLS</span></div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Secciones">
+    <button role="tab" data-tab="inicio" aria-selected="true">Inicio</button>
+    <button role="tab" data-tab="circuito">Circuito</button>
+    <button role="tab" data-tab="consola">Consola</button>
+    <button role="tab" data-tab="cebado">Procedimientos</button>
+    <button role="tab" data-tab="sim">Simulador</button>
+    <button role="tab" data-tab="manejo">Manejo clínico</button>
+    <button role="tab" data-tab="quiz">Autoevaluación</button>
+  </nav>
+  <div class="mode-sw" role="group" aria-label="Modalidad">
+    <span>Modalidad</span>
+    <button type="button" data-mode="va" aria-pressed="true">VA</button>
+    <button type="button" data-mode="vv" aria-pressed="false">VV</button>
+  </div>
+</header>
+
+<main>
+<section class="panel active" id="tab-inicio">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Soporte extracorpóreo</p>
+      <h1>Aprende el Cardiohelp con el set HLS, de la consola a las alarmas</h1>
+      <p class="lead">Recorre el circuito, lee la consola Cardiohelp, ajusta el mezclador y el barrido, ceba el módulo y resuelve escenarios de ECMO-VA y ECMO-VV. Programa independiente: se abre con este archivo, sin instalar nada.</p>
+      <div class="hero-cta">
+        <button class="btn primary" data-goto="sim">Abrir el simulador</button>
+        <button class="btn" data-goto="consola">Explorar la consola</button>
+      </div>
+    </div>
+    <div class="hero-screen">
+      <iframe class="consola-marco" id="heroConsola" src="../cardiohelp/index.html?v=20261226k&amp;caso&amp;demo" title="Consola Cardiohelp con las lecturas de una ECMO-VA estable" tabindex="-1"></iframe>
+    </div>
+  </div>
+  <div class="cards4">
+    <button class="card nav" data-goto="circuito"><span class="num">01</span><h3>Circuito</h3><p>Cánulas, bomba, oxigenador, sensores y membrana de desaireación.</p></button>
+    <button class="card nav" data-goto="consola"><span class="num">02</span><h3>Consola</h3><p>Pantalla Cardiohelp, presiones, mezclador Sechrist y caudalímetros de barrido.</p></button>
+    <button class="card nav" data-goto="cebado"><span class="num">03</span><h3>Procedimientos</h3><p>Montaje, botones de la consola, cebado, conexión y mando de emergencia.</p></button>
+    <button class="card nav" data-goto="sim"><span class="num">04</span><h3>Simulador</h3><p>17 escenarios: drenaje, retorno, oxigenador, VA, VV y emergencias.</p></button>
+  </div>
+  <p class="disclaimer">Material docente. Los valores son simulaciones aproximadas y no sustituyen las instrucciones de uso del Cardiohelp ni del set HLS, ni los protocolos de la unidad. Varios protocolos locales citados están en borrador de validación.</p>
+</section>
+
+<section class="panel" id="tab-circuito">
+  <div class="section-head"><h2>Set HLS Advanced</h2><p>Toca un punto numerado. El módulo reúne bomba centrífuga, oxigenador, intercambiador y sensores integrados.</p></div>
+  <div class="circuit-layout">
+    <div class="hls"><svg id="hlsSvg" viewBox="0 0 900 320" role="img" aria-label="Esquema docente del circuito HLS"></svg></div>
+    <aside class="info-card">
+      <div id="partInfo"></div>
+      <ol class="part-list" id="partList"></ol>
+    </aside>
+  </div>
+</section>
+
+<section class="panel" id="tab-consola">
+  <div class="section-head"><h2>Consola Cardiohelp</h2><p>Enciende, navega y gira la rueda sobre la consola: pestañas de presiones y eslabones, menú de terapias, batería, alarmas y calibraciones, y global override (triángulo y S). Las lecturas son las del caso cargado. El mezclador marca la FdO₂ y los caudalímetros, el sweep.</p></div>
+  <div class="console-layout">
+    <div id="slotConsola"></div>
+    <aside class="info-card">
+      <p class="eyebrow">Cómo leerla</p>
+      <h3>Parámetros</h3>
+      <ul class="tight">
+        <li><strong>Flujo</strong> en L/min, medido en el sensor arterial.</li>
+        <li><strong>Rpm</strong>: en modo rpm la velocidad es fija y el flujo puede variar.</li>
+        <li><strong>Pven</strong>: presión de entrada. Muy negativa: sospecha de drenaje insuficiente.</li>
+        <li><strong>Part</strong>: presión de salida. Alta: resistencia en el retorno.</li>
+        <li><strong>ΔP</strong>: Pint − Part, caída de presión en el oxigenador.</li>
+        <li><strong>SvO₂, Hb, Hct y temperaturas</strong>: sonda venosa y sensor arterial. Hb, Hct y temperatura venosa se leen debajo de la consola.</li>
+        <li><strong>FdO₂</strong> del mezclador oxigena; el <strong>sweep</strong> de los caudalímetros elimina CO₂.</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="panel" id="tab-cebado">
+  <div class="section-head"><h2>Procedimientos del Cardiohelp</h2><p>Secuencia docente del montaje del HLS Advanced: conexiones, botones según lo que se quiera hacer, cebado, alarmas y mando de emergencia. En el equipo real mandan las instrucciones de uso y el procedimiento de la unidad.</p></div>
+  <div class="proc-layout">
+    <aside class="scen-list" id="procList" aria-label="Procedimientos"></aside>
+    <div>
+      <div class="case-card">
+        <p class="eyebrow" id="procCat">Montaje</p>
+        <h3 id="procName">Montaje y conexiones</h3>
+        <p id="procGoal"></p>
+        <div class="proc-alarm" id="procAlarm" hidden></div>
+        <p class="proc-next" id="procNext"></p>
+        <div class="proc-state" id="procState"></div>
+      </div>
+      <div class="actions-card" style="margin-top:.7rem">
+        <h4>Qué hacer ahora</h4>
+        <div class="action-grid" id="procActions"></div>
+      </div>
+      <p style="margin-top:.7rem"><button class="btn sm" id="primeReset" type="button">Reiniciar procedimiento</button></p>
+    </div>
+    <aside class="log-card"><h4>Registro</h4><ul id="primeLog"></ul>
+      <h4 style="margin-top:1rem">Puntos de seguridad</h4>
+      <ul class="tight">
+        <li>Las presiones Pven, Part y Pint se calibran antes del cebado, con el set vacío.</li>
+        <li>El sensor de flujo va en la línea roja, con la flecha en el sentido del flujo.</li>
+        <li>Tras 3000 rpm se para, se reinicia la alarma de burbuja y luego se pasa a 4000 rpm.</li>
+        <li>El tapón amarillo cierra la membrana cuando el circuito ya está desaireado.</li>
+        <li>El flujo se calibra a 0 L/min con la bomba parada y la línea pinzada detrás del sensor.</li>
+        <li>Si falla la consola, el módulo pasa al mando de emergencia con las líneas pinzadas.</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="panel" id="tab-sim">
+  <div class="sim-layout">
+    <aside class="scen-list" id="scenList" aria-label="Escenarios"></aside>
+    <div>
+      <div id="slotSim"></div>
+      <div class="sim-under">
+        <div class="actions-card"><h4>Acciones a pie de cama</h4><div class="action-grid" id="actionGrid"></div></div>
+        <div class="log-card"><h4>Registro</h4><ul id="log"></ul></div>
+      </div>
+    </div>
+    <aside>
+      <div class="case-card">
+        <p class="eyebrow" id="scCat">Funcionamiento normal</p>
+        <h3 id="scName">ECMO-VA estable</h3>
+        <p id="scVignette"></p>
+        <div class="patient">
+          <div><span>PAM</span><b id="ptMap">72</b></div>
+          <div><span>Presión de pulso</span><b id="ptPulse">18</b></div>
+          <div><span>SpO₂ de referencia</span><b id="ptSpo2">98</b></div>
+          <div><span>Lactato</span><b id="ptLac">2,1</b></div>
+        </div>
+        <div class="case-tools">
+          <label class="toggle"><input type="checkbox" id="showSteps"> Mostrar pasos</label>
+          <button class="btn sm" id="restartBtn" type="button">Reiniciar</button>
+        </div>
+      </div>
+      <div class="steps-card hide-steps" id="stepsCard"><h4>Pasos</h4><ol id="stepsList"></ol></div>
+      <div class="explain-card" id="explain" hidden></div>
+    </aside>
+  </div>
+</section>
+
+<section class="panel" id="tab-manejo">
+  <div class="section-head"><h2>Manejo clínico</h2><p>Resumen docente alineado con los borradores de la unidad. Los objetivos se individualizan y quedan prescritos.</p></div>
+  <div class="subtabs" role="tablist">
+    <button role="tab" aria-selected="true" data-sub="sistema" type="button">Circuito y consola</button>
+    <button role="tab" aria-selected="false" data-sub="enfermeria" type="button">Cuidados</button>
+    <button role="tab" aria-selected="false" data-sub="modos" type="button">VA y VV</button>
+  </div>
+  <div class="subpanel" id="sub-sistema">
+    <div class="grid2">
+      <div class="card"><h3>Ronda del circuito</h3><ul class="tight"><li>De la cánula de drenaje a la de retorno, sin manipular conexiones.</li><li>Flujo, rpm, Pven, Part y ΔP frente al registro previo.</li><li>Gas, oxígeno, red eléctrica y alarmas.</li><li>Coágulos, fibrina y cambios de color.</li></ul></div>
+      <div class="card"><h3>Ante una alarma</h3><ul class="tight"><li>Primero el paciente: perfusión, ventilación y circuito.</li><li>Leer el mensaje exacto y la tendencia de flujo y rpm.</li><li>No silenciar de forma permanente ni cambiar ajustes fuera de competencia.</li><li>Parada de bomba, aire o pérdida de flujo: escalada inmediata.</li></ul></div>
+    </div>
+    <div class="grid2" style="margin-top:.8rem">
+      <div class="card"><h3>Anticoagulación</h3><ul class="tight"><li>Heparina no fraccionada según el protocolo de la unidad, sin dosis fija universal.</li><li>La hoja de anticoagulación prioriza anti-Xa; el ACT 160–180 s es puente de canulación y primeras horas.</li><li>En el checklist de canulación, el bolo y el ACT objetivo de implantación se confirman en el procedimiento.</li></ul></div>
+      <div class="card"><h3>Emergencia del equipo</h3><ul class="tight"><li>Si la bomba se para, puede haber retroceso: pinzar.</li><li>La manivela permite mover el módulo si la consola falla.</li><li>La batería cubre el traslado, no el funcionamiento habitual.</li></ul></div>
+    </div>
+  </div>
+  <div class="subpanel" id="sub-enfermeria" hidden>
+    <div class="card"><h3>Inicio de turno</h3><ul class="checklist" id="careList"></ul></div>
+  </div>
+  <div class="subpanel" id="sub-modos" hidden>
+    <div class="grid2">
+      <div class="card"><h3>ECMO-VA</h3><ul class="tight"><li>Soporte circulatorio y de intercambio gaseoso.</li><li>Vigilar pulsatilidad, descarga del VI y congestión.</li><li>En canulación femoral: pierna, Doppler y cánula de perfusión distal.</li><li>Hipoxemia diferencial: la mano derecha y el territorio preductal pueden ir peor que el pie.</li><li>Flujo inicial orientativo de adulto: a menudo 3–5 L/min, individualizado.</li></ul></div>
+      <div class="card"><h3>ECMO-VV</h3><ul class="tight"><li>Soporte respiratorio; el corazón nativo mantiene el gasto.</li><li>Ante desaturación: paciente, ventilador, cánulas y flujo.</li><li>Sospechar recirculación si la SvO₂ del circuito es alta y el paciente sigue hipoxémico.</li><li>Una SpO₂ algo menor puede ser aceptable si el aporte de oxígeno es suficiente.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="tab-quiz">
+  <div class="section-head"><h2>Autoevaluación</h2><p>Dieciséis preguntas sobre el circuito, la consola, el montaje y las prioridades de seguridad.</p></div>
+  <div class="quiz" id="quiz"></div>
+</section>
+</main>
+
+<div class="device" id="device">
+  <div class="device-top"><span>CARDIOHELP · PARÁMETROS A VIGILAR</span><div class="leds"><i class="led on" title="Red"></i><i class="led bat" title="Batería"></i></div></div>
+  <p class="alarma-caso" id="alarmaCaso" role="status"></p>
+  <iframe class="consola-marco" id="consola" src="../cardiohelp/index.html?v=20261226k&amp;caso" title="Consola Cardiohelp del simulador"></iframe>
+  <div class="watch-pressures" aria-label="Presiones del circuito">
+    <div><span>Pven</span><b data-k="pven">—</b></div>
+    <div><span>Pint</span><b data-k="pint">—</b></div>
+    <div><span>Part</span><b data-k="part">—</b></div>
+    <div><span>ΔP</span><b data-k="dp">—</b></div>
+  </div>
+  <div class="watch-pressures watch-blood" aria-label="Parámetros de la sangre">
+    <div><span>SvO₂</span><b data-k="svo2">—</b></div>
+    <div><span>Hb</span><b data-k="hb">—</b></div>
+    <div><span>Hct</span><b data-k="hct">—</b></div>
+    <div><span>T venosa</span><b data-k="tven">—</b></div>
+    <div><span>T arterial</span><b data-k="tart">—</b></div>
+  </div>
+  <div class="knob-row">
+    <button class="btn sm" id="rpmDown" type="button">− rpm</button>
+    <output id="rpmOut">3200 rpm</output>
+    <button class="btn sm" id="rpmUp" type="button">+ rpm</button>
+    <output id="flowOut">4,2 L/min</output>
+  </div>
+  <div class="gas-panel">
+    <div class="gas-card">
+      <p class="gas-label">Oxigenación · mezclador</p>
+      <div class="mixer" id="mixer" role="slider" tabindex="0" aria-label="FdO₂ del mezclador" aria-valuemin="21" aria-valuemax="100" aria-valuenow="100">
+        <img src="assets/mezclador-sechrist.jpg" alt="Mezclador aire-oxígeno Sechrist" draggable="false">
+        <i class="mixer-pointer" id="mixerPointer"></i>
+      </div>
+      <output id="fdo2Out">100 %</output>
+    </div>
+    <div class="gas-card">
+      <p class="gas-label">Barrido · caudalímetros</p>
+      <div class="flows" id="flows" role="slider" tabindex="0" aria-label="Sweep de los caudalímetros" aria-valuemin="0" aria-valuemax="10" aria-valuenow="3">
+        <img src="assets/caudalimetros.jpg" alt="Caudalímetros de oxígeno y aire" draggable="false">
+        <i class="ball red" id="ballLow"></i>
+        <i class="ball black" id="ballSweep"></i>
+      </div>
+      <output id="sweepOut">3,0 L/min</output>
+    </div>
+  </div>
+  <div class="console-controls">
+    <button class="btn sm" id="btnFdo2" type="button">Subir FdO₂</button>
+    <button class="btn sm" id="btnSweep" type="button">Subir sweep</button>
+    <button class="btn sm" id="btnClamp" type="button">Pinzar líneas</button>
+    <button class="btn sm" id="btnCrank" type="button">Manivela</button>
+    <button class="btn sm" id="btnMains" type="button">Conectar a red</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="js/data.js?v=20261226k"></script>
+<script src="js/sim.js?v=20261226k"></script>
+<script src="js/app.js?v=20261226k"></script>
+</body>
+</html>

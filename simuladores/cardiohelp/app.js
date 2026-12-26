@@ -346,6 +346,7 @@ function objetivo() {
 }
 
 function pintarValores() {
+  globalThis.caso?.aplicar();
   const e = ESTADOS[actual];
   // Las pantallas "limpia" no traen números en la foto: se escriben siempre.
   const escribir = Boolean(e.reloj) && (medidas !== null || Boolean(e.limpia));
@@ -368,6 +369,7 @@ function pintarValores() {
 
   if (!escribir) {
     $('valores').innerHTML = '';
+    globalThis.caso?.pintar();
     return;
   }
   const entero = (v) => String(Math.round(v) || 0);
@@ -377,7 +379,7 @@ function pintarValores() {
     pven: entero(datos.pven),
     part: entero(datos.part),
     pint: entero(datos.pint),
-    dp: entero(Math.round(datos.pint) - Math.round(datos.part))
+    dp: entero(datos.dp ?? Math.round(datos.pint) - Math.round(datos.part))
   };
   $('valores').innerHTML = Object.entries(CELDAS[actual] || CELDAS.emergente).map(([dato, [x, y]]) => {
     let color = COLOR_CIFRAS[actual] || '#2d40c7';
@@ -385,6 +387,7 @@ function pintarValores() {
     if (dato === 'flujo' && alarma) color = '#c23a72';
     return `<text data-dato="${dato}" x="${x}" y="${y}" fill="${color}">${textos[dato]}</text>`;
   }).join('');
+  globalThis.caso?.pintar();
 }
 
 // El flujo y las presiones siguen a las revoluciones con algo de retraso.
@@ -406,6 +409,10 @@ function acercar() {
 function girar(cambio) {
   if (!ESTADOS[actual].reloj) {
     estado.textContent = 'La rueda actúa cuando el sistema ha terminado de arrancar.';
+    return;
+  }
+  if (globalThis.caso) {
+    globalThis.caso.girar(cambio);
     return;
   }
   const nuevas = Math.min(RPM_MAX, Math.max(0, rpm + cambio));
@@ -465,6 +472,10 @@ function ir(nombre) {
 
 function calibrarFlujo() {
   ir('flujo');
+  if (globalThis.caso) {
+    globalThis.caso.calibrar();
+    return;
+  }
   if (rpm > 0) {
     estado.textContent = 'El flujo no se calibra con la bomba en marcha: primero pon las revoluciones a cero.';
     return;
@@ -486,6 +497,7 @@ function cambiarOverride(activo) {
 function pulsar(id, nombre = NOMBRES[id]) {
   const armado = esperandoS;
   esperandoS = false;
+  if (globalThis.caso?.pulsar(id)) return;
   if (id === 's' && armado) {
     cambiarOverride(true);
     return;

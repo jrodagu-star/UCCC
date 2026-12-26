@@ -34,3 +34,7 @@ Pendiente de imágenes: el apagado, cómo queda marcada y confirmada cada terapi
 
 1. Guarda la foto de la pantalla, enderezada a 744 × 558, en `assets/`.
 2. Añade su estado en `ESTADOS`, dentro de `app.js`.
+
+## Dentro del programa de casos
+
+`simuladores/ecmo-cardiohelp-hls/` incrusta esta consola con `?caso`. En ese modo arranca en la pantalla principal y `caso.js` muestra las lecturas que envía el programa.
