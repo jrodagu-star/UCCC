@@ -18,7 +18,7 @@ npx --yes serve simuladores
 ## Contenido
 
 - Circuito HLS con puntos interactivos
-- Consola Cardiohelp fotográfica: pantalla principal, presiones, eslabones, menú de terapias, batería, alarmas, calibraciones, global override y rueda
+- Consola Cardiohelp fotográfica: pantalla principal, presiones, eslabones, menú de terapias, batería, alarmas, calibraciones, global override, bloqueo y rueda
 - Flujo, rpm, presiones y SvO₂ en pantalla según el caso clínico
 - Bajo la consola: alarma del caso, Pven, Pint, Part, ΔP, SvO₂, Hb, Hct y temperaturas
 - La pantalla de sangre y las alarmas del equipo que faltan se añadirán cuando haya fotos
