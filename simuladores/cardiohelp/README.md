@@ -1,0 +1,23 @@
+# Simulador Cardiohelp (Getinge)
+
+Simulador construido a partir de fotos reales de la consola, pantalla a pantalla. Sustituirá al de `simuladores/ecmo-cardiohelp-hls/`. No forma parte de la aplicación de la UCCC: se publica en https://jrodagu-star.github.io/UCCC/simuladores/cardiohelp/, sin enlace desde su menú.
+
+Para abrirlo, haz doble clic en `index.html`.
+
+## Secuencia disponible
+
+1. Apagado, conectado a la red.
+2. Pulsación corta del botón de encendido: se ilumina su piloto y aparece el bootloader (`Validating Firmware`).
+3. Pantalla de carga con barra de 20 segmentos.
+4. Pantalla principal con la alarma `Arterial bubble detected`. El reloj marca la hora del ordenador y cada zona táctil dice su nombre al pulsarla.
+5. El icono de la cuadrícula, bajo la casa, abre el menú de terapias. La X lo cierra.
+6. thApp, dentro del menú, abre la selección de terapia: v-a ECLS, v-v ECLS, VAD, MECC y PALP. La X y el ✓ vuelven a la pantalla principal.
+
+Los 3 s del bootloader y los 6 s de la barra son provisionales.
+
+Pendiente de imágenes: el apagado, cómo queda marcada y confirmada cada terapia, el resto de opciones del menú, el resto de zonas táctiles, los botones S, 0 l/min y bloqueo, y la rueda.
+
+## Añadir una pantalla
+
+1. Guarda la foto de la pantalla, enderezada a 744 × 558, en `assets/`.
+2. Añade su estado en `ESTADOS`, dentro de `app.js`.
