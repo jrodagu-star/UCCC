@@ -4,7 +4,7 @@
   if (!parametros.has('caso') || window.parent === window) return;
 
   // Color del fondo que tapa los guiones o la cifra fija de la foto en cada vista.
-  const FONDO = { principal: '#a6c3f6', presiones: '#cbe8f7', menu: '#c4e3f8' };
+  const FONDO = { principal: '#a6c3f6', presiones: '#cbe8f7', menu: '#c4e3f8', tubo: '#c6e2f4', ambulancia: '#c6e2f4' };
   let datos = null;
   let ultimaVista = '';
 
@@ -13,7 +13,7 @@
   const cifra = (dato, x, y, texto, extra = '') => `<text data-dato="${dato}" x="${x}" y="${y}" fill="#2d40c7" ${extra}>${texto}</text>`;
 
   function informar() {
-    const situacion = { pantalla: actual, vista, override, bloqueado, modo, sonidoLuz, sonidoLuzPrevio, grabacion, historial, alarmasActivas };
+    const situacion = { pantalla: actual, vista, override, bloqueado, modo, sonidoLuz, sonidoLuzPrevio, grabacion, historial, alarmasActivas, cronos, cuentaAtras };
     const texto = JSON.stringify(situacion);
     if (texto === ultimaVista) return;
     ultimaVista = texto;
@@ -35,7 +35,16 @@
       const conPantalla = Boolean(ESTADOS[actual].reloj);
       $('parcheSinAlarma').hidden = !(conPantalla && !datos.burbuja && $('alarmaBarra').hidden);
       let extra = '';
-      if (FONDO[actual]) extra += celda(660, 620, 166, 48, FONDO[actual]) + cifra('svo2', 818, 668, Math.round(datos.svo2));
+      if (actual === 'tubo') {
+        const tapa = (x, y, ancho) => celda(x, y, ancho, 58, FONDO.tubo);
+        extra += tapa(270, 314, 150) + cifra('tven', 413, 364, datos.tven.toFixed(1))
+          + celda(610, 288, 214, 86, FONDO.tubo) + cifra('tart', 818, 368, datos.tart.toFixed(1))
+          + tapa(270, 466, 150) + cifra('hb', 413, 517, datos.hb.toFixed(1))
+          + tapa(270, 618, 150) + cifra('hct', 413, 668, Math.round(datos.hct))
+          + tapa(606, 604, 218) + cifra('svo2', 818, 660, Math.round(datos.svo2));
+      } else if (actual === 'ambulancia') {
+        extra += celda(560, 596, 264, 56, FONDO.ambulancia) + cifra('svo2', 818, 668, Math.round(datos.svo2), 'font-size="150"');
+      } else if (FONDO[actual]) extra += celda(660, 620, 166, 48, FONDO[actual]) + cifra('svo2', 818, 668, Math.round(datos.svo2));
       if (actual === 'presiones') extra += celda(590, 432, 236, 102, FONDO.presiones) + cifra('tart', 818, 520, datos.tart.toFixed(1));
       if (actual === 'bateria' && datos.bateria) {
         // Baterías a medio gastar: se vacía la parte alta de cada una y se reescriben las cifras.
@@ -80,10 +89,12 @@
     vista = previa.vista;
     historial = previa.historial;
     alarmasActivas = previa.alarmasActivas;
+    cronos = previa.cronos;
+    cuentaAtras = previa.cuentaAtras;
     ir(['bootloader', 'carga'].includes(previa.pantalla) ? 'principal' : previa.pantalla);
     sonidoLuzPrevio = previa.sonidoLuzPrevio;
     grabacion = previa.grabacion;
-    pintarValores();
+    vigilarCronos();
   });
 
   document.documentElement.classList.add('caso');

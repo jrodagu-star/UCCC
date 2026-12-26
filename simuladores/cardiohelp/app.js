@@ -30,14 +30,14 @@ const ESTADOS = {
     fondoOscuro: true,
     texto: 'Pantalla principal. Alarma activa: Arterial bubble detected.',
     reloj: true,
-    botones: { cuadricula: 'menu', alimentacion: 'bateria', 'pestana-lista': 'presiones', 'pestana-eslabones': 'eslabones', flujo: 'flujo' }
+    botones: { cuadricula: 'menu', alimentacion: 'bateria', 'pestana-lista': 'presiones', 'pestana-tubo': 'tubo', 'pestana-ambulancia': 'ambulancia', 'pestana-eslabones': 'eslabones', 'pestana-cronometro': 'cronometro', flujo: 'flujo' }
   },
   presiones: {
     encendido: true,
     pantalla: 'assets/pantalla-presiones.jpg',
     texto: 'Vista de presiones. La pestaña de la casa vuelve a la pantalla principal.',
     reloj: true,
-    botones: { cuadricula: 'menu', alimentacion: 'bateria', inicio: 'principal', 'pestana-inicio': 'principal', 'pestana-eslabones': 'eslabones', flujo: 'flujo', svo2: 'svo2', pven: 'pven', part: 'part', pint: 'pint' }
+    botones: { cuadricula: 'menu', alimentacion: 'bateria', inicio: 'principal', 'pestana-inicio': 'principal', 'pestana-tubo': 'tubo', 'pestana-ambulancia': 'ambulancia', 'pestana-eslabones': 'eslabones', 'pestana-cronometro': 'cronometro', flujo: 'flujo', svo2: 'svo2', pven: 'pven', part: 'part', pint: 'pint' }
   },
   eslabones: {
     encendido: true,
@@ -45,7 +45,39 @@ const ESTADOS = {
     limpia: true,
     texto: 'Vista de la pestaña de los eslabones, con los sensores de burbujas venoso y arterial.',
     reloj: true,
-    botones: { cuadricula: 'menu', alimentacion: 'bateria', inicio: 'principal', 'pestana-inicio': 'principal', 'pestana-lista': 'presiones', flujo: 'flujo', pven: 'pven', part: 'part', pint: 'pint' }
+    botones: { cuadricula: 'menu', alimentacion: 'bateria', inicio: 'principal', 'pestana-inicio': 'principal', 'pestana-lista': 'presiones', 'pestana-tubo': 'tubo', 'pestana-ambulancia': 'ambulancia', 'pestana-cronometro': 'cronometro', flujo: 'flujo', pven: 'pven', part: 'part', pint: 'pint' }
+  },
+  tubo: {
+    encendido: true,
+    pantalla: 'assets/pantalla-tubo.jpg',
+    limpia: true,
+    texto: 'Vista de la pestaña del tubo: temperaturas venosa y arterial, hemoglobina, hematocrito y SvO₂.',
+    reloj: true,
+    botones: { cuadricula: 'menu', alimentacion: 'bateria', inicio: 'principal', 'pestana-inicio': 'principal', 'pestana-lista': 'presiones', 'pestana-ambulancia': 'ambulancia', 'pestana-eslabones': 'eslabones', 'pestana-cronometro': 'cronometro', flujo: 'flujo', svo2: 'svo2' }
+  },
+  ambulancia: {
+    encendido: true,
+    pantalla: 'assets/pantalla-ambulancia.jpg',
+    limpia: true,
+    texto: 'Vista de la pestaña de la ambulancia, con las lecturas en grande para el traslado.',
+    reloj: true,
+    botones: { cuadricula: 'menu', alimentacion: 'bateria', inicio: 'principal', 'pestana-inicio': 'principal', 'pestana-lista': 'presiones', 'pestana-tubo': 'tubo', 'pestana-eslabones': 'eslabones', 'pestana-cronometro': 'cronometro', flujo: 'flujo', pven: 'pven', svo2: 'svo2' }
+  },
+  cronometro: {
+    encendido: true,
+    pantalla: 'assets/pantalla-cronometro.jpg',
+    limpia: true,
+    texto: 'Cronómetros. Toca un tiempo para empezar o parar y mantenlo pulsado 1 s para ponerlo a cero. El símbolo de la cuenta atrás abre su ajuste.',
+    reloj: true,
+    botones: { cuadricula: 'menu', alimentacion: 'bateria', inicio: 'principal', 'pestana-inicio': 'principal', 'pestana-lista': 'presiones', 'pestana-tubo': 'tubo', 'pestana-ambulancia': 'ambulancia', 'pestana-eslabones': 'eslabones', flujo: 'flujo', 'ajustar-cuenta': 'cuenta-atras' }
+  },
+  'cuenta-atras': {
+    encendido: true,
+    pantalla: 'assets/pantalla-cuenta-atras.jpg',
+    limpia: true,
+    texto: 'Ajuste de la cuenta atrás: toca las horas, los minutos o los segundos y cámbialos con + y −. ✓ guarda y ✗ descarta.',
+    reloj: true,
+    botones: { inicio: 'principal', cuadricula: 'menu', alimentacion: 'bateria', cancelar: 'cronometro', aceptar: 'cronometro' }
   },
   flujo: {
     encendido: true,
@@ -358,6 +390,7 @@ const ZONAS_BLOQUEO = [
 ];
 const MS_DESBLOQUEO = 1000;
 const MS_APAGADO = 3000;
+const MS_PUESTA_A_CERO = 1000;
 
 // Presiones: 3 / -10 / -11 antes de arrancar la bomba; 77 / 81 / 80 con ella parada después, y -25 / 208 / 225 a 3000 rpm.
 const ANTES_DE_GIRAR = { flujo: 0.05, pven: 3, part: -10, pint: -11 };
@@ -376,12 +409,17 @@ const ALARMA_BURBUJA = 'Arterial bubble detected';
 const ALARMA_FLUJO = 'LPM below limit';
 const FILAS_HISTORIAL = 6;
 const ALARMA_BATERIA = 'Switched to battery supply';
+const ALARMA_CUENTA = 'Countdown time elapsed';
+const CAMPOS_CUENTA = { h: { x: 60, max: 23 }, min: { x: 220, max: 59 }, s: { x: 380, max: 59 } };
+const CAJAS_CRONO = [[103, 348], [511, 348], [103, 573], [511, 573]];
 const FOTO_BATERIA_SIN_RED = 'assets/pantalla-bateria-red-fuera.jpg';
 
 // Recuadro del valor que controla la rueda [x, y, ancho, alto] y sus colores [recuadro, fondo] en cada foto.
 // El de LPM es el mismo recuadro desplazado a la celda del flujo.
 const CAJA_PRINCIPAL = [440, 192, 384, 79];
 const CAJA_VISTA = [576, 141, 248, 77];
+const CAJA_AMBULANCIA = [437, 251, 386, 118];
+const CAJA_POR_PANTALLA = { principal: CAJA_PRINCIPAL, menu: CAJA_PRINCIPAL, ambulancia: CAJA_AMBULANCIA };
 const DESPLAZAMIENTO_LPM = -405;
 const COLOR_CAJA = {
   principal: ['#6f6bbd', '#bfd5f7'],
@@ -393,6 +431,10 @@ const COLOR_CAJA = {
   grabacion: ['#3a3f9a', '#b9d3ea'],
   'aviso-grabacion': ['#3a3f9a', '#b9d3ea'],
   historial: ['#3b3f9a', '#bbd6ec'],
+  tubo: ['#3a3f94', '#c6e2f4'],
+  cronometro: ['#3d4296', '#c2def2'],
+  'cuenta-atras': ['#3c4099', '#c4def3'],
+  ambulancia: ['#3e4395', '#c6e2f4'],
   resto: ['#7175d6', '#d0e9f8']
 };
 
@@ -402,8 +444,10 @@ const CELDAS = {
   presiones: { flujo: [413, 215], rpm: [818, 215], pven: [413, 369], part: [818, 369], pint: [413, 520], dp: [413, 668] },
   eslabones: { flujo: [413, 215], rpm: [818, 215], pven: [413, 369], part: [818, 369], pint: [413, 520] },
   menu: { flujo: [413, 267], pven: [413, 470], dp: [413, 668] },
+  ambulancia: { flujo: [414, 362], rpm: [818, 362], pven: [413, 668] },
   emergente: { flujo: [413, 215], rpm: [818, 215] }
 };
+const TAMANO_CIFRAS = { ambulancia: 150 };
 const COLOR_CIFRAS = { principal: '#2841a7', menu: '#2841a7' };
 
 const $ = (id) => document.getElementById(id);
@@ -430,6 +474,11 @@ let grabacion = { ...GRABACION_DE_FABRICA };
 let historial = []; // alarmas saltadas, la más reciente primero
 let alarmasActivas = [];
 let desenchufada = false;
+const cronoACero = () => ({ acumulado: 0, desde: null }); // en ms; `desde` solo mientras corre.
+let cronos = [cronoACero(), cronoACero(), cronoACero()];
+let cuentaAtras = { inicio: 0, vencida: false, ...cronoACero() }; // `inicio` en segundos.
+let edicionCuenta = null;
+let vigilancia = null;
 let inercia = null;
 let mostrada = null;
 
@@ -441,6 +490,48 @@ function detener() {
 
 // En los casos clínicos la red la marca el caso.
 const enBateria = () => (globalThis.caso ? globalThis.caso.enBateria() : desenchufada);
+
+const transcurrido = (c) => c.acumulado + (c.desde === null ? 0 : Date.now() - c.desde);
+const restante = () => Math.max(0, Math.ceil(cuentaAtras.inicio - transcurrido(cuentaAtras) / 1000));
+const dosCifras = (n) => String(n).padStart(2, '0');
+const partesDe = (segundos) => ({ h: Math.floor(segundos / 3600), min: Math.floor(segundos / 60) % 60, s: segundos % 60 });
+const comoHora = (segundos) => Object.values(partesDe(segundos)).map(dosCifras).join(':');
+
+function alternarCrono(c) {
+  if (c.desde === null) c.desde = Date.now();
+  else Object.assign(c, { acumulado: transcurrido(c), desde: null });
+}
+
+// Los cronómetros siguen contando aunque se cambie de pantalla.
+function vigilarCronos() {
+  clearTimeout(vigilancia);
+  if (cuentaAtras.desde !== null && restante() === 0) {
+    Object.assign(cuentaAtras, { acumulado: cuentaAtras.inicio * 1000, desde: null, vencida: true });
+    estado.textContent = 'Cuenta atrás terminada. Para quitar la alarma, toca su símbolo y confirma con ✓.';
+  }
+  pintarValores();
+  if ([...cronos, cuentaAtras].some((c) => c.desde !== null)) vigilancia = setTimeout(vigilarCronos, 200);
+}
+
+function pintarCronos() {
+  const tiempos = cronos.map((c) => {
+    const segundos = Math.floor(transcurrido(c) / 1000);
+    return `${dosCifras(Math.floor(segundos / 86400))} - ${comoHora(segundos % 86400)}`;
+  });
+  const simbolo = cuentaAtras.vencida ? '<rect x="448" y="475" width="128" height="83" rx="40" fill="#ffe34d" style="mix-blend-mode:multiply"/>' : '';
+  return simbolo + [...tiempos, comoHora(restante())].map((texto, i) => {
+    const [x, y] = CAJAS_CRONO[i];
+    return `<text x="${x + 149}" y="${y + 50}" font-size="34" text-anchor="middle" fill="#5d668f">${texto}</text>`;
+  }).join('');
+}
+
+function pintarAjusteCuenta() {
+  return Object.entries(CAMPOS_CUENTA).map(([campo, { x }]) => {
+    const marcado = edicionCuenta.campo === campo;
+    return `<rect x="${x}" y="372" width="112" height="64" fill="${marcado ? '#444998' : 'none'}" stroke="#444998" stroke-width="3"/>`
+      + `<text x="${x + 56}" y="418" font-size="40" text-anchor="middle" fill="${marcado ? '#eef6ff' : '#444998'}">${dosCifras(edicionCuenta[campo])}</text>`;
+  }).join('');
+}
 
 function marcarHora() {
   $('reloj').textContent = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
@@ -458,7 +549,15 @@ function pintarZonas(nombre) {
       width: `${ancho / 10.24}%`,
       height: `${alto / 7.68}%`
     });
-    zona.addEventListener('click', () => pulsar(id, etiqueta));
+    const crono = id === 'cuenta' ? cuentaAtras : cronos[Number(id.split('crono-')[1]) - 1];
+    if (crono) {
+      zona.classList.add('mantener');
+      conPulsacionLarga(zona, { ms: MS_PUESTA_A_CERO, activa: () => true, accion: () => {
+        Object.assign(crono, cronoACero());
+        estado.textContent = `${etiqueta}: ${id === 'cuenta' ? 'vuelve al tiempo de partida' : 'a cero'}.`;
+        vigilarCronos();
+      } }, () => pulsar(id, etiqueta));
+    } else zona.addEventListener('click', () => pulsar(id, etiqueta));
     return zona;
   }));
 }
@@ -473,6 +572,48 @@ ZONAS.eslabones = [
   ['burbujas-art', 'Sensor de burbujas arterial', 428, 530, 402, 150]
 ];
 
+const comunes = ZONAS.principal.filter(([id]) => !['flujo', 'rpm', 'pven', 'part', 'dp', 'svo2'].includes(id));
+ZONAS.ambulancia = [
+  ...comunes,
+  ['flujo', 'Flujo (lpm)', 16, 76, 410, 300],
+  ['rpm', 'Revoluciones (rpm)', 430, 76, 402, 300],
+  ['pven', 'Pven', 16, 380, 410, 300],
+  ['svo2', 'SvO₂', 430, 380, 402, 300]
+];
+ZONAS.tubo = [
+  ...comunes,
+  ['flujo', 'Flujo (lpm)', 16, 76, 410, 150],
+  ['rpm', 'Revoluciones (rpm)', 430, 76, 402, 150],
+  ['tven', 'Temperatura venosa', 16, 228, 410, 150],
+  ['tart', 'Temperatura arterial', 430, 228, 402, 150],
+  ['hb', 'Hemoglobina', 16, 380, 410, 150],
+  ['hct', 'Hematocrito', 16, 532, 410, 150],
+  ['svo2', 'SvO₂', 430, 380, 402, 302]
+];
+
+ZONAS.cronometro = [
+  ...comunes,
+  ['flujo', 'Flujo (lpm)', 16, 76, 410, 150],
+  ['rpm', 'Revoluciones (rpm)', 430, 76, 402, 150],
+  ['crono-1', 'Cronómetro 1', 103, 348, 298, 76],
+  ['crono-2', 'Cronómetro 2', 511, 348, 298, 76],
+  ['crono-3', 'Cronómetro 3', 103, 573, 298, 76],
+  ['ajustar-cuenta', 'Ajuste de la cuenta atrás', 446, 472, 132, 89],
+  ['cuenta', 'Cuenta atrás', 511, 573, 298, 76]
+];
+ZONAS['cuenta-atras'] = [
+  ['campo-h', 'Horas', 60, 372, 112, 64],
+  ['campo-min', 'Minutos', 220, 372, 112, 64],
+  ['campo-s', 'Segundos', 380, 372, 112, 64],
+  ['mas', 'Subir (+)', 600, 320, 90, 106],
+  ['menos', 'Bajar (−)', 600, 428, 90, 106],
+  ['cancelar', 'Cancelar (X)', 576, 650, 92, 92],
+  ['aceptar', 'Aceptar (✓)', 710, 650, 92, 92],
+  ['inicio', 'Icono de casa', 856, 74, 154, 112],
+  ['cuadricula', 'Menú de terapias', 856, 190, 154, 112],
+  ['alimentacion', 'Alimentación y batería', 854, 642, 156, 114]
+];
+
 // El override se puede activar desde cualquier pantalla que muestre la columna derecha.
 Object.entries(ESTADOS).forEach(([nombre, e]) => {
   if (e.reloj && !ZONAS[nombre].some(([id]) => id === 'silenciar')) {
@@ -481,7 +622,7 @@ Object.entries(ESTADOS).forEach(([nombre, e]) => {
 });
 
 // Las ventanas emergentes se cierran volviendo a la vista desde la que se abrieron.
-const VISTAS = ['principal', 'presiones', 'eslabones'];
+const VISTAS = ['principal', 'presiones', 'eslabones', 'tubo', 'ambulancia', 'cronometro'];
 let vista = 'principal';
 
 function llenar(segmentos) {
@@ -508,6 +649,7 @@ function pintarValores() {
   const alarma = Boolean(e.reloj) && medidas !== null && Math.round(medidas.flujo * 100) < 0;
   const enVista = VISTAS.includes(actual);
   if (e.reloj) registrarAlarmas(alarma);
+  $('burbujaArterial').hidden = !(actual === 'eslabones' && alarmasActivas.includes(ALARMA_BURBUJA));
 
   const foto = fotoBateria ? FOTO_BATERIA_SIN_RED : e.pantalla && (escribir && !e.limpia ? e.pantalla.replace('.jpg', '-vivo.jpg') : e.pantalla);
   if (foto && foto !== mostrada) imagenPantalla.src = mostrada = foto;
@@ -533,7 +675,11 @@ function pintarValores() {
   if (!parche.hidden) parche.src = `assets/override-${override ? 'si' : 'no'}${override && e.fondoOscuro ? '-oscuro' : ''}.png`;
   $('pilotoRed').hidden = !sinRed;
   $('iconoMenuBateria').hidden = $('botonBateria').hidden = !(e.reloj && sinRed);
-  $('avisoBateria').toggleAttribute('hidden', !(e.reloj && sinRed && !alarma));
+  // La cuenta atrás es de prioridad baja: solo llega a la barra si no hay otra alarma.
+  const avisoCuenta = cuentaAtras.vencida && !sinRed && !alarmasActivas.includes(ALARMA_BURBUJA);
+  $('avisoBarra').toggleAttribute('hidden', !(e.reloj && !alarma && (sinRed || avisoCuenta)));
+  $('textoAviso').textContent = sinRed ? ALARMA_BATERIA : ALARMA_CUENTA;
+  $('textoAviso').setAttribute('textLength', sinRed ? 424 : 390);
   $('red').textContent = desenchufada ? 'Conectar a la red' : 'Desconectar de la red';
 
   if (!escribir) {
@@ -552,11 +698,13 @@ function pintarValores() {
     pint: entero(datos.pint),
     dp: entero(datos.dp ?? Math.round(datos.pint) - Math.round(datos.part))
   };
-  $('valores').innerHTML = niveles + (enGrabacion ? listaIntervalos() : '') + (actual === 'historial' ? filasHistorial(alarma) : '') + (modo === 'lpm' ? recuadroLpm() : '') + Object.entries(CELDAS[actual] || CELDAS.emergente).map(([dato, [x, y]]) => {
+  $('valores').innerHTML = niveles + (enGrabacion ? listaIntervalos() : '') + (actual === 'historial' ? filasHistorial(alarma) : '')
+    + (actual === 'cronometro' ? pintarCronos() : '') + (actual === 'cuenta-atras' ? pintarAjusteCuenta() : '') + (modo === 'lpm' ? recuadroLpm() : '') + Object.entries(CELDAS[actual] || CELDAS.emergente).map(([dato, [x, y]]) => {
     let color = COLOR_CIFRAS[actual] || '#2d40c7';
     if (dato === (modo === 'lpm' ? 'flujo' : 'rpm')) color = '#eef6ff';
     if (dato === 'flujo' && alarma) color = modo === 'lpm' ? '#ffc4dc' : '#c23a72';
-    return `<text data-dato="${dato}" x="${x}" y="${y}" fill="${color}">${textos[dato]}</text>`;
+    const tamano = TAMANO_CIFRAS[actual] ? ` font-size="${TAMANO_CIFRAS[actual]}"` : '';
+    return `<text data-dato="${dato}" x="${x}" y="${y}" fill="${color}"${tamano}>${textos[dato]}</text>`;
   }).join('');
   globalThis.caso?.pintar();
 }
@@ -567,6 +715,7 @@ function registrarAlarmas(flujoBajo) {
   if (!globalThis.caso || globalThis.caso.burbuja()) activas.push(ALARMA_BURBUJA);
   if (flujoBajo) activas.push(ALARMA_FLUJO);
   if (enBateria()) activas.push(ALARMA_BATERIA);
+  if (cuentaAtras.vencida) activas.push(ALARMA_CUENTA);
   const ahora = new Date();
   for (const texto of activas.filter((a) => !alarmasActivas.includes(a))) {
     const fecha = ahora.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit' });
@@ -578,7 +727,7 @@ function registrarAlarmas(flujoBajo) {
 
 // Se resalta la entrada de la alarma que muestra la barra superior.
 function filasHistorial(flujoBajo) {
-  const enBarra = [flujoBajo && ALARMA_FLUJO, ALARMA_BATERIA, ALARMA_BURBUJA].find((a) => alarmasActivas.includes(a));
+  const enBarra = [flujoBajo && ALARMA_FLUJO, ALARMA_BATERIA, ALARMA_BURBUJA, ALARMA_CUENTA].find((a) => alarmasActivas.includes(a));
   const resaltada = historial.findIndex((a) => a.texto === enBarra);
   return historial.map(({ fecha, hora, texto }, i) => {
     const y = 341 + i * 47.4;
@@ -607,7 +756,7 @@ function marcarIntervalo(indice) {
 
 // En modo LPM el recuadro pasa de las revoluciones al flujo.
 function recuadroLpm() {
-  const [x, y, ancho, alto] = ['principal', 'menu'].includes(actual) ? CAJA_PRINCIPAL : CAJA_VISTA;
+  const [x, y, ancho, alto] = CAJA_POR_PANTALLA[actual] || CAJA_VISTA;
   const clave = actual === 'bateria' && enBateria() ? 'historial' : actual;
   const [color, fondo] = COLOR_CAJA[clave] || COLOR_CAJA.resto;
   const rect = (rx, ry, rw, rh, relleno) => `<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="${relleno}"/>`;
@@ -704,6 +853,7 @@ function ir(nombre) {
   if (nombre === 'bomba') eleccion = modo;
   if (nombre === 'brillo') sonidoLuzPrevio = { ...sonidoLuz };
   if (reabrir) marcarIntervalo(grabacion.intervalo);
+  if (nombre === 'cuenta-atras') edicionCuenta = { ...partesDe(cuentaAtras.inicio), campo: 'min' };
   const e = ESTADOS[nombre];
 
   $('pilotoEncendido').hidden = !e.encendido;
@@ -714,6 +864,9 @@ function ir(nombre) {
     bloqueado = false;
     grabacion.activa = false;
     alarmasActivas = [];
+    clearTimeout(vigilancia);
+    cronos = [cronoACero(), cronoACero(), cronoACero()];
+    cuentaAtras = { inicio: 0, vencida: false, ...cronoACero() };
   }
   estado.textContent = nombre === 'bateria' && enBateria() ? 'Funcionando con batería. El ✓ cierra esta ventana.' : e.texto;
 
@@ -825,6 +978,44 @@ function pulsar(id, nombre = NOMBRES[id]) {
     }
     if (id === 'cancelar') sonidoLuz = { ...sonidoLuzPrevio };
   }
+  if (id.startsWith('crono-')) {
+    const crono = cronos[Number(id.slice(6)) - 1];
+    alternarCrono(crono);
+    estado.textContent = `${nombre} ${crono.desde === null ? 'parado' : 'en marcha'}.`;
+    vigilarCronos();
+    return;
+  }
+  if (id === 'cuenta') {
+    if (cuentaAtras.vencida) estado.textContent = 'Para quitar la alarma, toca el símbolo de la cuenta atrás y confirma con ✓.';
+    else if (!cuentaAtras.inicio) estado.textContent = 'Primero pon el tiempo de partida: toca el símbolo de la cuenta atrás.';
+    else {
+      alternarCrono(cuentaAtras);
+      estado.textContent = `Cuenta atrás ${cuentaAtras.desde === null ? 'parada' : 'en marcha'}.`;
+      vigilarCronos();
+    }
+    return;
+  }
+  if (actual === 'cuenta-atras') {
+    if (id.startsWith('campo-')) {
+      edicionCuenta.campo = id.slice(6);
+      pintarValores();
+      return;
+    }
+    if (id === 'mas' || id === 'menos') {
+      const { campo } = edicionCuenta;
+      const vueltas = CAMPOS_CUENTA[campo].max + 1;
+      edicionCuenta[campo] = (edicionCuenta[campo] + (id === 'mas' ? 1 : -1) + vueltas) % vueltas;
+      pintarValores();
+      return;
+    }
+    if (id === 'aceptar') {
+      const inicio = edicionCuenta.h * 3600 + edicionCuenta.min * 60 + edicionCuenta.s;
+      // Confirmar sin cambiar nada no interrumpe una cuenta en marcha.
+      if (inicio !== cuentaAtras.inicio || cuentaAtras.vencida) cuentaAtras = { inicio, vencida: false, ...cronoACero() };
+      ir('cronometro');
+      return;
+    }
+  }
   if (actual === 'grabacion') {
     if (id === 'intervalo-anterior' || id === 'intervalo-siguiente') {
       marcarIntervalo(grabacion.marcado + (id === 'intervalo-anterior' ? -1 : 1));
@@ -892,13 +1083,8 @@ const PULSACION_LARGA = {
   encendido: { ms: MS_APAGADO, activa: () => ESTADOS[actual].encendido && !bloqueado, accion: () => ir('apagado') }
 };
 
-document.querySelectorAll('[data-boton]').forEach((b) => {
-  const id = b.dataset.boton;
-  const larga = PULSACION_LARGA[id];
-  if (!larga) {
-    b.addEventListener('click', () => pulsar(id));
-    return;
-  }
+// Toque corto o pulsación mantenida sobre el mismo botón.
+function conPulsacionLarga(b, larga, corta) {
   let pulsacion = null;
   let ignorarClic = false;
   const empezar = () => {
@@ -918,12 +1104,24 @@ document.querySelectorAll('[data-boton]').forEach((b) => {
     if (evento.repeat || larga.activa()) evento.preventDefault();
     if (!evento.repeat) empezar();
   });
-  b.addEventListener('keyup', soltar);
+  b.addEventListener('keyup', (evento) => {
+    const enEspera = pulsacion !== null && !ignorarClic && larga.activa() && ['Enter', ' '].includes(evento.key);
+    soltar();
+    if (!enEspera) return;
+    evento.preventDefault();
+    corta();
+  });
   b.addEventListener('contextmenu', (evento) => evento.preventDefault());
   b.addEventListener('click', () => {
-    if (!ignorarClic) pulsar(id);
+    if (!ignorarClic) corta();
     ignorarClic = false;
   });
+}
+
+document.querySelectorAll('[data-boton]').forEach((b) => {
+  const id = b.dataset.boton;
+  if (PULSACION_LARGA[id]) conPulsacionLarga(b, PULSACION_LARGA[id], () => pulsar(id));
+  else b.addEventListener('click', () => pulsar(id));
 });
 $('reiniciar').addEventListener('click', () => {
   desenchufada = false;
@@ -988,7 +1186,7 @@ rueda.addEventListener('keydown', (evento) => {
 
 // Precarga para que no haya parpadeo al cambiar de pantalla.
 ['no', 'si', 'si-oscuro'].forEach((n) => { new Image().src = `assets/override-${n}.png`; });
-['ventana-bloqueo', 'bomba-lpm', 'grabacion-aviso', 'grabacion-en-curso', 'pantalla-bateria-red-fuera', 'menu-bateria', 'boton-bateria'].forEach((n) => { new Image().src = `assets/${n}.jpg`; });
+['ventana-bloqueo', 'bomba-lpm', 'grabacion-aviso', 'grabacion-en-curso', 'pantalla-bateria-red-fuera', 'menu-bateria', 'boton-bateria', 'burbuja-arterial'].forEach((n) => { new Image().src = `assets/${n}.jpg`; });
 Object.values(ESTADOS).forEach((e) => {
   if (e.pantalla) new Image().src = e.pantalla;
   if (e.pantalla && e.reloj && !e.limpia) new Image().src = e.pantalla.replace('.jpg', '-vivo.jpg');

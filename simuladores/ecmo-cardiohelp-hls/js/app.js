@@ -56,7 +56,7 @@ const enviado = new WeakMap();
 function enviarConsola(marco, m, restaurar) {
   const datos = {
     flujo: Math.round(m.flow * 100) / 100, rpm: Math.round(m.rpm), pven: m.pven, part: m.part, pint: m.pint, dp: m.dp,
-    svo2: m.svo2, tart: m.tart, burbuja: m.bubble, bateria: m.battery,
+    svo2: m.svo2, tart: m.tart, tven: m.tven, hb: m.hb, hct: m.hct, burbuja: m.bubble, bateria: m.battery,
   };
   const texto = JSON.stringify(datos);
   if (!restaurar && enviado.get(marco) === texto) return;
