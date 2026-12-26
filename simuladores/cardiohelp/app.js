@@ -35,7 +35,14 @@ const ESTADOS = {
     pantalla: 'assets/pantalla-menu-terapias.jpg',
     texto: 'Menú de terapias. La X lo cierra.',
     reloj: true,
-    botones: { cerrar: 'principal' }
+    botones: { cerrar: 'principal', thapp: 'thapps' }
+  },
+  thapps: {
+    encendido: true,
+    pantalla: 'assets/pantalla-thapps.jpg',
+    texto: 'thApps: elige el tipo de terapia.',
+    reloj: true,
+    botones: { cancelar: 'principal', confirmar: 'principal' }
   }
 };
 
@@ -70,6 +77,15 @@ const ZONAS = {
     ['carpeta', 'Icono de carpeta con flecha', 428, 348, 125, 123],
     ['perfiles', 'Icono de pantallas con campana', 569, 348, 124, 123],
     ['cerrar', 'Cerrar (X)', 710, 348, 125, 123]
+  ],
+  thapps: [
+    ['va-ecls', 'v-a ECLS', 60, 322, 156, 180],
+    ['vad', 'VAD', 262, 322, 138, 180],
+    ['mecc', 'MECC', 455, 322, 138, 180],
+    ['vv-ecls', 'v-v ECLS', 60, 552, 156, 180],
+    ['palp', 'PALP', 262, 552, 138, 180],
+    ['cancelar', 'Cancelar (X)', 574, 650, 92, 92],
+    ['confirmar', 'Confirmar (✓)', 706, 650, 92, 92]
   ]
 };
 
