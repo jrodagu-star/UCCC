@@ -118,7 +118,7 @@ const ESTADOS = {
     fotoSinOverride: true,
     texto: 'Menú de terapias. La X lo cierra.',
     reloj: true,
-    botones: { cerrar: 'vista', thapp: 'thapps', rotor: 'bomba', ajustes: 'ajustes' }
+    botones: { cerrar: 'vista', thapp: 'thapps', rotor: 'bomba', ajustes: 'ajustes', carpeta: 'grabacion' }
   },
   ajustes: {
     encendido: true,
@@ -143,6 +143,22 @@ const ESTADOS = {
     texto: 'Ajuste de bomba. Las flechas eligen el modo de control, RPM o LPM; ✓ confirma y ✗ cancela.',
     reloj: true,
     botones: { cancelar: 'vista', aceptar: 'vista' }
+  },
+  grabacion: {
+    encendido: true,
+    pantalla: 'assets/pantalla-grabacion.jpg',
+    limpia: true,
+    texto: 'Grabación de datos. Las flechas eligen el intervalo y el botón superior de la carpeta empieza o detiene la grabación.',
+    reloj: true,
+    botones: { inicio: 'principal', cuadricula: 'menu', alimentacion: 'bateria', cancelar: 'vista', aceptar: 'vista' }
+  },
+  'aviso-grabacion': {
+    encendido: true,
+    pantalla: 'assets/pantalla-grabacion.jpg',
+    limpia: true,
+    texto: 'Se borrarán los datos grabados antes. ✓ empieza la grabación y ✗ cancela.',
+    reloj: true,
+    botones: { cancelar: 'grabacion', aceptar: 'grabacion' }
   },
   thapps: {
     encendido: true,
@@ -245,7 +261,7 @@ const ZONAS = {
     ['ajustes', 'Ajustes (engranaje)', 428, 207, 125, 123],
     ['thapp', 'thApp', 569, 207, 124, 123],
     ['rotor', 'Ajuste de bomba (rotor)', 710, 207, 125, 123],
-    ['carpeta', 'Icono de carpeta con flecha', 428, 348, 125, 123],
+    ['carpeta', 'Grabación de datos (carpeta con flecha)', 428, 348, 125, 123],
     ['perfiles', 'Icono de pantallas con campana', 569, 348, 124, 123],
     ['cerrar', 'Cerrar (X)', 710, 348, 125, 123]
   ],
@@ -276,6 +292,21 @@ const ZONAS = {
     ['continuo', 'Pump mode: Continuous', 490, 372, 296, 76],
     ['cancelar', 'Cancelar (X)', 578, 650, 92, 92],
     ['aceptar', 'Aceptar (✓)', 710, 650, 92, 92]
+  ],
+  grabacion: [
+    ['intervalo-anterior', 'Intervalo anterior (flecha arriba)', 61, 368, 310, 72],
+    ['intervalo-siguiente', 'Intervalo siguiente (flecha abajo)', 61, 637, 310, 72],
+    ['grabar', 'Empezar o detener la grabación', 505, 302, 296, 76],
+    ['exportar', 'Exportar los datos a USB', 505, 458, 296, 76],
+    ['cancelar', 'Cancelar (X)', 578, 650, 92, 92],
+    ['aceptar', 'Aceptar (✓)', 710, 650, 92, 92],
+    ['inicio', 'Icono de casa', 856, 74, 154, 112],
+    ['cuadricula', 'Menú de terapias', 856, 190, 154, 112],
+    ['alimentacion', 'Alimentación y batería', 854, 642, 156, 114]
+  ],
+  'aviso-grabacion': [
+    ['cancelar', 'No (X)', 288, 462, 92, 92],
+    ['aceptar', 'Sí (✓)', 666, 462, 92, 92]
   ],
   thapps: [
     ['va-ecls', 'v-a ECLS', 60, 322, 156, 180],
@@ -323,6 +354,9 @@ const LPM_MAX = 7;
 const BRILLO_MAX = 10;
 const VOLUMEN_MAX = 3;
 const AJUSTES_DE_FABRICA = { brillo: BRILLO_MAX, volumen: 1 };
+const INTERVALOS = ['3 s', '15 s', '30 s', '45 s', '1 min', '2 min', '5 min', '10 min'];
+const FILAS_LISTA = 4;
+const GRABACION_DE_FABRICA = { activa: false, intervalo: 2, marcado: 2, primera: 0 };
 
 // Recuadro del valor que controla la rueda [x, y, ancho, alto] y sus colores [recuadro, fondo] en cada foto.
 // El de LPM es el mismo recuadro desplazado a la celda del flujo.
@@ -336,6 +370,8 @@ const COLOR_CAJA = {
   ajustes: ['#3c3f92', '#badcf2'],
   brillo: ['#3c4099', '#c4def3'],
   bateria: ['#6f6dc1', '#c7def6'],
+  grabacion: ['#3a3f9a', '#b9d3ea'],
+  'aviso-grabacion': ['#3a3f9a', '#b9d3ea'],
   resto: ['#7175d6', '#d0e9f8']
 };
 
@@ -369,6 +405,7 @@ let eleccion = 'rpm'; // modo marcado en el ajuste de bomba, antes de confirmar
 let consigna = 0; // l/min pedidos en modo LPM
 let sonidoLuz = { ...AJUSTES_DE_FABRICA };
 let sonidoLuzPrevio = sonidoLuz; // lo que se recupera al cancelar
+let grabacion = { ...GRABACION_DE_FABRICA };
 let inercia = null;
 let mostrada = null;
 
@@ -455,6 +492,11 @@ function pintarValores() {
   $('ventanaBloqueo').hidden = $('pilotoBloqueo').hidden = !bloqueado;
   $('candadoCerrado').toggleAttribute('hidden', !bloqueado);
   $('candadoCerrado').style.color = alarma ? '#ffd8ea' : '#7f8672';
+  $('iconoGrabacion').toggleAttribute('hidden', !(e.reloj && grabacion.activa));
+  $('iconoGrabacion').style.color = $('candadoCerrado').style.color;
+  const enGrabacion = actual === 'grabacion' || actual === 'aviso-grabacion';
+  $('botonGrabando').hidden = !(enGrabacion && grabacion.activa);
+  $('avisoGrabacion').hidden = actual !== 'aviso-grabacion';
 
   const parche = $('parcheOverride');
   parche.hidden = !(e.reloj && override === Boolean(e.fotoSinOverride));
@@ -476,13 +518,29 @@ function pintarValores() {
     pint: entero(datos.pint),
     dp: entero(datos.dp ?? Math.round(datos.pint) - Math.round(datos.part))
   };
-  $('valores').innerHTML = niveles + (modo === 'lpm' ? recuadroLpm() : '') + Object.entries(CELDAS[actual] || CELDAS.emergente).map(([dato, [x, y]]) => {
+  $('valores').innerHTML = niveles + (enGrabacion ? listaIntervalos() : '') + (modo === 'lpm' ? recuadroLpm() : '') + Object.entries(CELDAS[actual] || CELDAS.emergente).map(([dato, [x, y]]) => {
     let color = COLOR_CIFRAS[actual] || '#2d40c7';
     if (dato === (modo === 'lpm' ? 'flujo' : 'rpm')) color = '#eef6ff';
     if (dato === 'flujo' && alarma) color = modo === 'lpm' ? '#ffc4dc' : '#c23a72';
     return `<text data-dato="${dato}" x="${x}" y="${y}" fill="${color}">${textos[dato]}</text>`;
   }).join('');
   globalThis.caso?.pintar();
+}
+
+// La lista solo se desplaza cuando la selección se sale de las cuatro filas visibles.
+function listaIntervalos() {
+  return INTERVALOS.slice(grabacion.primera, grabacion.primera + FILAS_LISTA).map((texto, i) => {
+    const y = 443 + i * 48.25;
+    const marcado = grabacion.primera + i === grabacion.marcado;
+    return (marcado ? `<rect x="62" y="${y}" width="309" height="48" fill="#444998"/>` : '')
+      + `<text x="64" y="${y + 35}" font-size="31" text-anchor="start" fill="${marcado ? '#eef6ff' : '#7b8ab8'}">${texto}</text>`;
+  }).join('');
+}
+
+function marcarIntervalo(indice) {
+  grabacion.marcado = Math.min(INTERVALOS.length - 1, Math.max(0, indice));
+  grabacion.primera = Math.min(grabacion.marcado, Math.max(grabacion.primera, grabacion.marcado - FILAS_LISTA + 1));
+  pintarValores();
 }
 
 // En modo LPM el recuadro pasa de las revoluciones al flujo.
@@ -576,11 +634,13 @@ function pararBomba() {
 
 function ir(nombre) {
   detener();
+  const reabrir = nombre === 'grabacion' && actual !== 'aviso-grabacion';
   actual = nombre;
   esperandoS = false;
   if (VISTAS.includes(nombre)) vista = nombre;
   if (nombre === 'bomba') eleccion = modo;
   if (nombre === 'brillo') sonidoLuzPrevio = { ...sonidoLuz };
+  if (reabrir) marcarIntervalo(grabacion.intervalo);
   const e = ESTADOS[nombre];
 
   $('pilotoEncendido').hidden = !e.encendido;
@@ -590,6 +650,7 @@ function ir(nombre) {
     override = false;
     bloqueado = false;
     sonidoLuz = { ...AJUSTES_DE_FABRICA };
+    grabacion = { ...GRABACION_DE_FABRICA };
   }
   estado.textContent = e.texto;
 
@@ -700,6 +761,35 @@ function pulsar(id, nombre = NOMBRES[id]) {
       return;
     }
     if (id === 'cancelar') sonidoLuz = { ...sonidoLuzPrevio };
+  }
+  if (actual === 'grabacion') {
+    if (id === 'intervalo-anterior' || id === 'intervalo-siguiente') {
+      marcarIntervalo(grabacion.marcado + (id === 'intervalo-anterior' ? -1 : 1));
+      estado.textContent = `Intervalo marcado: ${INTERVALOS[grabacion.marcado]}.`;
+      return;
+    }
+    if (id === 'grabar') {
+      if (!grabacion.activa) {
+        ir('aviso-grabacion');
+        return;
+      }
+      grabacion.activa = false;
+      pintarValores();
+      estado.textContent = 'Grabación detenida.';
+      return;
+    }
+    if (id === 'exportar') {
+      estado.textContent = 'La exportación a USB aparece desactivada y no se puede pulsar.';
+      return;
+    }
+    if (id === 'aceptar') grabacion.intervalo = grabacion.marcado;
+  }
+  if (actual === 'aviso-grabacion' && id === 'aceptar') {
+    grabacion.intervalo = grabacion.marcado;
+    grabacion.activa = true;
+    ir('grabacion');
+    estado.textContent = `Grabación en curso, un dato cada ${INTERVALOS[grabacion.intervalo]}. El icono de la barra superior lo indica.`;
+    return;
   }
   if (actual === 'bomba') {
     if (id === 'modo-rpm' || id === 'modo-lpm') {
@@ -812,7 +902,7 @@ rueda.addEventListener('keydown', (evento) => {
 
 // Precarga para que no haya parpadeo al cambiar de pantalla.
 ['no', 'si', 'si-oscuro'].forEach((n) => { new Image().src = `assets/override-${n}.png`; });
-['ventana-bloqueo', 'bomba-lpm'].forEach((n) => { new Image().src = `assets/${n}.jpg`; });
+['ventana-bloqueo', 'bomba-lpm', 'grabacion-aviso', 'grabacion-en-curso'].forEach((n) => { new Image().src = `assets/${n}.jpg`; });
 Object.values(ESTADOS).forEach((e) => {
   if (e.pantalla) new Image().src = e.pantalla;
   if (e.pantalla && e.reloj && !e.limpia) new Image().src = e.pantalla.replace('.jpg', '-vivo.jpg');
