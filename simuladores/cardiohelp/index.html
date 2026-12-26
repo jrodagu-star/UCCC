@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador Cardiohelp · Getinge</title>
-<link rel="stylesheet" href="styles.css?v=20261226k">
+<link rel="stylesheet" href="styles.css?v=20261226l">
 </head>
 <body>
 <main>
@@ -20,11 +20,15 @@
       <img class="parche parche-override" id="parcheOverride" src="assets/override-no.png" alt="" draggable="false" hidden>
       <svg class="valores" id="valores" viewBox="0 0 1024 768" preserveAspectRatio="none" aria-hidden="true"></svg>
       <div class="barra" id="barra" hidden><img src="assets/barra-llena.png" alt="" draggable="false"></div>
+      <svg class="valores" id="candadoCerrado" viewBox="0 0 1024 768" preserveAspectRatio="none" aria-hidden="true" hidden><path d="M730 20.3C726 21 724.5 25 724.5 32" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg>
+      <img class="parche parche-bloqueo" id="ventanaBloqueo" src="assets/ventana-bloqueo.jpg" alt="System locked. To unlock press the Unlock button for 1 s, or touch symbols 1, 2 consecutively." draggable="false" hidden>
       <span class="reloj" id="reloj" hidden></span>
       <div id="zonas"></div>
     </div>
 
     <img class="piloto" id="pilotoEncendido" src="assets/piloto-encendido.png" alt="" draggable="false" hidden>
+
+    <span class="piloto-bloqueo" id="pilotoBloqueo" hidden></span>
 
     <button class="boton boton-s" type="button" data-boton="s" aria-label="Botón S"></button>
     <button class="boton boton-cero" type="button" data-boton="cero" aria-label="Botón 0 l/min"></button>
@@ -39,7 +43,7 @@
     <button type="button" id="reiniciar">Reiniciar</button>
   </div>
 </main>
-<script src="app.js?v=20261226k"></script>
-<script src="caso.js?v=20261226k"></script>
+<script src="app.js?v=20261226l"></script>
+<script src="caso.js?v=20261226l"></script>
 </body>
 </html>

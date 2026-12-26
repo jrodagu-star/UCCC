@@ -254,6 +254,13 @@ const ZONAS = {
 
 const NOMBRES = { s: 'S', cero: '0 l/min', bloqueo: 'Bloqueo', encendido: 'Encendido' };
 
+// Con el sistema bloqueado la pantalla solo atiende a los dos símbolos de llave.
+const ZONAS_BLOQUEO = [
+  ['llave-1', 'Símbolo 1 para desbloquear', 122, 540, 98, 100],
+  ['llave-2', 'Símbolo 2 para desbloquear', 812, 540, 98, 100]
+];
+const MS_DESBLOQUEO = 1000;
+
 // Presiones: 3 / -10 / -11 antes de arrancar la bomba; 77 / 81 / 80 con ella parada después, y -25 / 208 / 225 a 3000 rpm.
 const ANTES_DE_GIRAR = { flujo: 0.05, pven: 3, part: -10, pint: -11 };
 const RPM_MAX = 5000;
@@ -282,6 +289,8 @@ let medidas = null; // null hasta girar la rueda o calibrar: se ven las fotos or
 let calibrado = false;
 let override = false;
 let esperandoS = false; // el equipo real pide el triángulo y S a la vez; aquí van seguidos.
+let bloqueado = false;
+let primeraLlave = false;
 let inercia = null;
 let mostrada = null;
 
@@ -296,7 +305,7 @@ function marcarHora() {
 }
 
 function pintarZonas(nombre) {
-  $('zonas').replaceChildren(...(ZONAS[nombre] || []).map(([id, etiqueta, x, y, ancho, alto]) => {
+  $('zonas').replaceChildren(...((bloqueado ? ZONAS_BLOQUEO : ZONAS[nombre]) || []).map(([id, etiqueta, x, y, ancho, alto]) => {
     const zona = document.createElement('button');
     zona.type = 'button';
     zona.className = 'zona';
@@ -362,6 +371,9 @@ function pintarValores() {
   $('alarmaEslabones').hidden = !(alarma && (enVista || actual === 'menu'));
   $('alarmaEslabones').src = `assets/alarma-eslabones${actual === 'eslabones' ? '-activa' : ''}.png`;
   $('reloj').style.color = alarma ? '#fff' : '';
+  $('ventanaBloqueo').hidden = $('pilotoBloqueo').hidden = !bloqueado;
+  $('candadoCerrado').toggleAttribute('hidden', !bloqueado);
+  $('candadoCerrado').style.color = alarma ? '#ffd8ea' : '#7f8672';
 
   const parche = $('parcheOverride');
   parche.hidden = !(e.reloj && override === Boolean(e.fotoSinOverride));
@@ -411,6 +423,10 @@ function girar(cambio) {
     estado.textContent = 'La rueda actúa cuando el sistema ha terminado de arrancar.';
     return;
   }
+  if (bloqueado) {
+    estado.textContent = 'Sistema bloqueado: la rueda no actúa hasta desbloquear.';
+    return;
+  }
   if (globalThis.caso) {
     globalThis.caso.girar(cambio);
     return;
@@ -448,6 +464,7 @@ function ir(nombre) {
   if (nombre === 'apagado') {
     pararBomba();
     override = false;
+    bloqueado = false;
   }
   estado.textContent = e.texto;
 
@@ -494,7 +511,37 @@ function cambiarOverride(activo) {
     : 'Global override desactivado.';
 }
 
+function bloquear(activo) {
+  bloqueado = activo;
+  primeraLlave = false;
+  esperandoS = false;
+  pintarZonas(actual);
+  pintarValores();
+  estado.textContent = activo
+    ? 'Sistema bloqueado. Toca el símbolo 1 y después el 2, o mantén pulsado 1 s el botón del candado.'
+    : 'Sistema desbloqueado.';
+}
+
+function pulsarBloqueado(id) {
+  if (id === 'llave-2' && primeraLlave) {
+    bloquear(false);
+    return;
+  }
+  primeraLlave = id === 'llave-1';
+  estado.textContent = primeraLlave
+    ? 'Ahora toca el símbolo 2.'
+    : 'Sistema bloqueado. Toca el símbolo 1 y después el 2, o mantén pulsado 1 s el botón del candado.';
+}
+
 function pulsar(id, nombre = NOMBRES[id]) {
+  if (bloqueado) {
+    pulsarBloqueado(id);
+    return;
+  }
+  if (id === 'bloqueo' && ESTADOS[actual].reloj) {
+    bloquear(true);
+    return;
+  }
   const armado = esperandoS;
   esperandoS = false;
   if (globalThis.caso?.pulsar(id)) return;
@@ -525,7 +572,35 @@ function pulsar(id, nombre = NOMBRES[id]) {
 }
 
 document.querySelectorAll('[data-boton]').forEach((b) => {
-  b.addEventListener('click', () => pulsar(b.dataset.boton));
+  if (b.dataset.boton !== 'bloqueo') b.addEventListener('click', () => pulsar(b.dataset.boton));
+});
+
+// El botón del candado bloquea con una pulsación y desbloquea manteniéndolo 1 s.
+const botonBloqueo = document.querySelector('[data-boton="bloqueo"]');
+let pulsacion = null;
+let ignorarClic = false;
+function empezarPulsacion() {
+  ignorarClic = false;
+  clearTimeout(pulsacion);
+  if (!bloqueado) return;
+  pulsacion = setTimeout(() => {
+    ignorarClic = true; // el clic que llega al soltar no debe volver a bloquear.
+    bloquear(false);
+  }, MS_DESBLOQUEO);
+}
+const soltar = () => clearTimeout(pulsacion);
+botonBloqueo.addEventListener('pointerdown', empezarPulsacion);
+['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach((tipo) => botonBloqueo.addEventListener(tipo, soltar));
+botonBloqueo.addEventListener('keydown', (evento) => {
+  if (!['Enter', ' '].includes(evento.key)) return;
+  if (evento.repeat || bloqueado) evento.preventDefault();
+  if (!evento.repeat) empezarPulsacion();
+});
+botonBloqueo.addEventListener('keyup', soltar);
+botonBloqueo.addEventListener('contextmenu', (evento) => evento.preventDefault());
+botonBloqueo.addEventListener('click', () => {
+  if (!ignorarClic) pulsar('bloqueo');
+  ignorarClic = false;
 });
 $('reiniciar').addEventListener('click', () => ir('apagado'));
 
@@ -579,6 +654,7 @@ rueda.addEventListener('keydown', (evento) => {
 
 // Precarga para que no haya parpadeo al cambiar de pantalla.
 ['no', 'si', 'si-oscuro'].forEach((n) => { new Image().src = `assets/override-${n}.png`; });
+new Image().src = 'assets/ventana-bloqueo.jpg';
 Object.values(ESTADOS).forEach((e) => {
   if (e.pantalla) new Image().src = e.pantalla;
   if (e.pantalla && e.reloj && !e.limpia) new Image().src = e.pantalla.replace('.jpg', '-vivo.jpg');

@@ -23,12 +23,13 @@ Para abrirlo, haz doble clic en `index.html`.
 14. El botón V̇ (sensor de flujo) abre sus alarmas, con límites 8.0 y 0.0 lpm. El botón 0 con las dos flechas pregunta si el tubo está pinzado antes y después del sensor; con ✓ el flujo queda en 0.00. No calibra con la bomba en marcha.
 15. Global override: se pulsa el triángulo tachado (debajo de la cuadrícula) y después el botón S; en el equipo real van a la vez. El triángulo se pone rojo, la campana queda deshabilitada y las alarmas desactivadas. Pulsar otra vez el triángulo rojo lo desactiva (pendiente de confirmar).
 16. La pestaña de los eslabones muestra los sensores de burbujas venoso y arterial.
+17. El botón del candado bloquea el sistema: aparece `System locked`, se enciende su piloto naranja y el candado de la barra se cierra. Se desbloquea tocando el símbolo 1 y después el 2, o manteniendo pulsado el botón 1 s. Mientras está bloqueado no actúan la pantalla, la rueda ni los demás botones (lo de la rueda y los botones está pendiente de confirmar).
 
 Las presiones y el flujo a 0, 850 y 3000 rpm salen de las capturas; los valores intermedios y por encima de 3000 rpm están interpolados.
 
 Los 3 s del bootloader y los 6 s de la barra son provisionales.
 
-Pendiente de imágenes: el apagado, cómo queda marcada y confirmada cada terapia, el resto de opciones del menú, el resto de zonas táctiles, los botones S, 0 l/min y bloqueo, y los pasos del reseteo de la alarma de burbujas posteriores a calibrar el flujo.
+Pendiente de imágenes: el apagado, cómo queda marcada y confirmada cada terapia, el resto de opciones del menú, el resto de zonas táctiles, el botón 0 l/min, el resto de usos del botón S, y los pasos del reseteo de la alarma de burbujas posteriores a calibrar el flujo.
 
 ## Añadir una pantalla
 
