@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador Cardiohelp · Getinge</title>
-<link rel="stylesheet" href="styles.css?v=20261226g">
+<link rel="stylesheet" href="styles.css?v=20261226h">
 </head>
 <body>
 <main>
@@ -13,6 +13,10 @@
 
     <div class="pantalla" id="pantalla">
       <img id="imagenPantalla" alt="" draggable="false" hidden>
+      <img class="parche parche-barra" id="alarmaBarra" src="assets/alarma-barra.png" alt="" draggable="false" hidden>
+      <img class="parche parche-flujo" id="alarmaFlujo" src="assets/alarma-flujo.png" alt="" draggable="false" hidden>
+      <img class="parche parche-eslabones" id="alarmaEslabones" src="assets/alarma-eslabones.png" alt="" draggable="false" hidden>
+      <svg class="valores" id="valores" viewBox="0 0 1024 768" preserveAspectRatio="none" aria-hidden="true"></svg>
       <div class="barra" id="barra" hidden><img src="assets/barra-llena.png" alt="" draggable="false"></div>
       <span class="reloj" id="reloj" hidden></span>
       <div id="zonas"></div>
@@ -24,7 +28,8 @@
     <button class="boton boton-cero" type="button" data-boton="cero" aria-label="Botón 0 l/min"></button>
     <button class="boton boton-bloqueo" type="button" data-boton="bloqueo" aria-label="Botón de bloqueo"></button>
     <button class="boton boton-encendido" type="button" data-boton="encendido" aria-label="Botón de encendido"></button>
-    <button class="boton rueda" type="button" data-boton="rueda" aria-label="Rueda giratoria"></button>
+    <img class="rueda-giro" id="ruedaGiro" src="assets/rueda.png" alt="" draggable="false">
+    <button class="boton rueda" type="button" id="rueda" aria-label="Rueda giratoria de revoluciones"></button>
   </div>
 
   <div class="pie">
@@ -32,6 +37,6 @@
     <button type="button" id="reiniciar">Reiniciar</button>
   </div>
 </main>
-<script src="app.js?v=20261226g"></script>
+<script src="app.js?v=20261226h"></script>
 </body>
 </html>
