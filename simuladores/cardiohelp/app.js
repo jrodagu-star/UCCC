@@ -35,7 +35,7 @@ const ESTADOS = {
     pantalla: 'assets/pantalla-presiones.jpg',
     texto: 'Vista de presiones. La pestaña de la casa vuelve a la pantalla principal.',
     reloj: true,
-    botones: { cuadricula: 'menu', alimentacion: 'bateria', inicio: 'principal', 'pestana-inicio': 'principal', svo2: 'svo2' }
+    botones: { cuadricula: 'menu', alimentacion: 'bateria', inicio: 'principal', 'pestana-inicio': 'principal', svo2: 'svo2', pven: 'pven' }
   },
   svo2: {
     encendido: true,
@@ -43,6 +43,20 @@ const ESTADOS = {
     texto: 'Alarmas de SvO₂. «Meas. cell detected: 3/8" HLS» es un mensaje informativo normal: la sonda venosa está conectada y ha reconocido la celda de medición de 3/8" del HLS Set. ✓ o ✗ cierran la ventana.',
     reloj: true,
     botones: { cancelar: 'vista', aceptar: 'vista' }
+  },
+  pven: {
+    encendido: true,
+    pantalla: 'assets/pantalla-pven.jpg',
+    texto: 'Alarmas de presión pVen. El botón 0 con las dos flechas calibra el sensor. ✓ o ✗ cierran la ventana.',
+    reloj: true,
+    botones: { calibrar: 'calibracion', cancelar: 'vista', aceptar: 'vista' }
+  },
+  calibracion: {
+    encendido: true,
+    pantalla: 'assets/pantalla-calibracion.jpg',
+    texto: 'Calibración de presión: el aparato pregunta si el sistema está libre de líquidos. ✓ confirma y ✗ cancela.',
+    reloj: true,
+    botones: { cancelar: 'pven', aceptar: 'pven' }
   },
   menu: {
     encendido: true,
@@ -123,6 +137,19 @@ const ZONAS = {
     ['sensor', 'Botón inferior de la columna derecha', 614, 540, 188, 78],
     ['cancelar', 'Cancelar (X)', 574, 650, 92, 92],
     ['aceptar', 'Aceptar (✓)', 708, 650, 92, 92]
+  ],
+  pven: [
+    ['limite-bajo', 'Límite bajo de aviso de pVen', 50, 478, 264, 60],
+    ['limite-intervencion', 'Límite bajo de intervención de pVen', 50, 565, 264, 62],
+    ['mas', 'Subir (+)', 450, 368, 90, 104],
+    ['menos', 'Bajar (−)', 450, 474, 90, 104],
+    ['calibrar', 'Calibrar a cero', 614, 364, 188, 76],
+    ['cancelar', 'Cancelar (X)', 574, 650, 92, 92],
+    ['aceptar', 'Aceptar (✓)', 708, 650, 92, 92]
+  ],
+  calibracion: [
+    ['cancelar', 'No (X)', 197, 464, 92, 92],
+    ['aceptar', 'Sí (✓)', 576, 464, 92, 92]
   ],
   menu: [
     ['ajustes', 'Icono de engranajes', 428, 207, 125, 123],
