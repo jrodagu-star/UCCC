@@ -15,6 +15,7 @@ Para abrirlo, haz doble clic en `index.html`.
 7. El botón de alimentación y batería, abajo a la derecha de la pantalla principal, muestra la carga de las dos baterías. El ✓ vuelve.
 8. La segunda pestaña del borde inferior cambia a la vista de presiones. La casa vuelve a la pantalla principal.
 9. En la vista de presiones, el icono SvO₂ abre sus alarmas. `Meas. cell detected: 3/8" HLS` es un mensaje informativo: la sonda venosa está conectada y reconoce la celda de medición de 3/8" del HLS Set. ✓ o ✗ cierran.
+10. En la vista de presiones, el icono pVen abre sus alarmas. El botón 0 con las dos flechas abre el aviso de calibración (`Is the system free of liquids?`). Al aceptar (✓) se vuelve a las alarmas de pVen, y al aceptar otra vez se vuelve a presiones. El ✗ del aviso también vuelve a las alarmas de pVen.
 
 Los 3 s del bootloader y los 6 s de la barra son provisionales.
 
