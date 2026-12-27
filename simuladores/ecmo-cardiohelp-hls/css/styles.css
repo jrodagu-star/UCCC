@@ -54,6 +54,9 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .recubrimientos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:.8rem}
 .recubrimientos p{margin:0 0 .5rem}
 .recubrimientos p:last-child{margin:0}
+.set-texto{margin:0 0 .6rem}
+.set-texto a,.set-fuente a{color:var(--accent)}
+.set-fuente{color:var(--muted);font-size:.82rem;margin:.4rem 0 0}
 .galeria-nota{color:var(--muted);margin:0 0 .6rem}
 .galeria-hls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:.8rem}
 .galeria-hls figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
