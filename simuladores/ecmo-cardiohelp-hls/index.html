@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador ECMO Cardiohelp · Set HLS</title>
-<link rel="stylesheet" href="css/styles.css?v=20261227f">
+<link rel="stylesheet" href="css/styles.css?v=20261227h">
 </head>
 <body>
 <header class="topbar">
@@ -15,6 +15,8 @@
   <nav class="tabs" role="tablist" aria-label="Secciones">
     <button role="tab" data-tab="inicio" aria-selected="true">Inicio</button>
     <button role="tab" data-tab="circuito">Circuito</button>
+    <button role="tab" data-tab="hls">Circuitos HLS</button>
+    <button role="tab" data-tab="canulas">Cánulas</button>
     <button role="tab" data-tab="consola">Consola</button>
     <button role="tab" data-tab="cebado">Procedimientos</button>
     <button role="tab" data-tab="sim">Simulador</button>
@@ -54,7 +56,7 @@
 </section>
 
 <section class="panel" id="tab-circuito">
-  <div class="section-head"><h2>Set HLS Advanced</h2><p>Toca un punto numerado. El dibujo es un esquema general de ECMO; en el set HLS la bomba, el oxigenador, el intercambiador y los sensores van integrados en un solo módulo.</p></div>
+  <div class="section-head"><h2>Circuito ECMO</h2><p>Toca un punto numerado. El dibujo es un esquema general de ECMO; en el set HLS la bomba, el oxigenador, el intercambiador y los sensores van integrados en un solo módulo.</p></div>
   <div class="circuit-layout">
     <div class="hls"><svg id="hlsSvg" viewBox="0 0 1536 1024" role="img" aria-label="Esquema de un circuito de ECMO: cánulas, transductores de presión, bomba centrífuga, oxigenador, calentador-enfriador y mezclador de gases"></svg></div>
     <aside class="info-card">
@@ -62,6 +64,14 @@
       <ol class="part-list" id="partList"></ol>
     </aside>
   </div>
+</section>
+
+<section class="panel" id="tab-hls">
+  <div class="section-head"><h2>Circuitos HLS</h2><p>Apartado en preparación. Aquí irá el contenido sobre los circuitos HLS.</p></div>
+</section>
+
+<section class="panel" id="tab-canulas">
+  <div class="section-head"><h2>Cánulas</h2><p>Apartado en preparación. Aquí irá el contenido sobre las cánulas.</p></div>
 </section>
 
 <section class="panel" id="tab-consola">
@@ -239,7 +249,7 @@
 <div class="toast" id="toast" role="status"></div>
 <script src="js/data.js?v=20261227g"></script>
 <script src="js/sim.js?v=20261226k"></script>
-<script src="js/app.js?v=20261227g"></script>
+<script src="js/app.js?v=20261227h"></script>
 <script src="js/calentador.js?v=20261227d"></script>
 </body>
 </html>
