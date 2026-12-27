@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador ECMO Cardiohelp · Set HLS</title>
-<link rel="stylesheet" href="css/styles.css?v=20261228c">
+<link rel="stylesheet" href="css/styles.css?v=20261228f">
 </head>
 <body>
 <header class="topbar">
@@ -353,7 +353,103 @@
 </section>
 
 <section class="panel" id="tab-canulas">
-  <div class="section-head"><h2>Cánulas</h2><p>Apartado en preparación. Aquí irá el contenido sobre las cánulas.</p></div>
+  <div class="section-head"><h2>Cánulas</h2><p>Cánulas HLS: medidas, cálculo del calibre por ecografía y elección de la longitud.</p></div>
+  <figure class="foto-hls foto-canulas">
+    <img src="assets/canulas-hls.jpg" width="590" height="510" alt="Cánulas HLS con sus introductores: dos venosas largas con conector azul y dos arteriales con conector rojo">
+    <figcaption>Cánulas HLS venosas (conector azul) y arteriales (conector rojo)</figcaption>
+  </figure>
+  <div class="canulas-tablas">
+    <div>
+  <h3 class="recubrimientos-titulo">Cánulas arteriales HLS</h3>
+    <div class="tabla-hls tabla-arteriales">
+      <table>
+        <thead><tr><th scope="col">Tipo</th><th scope="col">Diámetro externo</th><th scope="col">Longitud de inserción</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">PAS 1315</th><td>13 Fr (4,3 mm)</td><td>15 cm</td></tr>
+          <tr><th scope="row">PAS 1515</th><td>15 Fr (5,0 mm)</td><td>15 cm</td></tr>
+          <tr><th scope="row">PAS 1715</th><td>17 Fr (5,7 mm)</td><td>15 cm</td></tr>
+          <tr><th scope="row">PAS 1915</th><td>19 Fr (6,3 mm)</td><td>15 cm</td></tr>
+          <tr><th scope="row">PAS 2115</th><td>21 Fr (7,0 mm)</td><td>15 cm</td></tr>
+          <tr><th scope="row">PAS 2315</th><td>23 Fr (7,7 mm)</td><td>15 cm</td></tr>
+          <tr><th scope="row">PAL 1523</th><td>15 Fr (5,0 mm)</td><td>23 cm</td></tr>
+          <tr><th scope="row">PAL 1723</th><td>17 Fr (5,7 mm)</td><td>23 cm</td></tr>
+          <tr><th scope="row">PAL 1923</th><td>19 Fr (6,3 mm)</td><td>23 cm</td></tr>
+          <tr><th scope="row">PAL 2123</th><td>21 Fr (7,0 mm)</td><td>23 cm</td></tr>
+          <tr><th scope="row">PAL 2323</th><td>23 Fr (7,7 mm)</td><td>23 cm</td></tr>
+        </tbody>
+      </table>
+    </div>
+    </div>
+    <div>
+  <h3 class="recubrimientos-titulo">Cánulas venosas HLS</h3>
+    <div class="tabla-hls tabla-venosas">
+      <table>
+        <thead><tr><th scope="col">Tipo</th><th scope="col">Diámetro externo</th><th scope="col">Longitud de inserción</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">PVS 1938</th><td>19 Fr (6,3 mm)</td><td>38 cm</td></tr>
+          <tr><th scope="row">PVS 2138</th><td>21 Fr (7,0 mm)</td><td>38 cm</td></tr>
+          <tr><th scope="row">PVS 2338</th><td>23 Fr (7,7 mm)</td><td>38 cm</td></tr>
+          <tr><th scope="row">PVS 2538</th><td>25 Fr (8,3 mm)</td><td>38 cm</td></tr>
+          <tr><th scope="row">PVL 2155</th><td>21 Fr (7,0 mm)</td><td>55 cm</td></tr>
+          <tr><th scope="row">PVL 2355</th><td>23 Fr (7,7 mm)</td><td>55 cm</td></tr>
+          <tr><th scope="row">PVL 2555</th><td>25 Fr (8,3 mm)</td><td>55 cm</td></tr>
+          <tr><th scope="row">PVL 2955</th><td>29 Fr (9,7 mm)</td><td>55 cm</td></tr>
+        </tbody>
+      </table>
+    </div>
+    </div>
+  </div>
+  <p class="set-fuente">Fuente: <a href="https://santair.gr/wp-content/uploads/2021/01/hlscannulae_mcp_br_10018_en_1_screen.pdf" target="_blank" rel="noopener">folleto de las cánulas HLS</a>.</p>
+
+  <h3 class="recubrimientos-titulo">Cálculo del calibre por ecografía</h3>
+  <p class="set-texto">Medimos el diámetro del vaso:</p>
+  <p class="formula">Tamaño de la cánula (French) = 3 × diámetro del vaso (mm)</p>
+  <p class="aviso"><b>Es el calibre máximo, no el que hay que elegir.</b> 3 French equivalen a 1 mm, así que esa cánula ocuparía todo el vaso. Se recomienda escoger unos French menos para insertarla con seguridad; otra referencia habitual es no superar dos tercios del diámetro del vaso.</p>
+  <p class="set-fuente">Fuentes: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12829505/" target="_blank" rel="noopener">revisión de ecografía en ECMO de ELSO</a> y <a href="https://link.springer.com/article/10.1186/s40560-017-0211-6" target="_blank" rel="noopener">Journal of Intensive Care</a>.</p>
+
+  <h3 class="recubrimientos-titulo">Nomenclatura de la configuración</h3>
+  <p class="set-texto">Lo que va antes del guion es el drenaje y lo que va después, el retorno. <b>V-VA</b>: drenaje venoso con retorno venoso y arterial. <b>VV-A</b>: dos drenajes venosos con retorno arterial.</p>
+  <p class="set-fuente">Fuente: <a href="https://link.springer.com/article/10.1186/s13054-019-2334-8" target="_blank" rel="noopener">nomenclatura de ELSO</a>.</p>
+
+  <h3 class="recubrimientos-titulo">Cánula venosa de 38 cm (PVS) o de 55 cm (PVL)</h3>
+  <p class="set-texto">La elección depende principalmente de la función de la cánula (drenaje o retorno), el vaso de acceso, la configuración del ECMO (VV o VA) y la anatomía y estatura del paciente.</p>
+    <div class="tabla-hls tabla-venosas-comparada">
+      <table>
+        <thead><tr><th scope="col">Característica</th><th scope="col">HLS venosa 38 cm (PVS)</th><th scope="col">HLS venosa 55 cm (PVL)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Longitud de inserción</th><td>38 cm</td><td>55 cm</td></tr>
+          <tr><th scope="row">Tramo con orificios</th><td>10 cm (12 a 20 orificios según Fr)</td><td>20 cm (20 a 32 orificios según Fr)</td></tr>
+          <tr><th scope="row">Calibres disponibles</th><td>19, 21, 23, 25 Fr</td><td>21, 23, 25, 29 Fr</td></tr>
+          <tr><th scope="row">Uso habitual</th><td>Retorno femoral (VV), drenaje yugular o pacientes de baja estatura</td><td>Drenaje femoral principal (ECMO VA y VV) hasta la aurícula derecha</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  <div class="recubrimientos factores">
+    <article class="card">
+      <h4>Función en el circuito</h4>
+      <p><b>55 cm (PVL):</b> es el estándar para el drenaje venoso femoral. Permite avanzar la punta desde la vena femoral hasta la unión de la vena cava inferior con la aurícula derecha (o la vena cava superior según protocolo), con un flujo de extracción óptimo y sin colapsos.</p>
+      <p><b>38 cm (PVS):</b> se emplea habitualmente como retorno venoso en ECMO VV femoro-femoral (con la punta en la cava inferior distal, lejos del drenaje para evitar recirculación) o como drenaje cuando el acceso es más proximal (yugular interna) o en pacientes de baja estatura.</p>
+    </article>
+    <article class="card">
+      <h4>Zona perforada</h4>
+      <p><b>55 cm:</b> 20 cm multiperforados en el extremo distal, que drenan a la vez la aurícula derecha y gran parte de la vena cava.</p>
+      <p><b>38 cm:</b> 10 cm perforados, para concentrar el flujo en un tramo del vaso y evitar orificios fuera de él o demasiado cerca de la cánula de extracción.</p>
+    </article>
+    <article class="card">
+      <h4>Tipo de soporte</h4>
+      <p><b>VA femoro-femoral:</b> 55 cm para el drenaje venoso (hasta la aurícula derecha) y una cánula arterial corta (15 o 23 cm) en la arteria femoral.</p>
+      <p><b>VV femoro-yugular:</b> 55 cm femoral para drenar y una más corta en la yugular interna para el retorno (15 o 23 cm, o 38 cm según la profundidad).</p>
+      <p><b>VV femoro-femoral:</b> 55 cm por una femoral (hasta aurícula derecha o cava superior) para drenar y 38 cm por la contralateral (más abajo en la cava inferior) para reinfundir, con al menos 10–15 cm entre puntas para minimizar la recirculación.</p>
+      <p class="aviso">Ojo: la <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8315725/" target="_blank" rel="noopener">guía VV de ELSO</a> describe la configuración bifemoral al revés, drenando en la cava inferior y retornando en la aurícula derecha. Confirma cuál sigue la unidad.</p>
+    </article>
+    <article class="card">
+      <h4>Talla del paciente y calibre</h4>
+      <p>En pacientes muy altos o con obesidad mórbida (más distancia hasta el vaso) puede hacer falta la de 55 cm aunque se busque una posición intermedia; en pacientes pequeños o pediátricos grandes, la de 38 cm puede llegar a la aurícula derecha sin que sobre longitud fuera.</p>
+      <p>El calibre máximo es de 25 Fr en las de 38 cm y de 29 Fr en las de 55 cm, para quienes necesitan flujos muy altos.</p>
+    </article>
+  </div>
+  <p class="set-fuente">Fuentes: <a href="https://www.getinge.com/sea/products/hls-cannulae/" target="_blank" rel="noopener">Getinge, cánulas HLS</a> y <a href="https://www.getinge.com/dam/hospital/documents/french/brochure_canules_hls-85135-fr.pdf" target="_blank" rel="noopener">folleto en francés</a>.</p>
 </section>
 
 <section class="panel" id="tab-consola">
