@@ -23,6 +23,7 @@ npx --yes serve simuladores
 - Bajo la consola: alarma del caso, Pven, Pint, Part, ΔP, SvO₂, Hb, Hct y temperaturas
 - La pantalla de sangre y las alarmas del equipo que faltan se añadirán cuando haya fotos
 - Mezclador Sechrist para la FdO₂ y caudalímetros para el sweep
+- Calentador Maquet HU 35: encendido, test, consigna de 33 a 39 °C (más de 38 °C con la tecla `>38°C`), temperatura actual, nivel de agua y sus alarmas
 - Procedimientos de montaje, consola, cebado, conexión y mando de emergencia
 - 17 escenarios de ECMO-VA y ECMO-VV
 - Manejo clínico y autoevaluación

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador ECMO Cardiohelp · Set HLS</title>
-<link rel="stylesheet" href="css/styles.css?v=20261227b">
+<link rel="stylesheet" href="css/styles.css?v=20261227d">
 </head>
 <body>
 <header class="topbar">
@@ -65,7 +65,7 @@
 </section>
 
 <section class="panel" id="tab-consola">
-  <div class="section-head"><h2>Consola Cardiohelp</h2><p>Enciende, navega y gira la rueda sobre la consola: pestañas de presiones y eslabones, menú de terapias, batería, alarmas y calibraciones, y global override (triángulo y S). Las lecturas son las del caso cargado. El mezclador marca la FdO₂ y los caudalímetros, el sweep.</p></div>
+  <div class="section-head"><h2>Consola Cardiohelp</h2><p>Enciende, navega y gira la rueda sobre la consola: pestañas de presiones y eslabones, menú de terapias, batería, alarmas y calibraciones, y global override (triángulo y S). Las lecturas son las del caso cargado. El mezclador marca la FdO₂ y los caudalímetros, el sweep. El calentador HU 35 se enciende con su botón redondo y la temperatura se ajusta con las flechas.</p></div>
   <div class="console-layout">
     <div id="slotConsola"></div>
     <aside class="info-card">
@@ -224,6 +224,7 @@
       </div>
       <output id="sweepOut">3,0 L/min</output>
     </div>
+    <div class="gas-card heater-card" id="calentador"></div>
   </div>
   <div class="console-controls">
     <button class="btn sm" id="btnFdo2" type="button">Subir FdO₂</button>
@@ -238,5 +239,6 @@
 <script src="js/data.js?v=20261226k"></script>
 <script src="js/sim.js?v=20261226k"></script>
 <script src="js/app.js?v=20261227c"></script>
+<script src="js/calentador.js?v=20261227d"></script>
 </body>
 </html>
