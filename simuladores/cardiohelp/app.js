@@ -859,6 +859,7 @@ function ir(nombre) {
   $('pilotoEncendido').hidden = !e.encendido;
   imagenPantalla.hidden = !e.pantalla;
   if (nombre === 'apagado') {
+    $('terapia').hidden = true;
     pararBomba();
     override = false;
     bloqueado = false;
@@ -935,6 +936,42 @@ function pulsarBloqueado(id) {
     : 'Sistema bloqueado. Toca el símbolo 1 y después el 2, o mantén pulsado 1 s el botón del candado.';
 }
 
+// Textos del esquema de aplicaciones de terapia facilitado por la unidad.
+const TERAPIAS = {
+  'vv-ecls': {
+    nombre: 'v-v ECLS', titulo: 'Asistencia respiratoria', set: 'HLS Set Advanced 5.0',
+    indicaciones: ['SDRA', 'Embolismo pulmonar', 'Shock séptico', 'Puente al trasplante de pulmón'],
+    duracion: 'Hasta 30 días', lugar: 'UCI / Urgencias', transporte: 'Aire / tierra'
+  },
+  'va-ecls': {
+    nombre: 'v-a ECLS', titulo: 'Asistencia cardiorrespiratoria', set: 'HLS Set Advanced 7.0',
+    indicaciones: ['Fallo respiratorio con fallo cardíaco', 'Fallo circulatorio con fallo respiratorio'],
+    duracion: 'Hasta 30 días', lugar: 'UCI / Sala de hemodinámica / Urgencias', transporte: 'Aire / tierra'
+  },
+  vad: {
+    nombre: 'VAD', titulo: 'Asistencia cardíaca', set: 'ROTASSIST Set',
+    indicaciones: ['Fallo postcardiotomía', 'Shock cardiogénico', 'Infarto de miocardio', 'Puente a la decisión o a la recuperación', 'Asistencia pre y postrasplante'],
+    duracion: 'Hasta 30 días', lugar: 'UCI', transporte: 'Aire / tierra'
+  },
+  mecc: {
+    nombre: 'MECC', titulo: 'Derivación cardiopulmonar', set: 'MECC Set',
+    indicaciones: ['CABG', 'AVR', 'Asistencia cardiopulmonar pre y postoperatoria'],
+    duracion: 'Hasta 6 horas', lugar: 'Quirófano', transporte: 'No'
+  },
+  palp: { nombre: 'PALP', titulo: 'PALP', nota: 'El esquema de referencia no incluye esta terapia.' }
+};
+
+function explicarTerapia(id) {
+  const t = TERAPIAS[id];
+  $('terapiaTexto').innerHTML = `<h2>${t.nombre === t.titulo ? t.nombre : `${t.nombre} · ${t.titulo}`}</h2>` + (t.nota ? `<p>${t.nota}</p>`
+    : `<p class="set">${t.set}</p><ul>${t.indicaciones.map((i) => `<li>${i}</li>`).join('')}</ul>`
+      + `<dl><div><dt>Duración</dt><dd>${t.duracion}</dd></div><div><dt>Lugar</dt><dd>${t.lugar}</dd></div><div><dt>Transporte</dt><dd>${t.transporte}</dd></div></dl>`);
+  $('terapia').dataset.terapia = id;
+  $('terapia').hidden = false;
+  estado.textContent = `${t.nombre}: explicación debajo de la consola.`;
+}
+$('terapiaCerrar').addEventListener('click', () => { $('terapia').hidden = true; });
+
 function pulsar(id, nombre = NOMBRES[id]) {
   if (bloqueado) {
     pulsarBloqueado(id);
@@ -946,7 +983,10 @@ function pulsar(id, nombre = NOMBRES[id]) {
   }
   const armado = esperandoS;
   esperandoS = false;
+  const terapia = actual === 'thapps' && Object.hasOwn(TERAPIAS, id);
+  if (terapia) explicarTerapia(id);
   if (globalThis.caso?.pulsar(id)) return;
+  if (terapia) return;
   if (id === 's' && armado) {
     cambiarOverride(true);
     return;

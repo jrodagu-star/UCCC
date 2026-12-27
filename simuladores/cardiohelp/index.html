@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador Cardiohelp · Getinge</title>
-<link rel="stylesheet" href="styles.css?v=20261226s">
+<link rel="stylesheet" href="styles.css?v=20261227i">
 </head>
 <body>
 <main>
@@ -48,13 +48,18 @@
     <button class="boton rueda" type="button" id="rueda" aria-label="Rueda giratoria de revoluciones"></button>
   </div>
 
+  <section class="terapia" id="terapia" aria-live="polite" hidden>
+    <button type="button" id="terapiaCerrar" aria-label="Cerrar la explicación">✕</button>
+    <div id="terapiaTexto"></div>
+  </section>
+
   <div class="pie">
     <p id="estado" role="status"></p>
     <button type="button" id="red">Desconectar de la red</button>
     <button type="button" id="reiniciar">Reiniciar</button>
   </div>
 </main>
-<script src="app.js?v=20261226s"></script>
+<script src="app.js?v=20261227i"></script>
 <script src="caso.js?v=20261226s"></script>
 </body>
 </html>
