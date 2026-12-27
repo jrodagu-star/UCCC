@@ -936,7 +936,7 @@ function pulsarBloqueado(id) {
     : 'Sistema bloqueado. Toca el símbolo 1 y después el 2, o mantén pulsado 1 s el botón del candado.';
 }
 
-// Textos del esquema de aplicaciones de terapia facilitado por la unidad.
+// Textos del esquema de la unidad; PALP, que no figura en él, sale de los folletos de Getinge.
 const TERAPIAS = {
   'vv-ecls': {
     nombre: 'v-v ECLS', titulo: 'Asistencia respiratoria', set: 'HLS Set Advanced 5.0',
@@ -954,18 +954,21 @@ const TERAPIAS = {
     duracion: 'Hasta 30 días', lugar: 'UCI', transporte: 'Aire / tierra'
   },
   mecc: {
-    nombre: 'MECC', titulo: 'Derivación cardiopulmonar', set: 'MECC Set',
+    nombre: 'MECC', titulo: 'Derivación cardiopulmonar', set: 'MECC Set · MECC-i Set (con atrapaburbujas venoso, VBT)',
     indicaciones: ['CABG', 'AVR', 'Asistencia cardiopulmonar pre y postoperatoria'],
     duracion: 'Hasta 6 horas', lugar: 'Quirófano', transporte: 'No'
   },
-  palp: { nombre: 'PALP', titulo: 'PALP', nota: 'El esquema de referencia no incluye esta terapia.' }
+  palp: {
+    nombre: 'PALP', titulo: 'Protección pulmonar asistida por bomba', set: 'PALP Set 2.8',
+    indicaciones: ['SDRA precoz', 'EPOC hipercápnica descompensada', 'Hipercapnia'],
+    duracion: 'Hasta 30 días', lugar: 'UCI / Cuidados intermedios / Urgencias', transporte: 'Aire / tierra'
+  }
 };
 
 function explicarTerapia(id) {
   const t = TERAPIAS[id];
-  $('terapiaTexto').innerHTML = `<h2>${t.nombre === t.titulo ? t.nombre : `${t.nombre} · ${t.titulo}`}</h2>` + (t.nota ? `<p>${t.nota}</p>`
-    : `<p class="set">${t.set}</p><ul>${t.indicaciones.map((i) => `<li>${i}</li>`).join('')}</ul>`
-      + `<dl><div><dt>Duración</dt><dd>${t.duracion}</dd></div><div><dt>Lugar</dt><dd>${t.lugar}</dd></div><div><dt>Transporte</dt><dd>${t.transporte}</dd></div></dl>`);
+  $('terapiaTexto').innerHTML = `<h2>${t.nombre === t.titulo ? t.nombre : `${t.nombre} · ${t.titulo}`}</h2><p class="set">${t.set}</p><ul>${t.indicaciones.map((i) => `<li>${i}</li>`).join('')}</ul>`
+    + `<dl><div><dt>Duración</dt><dd>${t.duracion}</dd></div><div><dt>Lugar</dt><dd>${t.lugar}</dd></div><div><dt>Transporte</dt><dd>${t.transporte}</dd></div></dl>`;
   $('terapia').dataset.terapia = id;
   $('terapia').hidden = false;
   estado.textContent = `${t.nombre}: explicación debajo de la consola.`;
