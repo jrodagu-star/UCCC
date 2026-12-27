@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador ECMO Cardiohelp · Set HLS</title>
-<link rel="stylesheet" href="css/styles.css?v=20261227e">
+<link rel="stylesheet" href="css/styles.css?v=20261227f">
 </head>
 <body>
 <header class="topbar">
@@ -78,7 +78,8 @@
       <details class="par" name="par"><summary>Pint (P2)</summary><p class="par-normal">Normal: 250–350 mmHg</p><p>Presión interna, después de la bomba y antes del oxigenador.</p></details>
       <details class="par" name="par"><summary>Part (P3)</summary><p class="par-normal">Normal: 200–300 mmHg</p><p>Presión arterial, después del oxigenador, hacia el paciente. Alta: resistencia en el retorno.</p></details>
       <details class="par" name="par"><summary>ΔP</summary><p class="par-normal">Normal: menos de 50 mmHg</p><p>Variación de presión en el oxigenador: Pint − Part (P2 − P3).</p></details>
-      <details class="par" name="par"><summary>SvO₂, Hb, Hct y temperaturas</summary><p>Sonda venosa y sensor arterial. Hb, Hct y temperatura venosa se leen debajo de la consola.</p></details>
+      <details class="par" name="par"><summary>SvO₂</summary><p class="par-normal">Normal: 65–75 %</p><p>Saturación venosa que lee el sensor óptico. Para que la lectura sea precisa requiere una calibración inicial con una gasometría venosa de referencia tras conectar al paciente, y recalibraciones periódicas si hay cambios bruscos de hemoglobina o hematocrito.</p></details>
+      <details class="par" name="par"><summary>Hb, Hct y temperaturas</summary><p>Sonda venosa y sensor arterial. Se leen debajo de la consola.</p></details>
       <details class="par" name="par"><summary>FdO₂ y sweep</summary><p>La <strong>FdO₂</strong> del mezclador oxigena; el <strong>sweep</strong> de los caudalímetros elimina CO₂.</p></details>
     </aside>
   </div>
@@ -238,7 +239,7 @@
 <div class="toast" id="toast" role="status"></div>
 <script src="js/data.js?v=20261226k"></script>
 <script src="js/sim.js?v=20261226k"></script>
-<script src="js/app.js?v=20261227e"></script>
+<script src="js/app.js?v=20261227f"></script>
 <script src="js/calentador.js?v=20261227d"></script>
 </body>
 </html>
