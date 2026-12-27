@@ -57,7 +57,28 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .watch-pressures span{display:block;color:#8aa0ae;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase}
 .watch-pressures b{font-family:var(--mono);font-size:.95rem}
 .watch-pressures b.warn{color:#ffb15a}
-.gas-panel{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:.55rem}
+.gas-panel{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.55rem}
+.gas-panel .gas-card{flex:1 1 150px}
+.gas-panel .heater-card{flex:4 1 340px}
+.hu35{display:block;width:100%;max-width:460px;height:auto;margin:0 auto;border-radius:8px;user-select:none;touch-action:manipulation}
+.hu35 .seg{stroke:#c9ced8;stroke-width:5.5;stroke-linecap:round;opacity:.14}
+.hu35 .seg.punto{fill:#c9ced8;stroke:none}
+.hu35 .seg.luz{stroke:#dcff9e;opacity:1;filter:drop-shadow(0 0 2px #9fdc4a)}
+.hu35 .seg.punto.luz{fill:#dcff9e}
+.hu35 #huPiloto{fill:transparent}
+.hu35 #huPiloto.luz{fill:#ff3320;filter:drop-shadow(0 0 9px #ff3320)}
+.hu35 #huRotor{fill:#d9263a;opacity:.18;transform-origin:796px 756px}
+.hu35 #huRotor.gira{opacity:.75;animation:hu-gira .5s linear infinite}
+@keyframes hu-gira{to{transform:rotate(360deg)}}
+.hu35 #huHundido{fill:transparent;pointer-events:none}
+.hu35 #huHundido.luz{fill:#6d668f;opacity:.75}
+.hu35 .hk{fill:transparent;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.hu35 .hk:active{fill:rgba(20,16,90,.22)}
+.hu35 .hk:focus-visible{stroke:var(--accent);stroke-width:5}
+.hu-estado{margin:.4rem 0 .15rem;font-size:.85rem}
+.hu-estado.alarma{color:#ffb15a;font-weight:700}
+.hu-nivel{margin:0 0 .4rem;font-size:.78rem;color:var(--muted)}
+.hu-botones{display:flex;justify-content:center;gap:.4rem}
 .gas-card{background:#121a22;border:1px solid #314252;border-radius:10px;padding:.45rem;text-align:center}
 .gas-label{margin:0 0 .35rem;color:#c5d2dc;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
 .gas-card output{display:block;margin-top:.3rem;font-family:var(--mono);font-size:.92rem}
@@ -184,7 +205,7 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
   .hls svg{min-width:760px}
   .topbar{flex-direction:column;align-items:stretch}
   .mode-sw{margin-left:0}
-  .cards4,.grid2,.grid3,.qtopics,.patient,.gas-panel,.watch-pressures{grid-template-columns:1fr 1fr}
+  .cards4,.grid2,.grid3,.qtopics,.patient,.watch-pressures{grid-template-columns:1fr 1fr}
   .watch-pressures.watch-blood{grid-template-columns:repeat(3,1fr)}
   main{padding:.75rem}
 }
