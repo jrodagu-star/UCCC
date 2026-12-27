@@ -1,6 +1,6 @@
 # Simulador ECMO Cardiohelp · set HLS
 
-Programa independiente de aprendizaje. Se publica con un enlace directo y el menú de la aplicación de la UCCC no lo enlaza todavía.
+Programa de aprendizaje. Se abre desde la aplicación de la UCCC, en Hemodinámica → Simulador ECMO Cardiohelp, o con su enlace directo.
 
 La consola es la de `../cardiohelp/`, hecha a partir de fotos del equipo. El programa la incrusta y le pasa las lecturas del caso clínico; los giros de la rueda vuelven al programa.
 
