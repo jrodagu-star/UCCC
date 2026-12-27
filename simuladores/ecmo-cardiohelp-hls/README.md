@@ -17,7 +17,8 @@ npx --yes serve simuladores
 
 ## Contenido
 
-- Circuito HLS con puntos interactivos
+- Circuito ECMO con puntos interactivos
+- Apartados «Circuitos HLS» y «Cánulas», pendientes de contenido
 - Consola Cardiohelp fotográfica: pantalla principal, presiones, eslabones, menú de terapias, batería, alarmas, calibraciones, global override, bloqueo, ajuste de bomba en RPM o LPM, ajustes, brillo y volumen, grabación de datos, historial de alarmas, modo batería, apagado, vistas de tubo, ambulancia y cronómetros y rueda
 - Flujo, rpm, presiones y SvO₂ en pantalla según el caso clínico
 - En Consola → Cómo leerla, cada parámetro abre su explicación y sus valores normales: Pven (P1) entre −50 y −100, Pint (P2) 250–350, Part (P3) 200–300 y ΔP menos de 50 mmHg; SvO₂ 65–75 %, con su calibración

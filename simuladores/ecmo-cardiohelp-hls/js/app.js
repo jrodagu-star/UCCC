@@ -241,7 +241,7 @@ function selectPart(id) {
   const p = PARTS.find(x => x.id === id);
   $$('.hs').forEach(g => g.classList.toggle('on', g.dataset.id === id));
   $$('#partList button').forEach(b => b.classList.toggle('on', b.dataset.id === id));
-  $('#partInfo').innerHTML = `<p class="eyebrow">Set HLS</p><h3>${p.name}</h3><p>${p.desc}</p>`;
+  $('#partInfo').innerHTML = `<p class="eyebrow">Circuito ECMO</p><h3>${p.name}</h3><p>${p.desc}</p>`;
 }
 
 const proc = { id: PROCEDURES[0].id, done: [], alarm: null };

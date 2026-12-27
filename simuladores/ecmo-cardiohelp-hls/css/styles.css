@@ -25,7 +25,8 @@ p{margin:0 0 .6rem}
 .brand{display:flex;align-items:center;gap:.6rem;flex-shrink:0}
 .brand strong{display:block;font-size:.98rem} .brand span{display:block;font-size:.72rem;color:var(--muted)}
 .tabs{display:flex;gap:.25rem;overflow-x:auto;scrollbar-width:none}
-.tabs button{background:none;border:1px solid transparent;border-radius:8px;padding:.45rem .75rem;color:var(--muted);white-space:nowrap;font-weight:550}
+.tabs button{background:none;border:1px solid transparent;border-radius:8px;padding:.45rem .55rem;color:var(--muted);white-space:nowrap;font-weight:550}
+@media (min-width:701px){.tabs{flex-wrap:wrap}}
 .tabs button:hover{color:var(--text);background:var(--surface)}
 .tabs button[aria-selected=true]{color:var(--text);background:var(--surface2);border-color:var(--line2)}
 .mode-sw{margin-left:auto;display:flex;align-items:center;gap:.35rem;color:var(--muted);font-size:.82rem}
