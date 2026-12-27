@@ -153,8 +153,8 @@ function paintPatient() {
     el.textContent = Math.round(v) + ' mmHg';
     el.classList.toggle('warn', !!warn);
   };
-  setP('pven', m.pven, m.pven < -80);
-  setP('pint', m.pint, false);
+  setP('pven', m.pven, m.pven < -100);
+  setP('pint', m.pint, m.pint > 350);
   setP('part', m.part, m.part > 300);
   setP('dp', m.dp, m.dp > 50);
   const setB = (k, text, warn) => {
