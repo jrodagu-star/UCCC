@@ -43,7 +43,7 @@
       </div>
     </div>
     <div class="hero-screen">
-      <iframe class="consola-marco" id="heroConsola" src="../cardiohelp/index.html?v=20261228b&amp;caso&amp;demo" title="Consola Cardiohelp con las lecturas de una ECMO-VA estable" tabindex="-1"></iframe>
+      <iframe class="consola-marco" id="heroConsola" src="../cardiohelp/index.html?v=20261228d&amp;caso&amp;demo" title="Consola Cardiohelp con las lecturas de una ECMO-VA estable" tabindex="-1"></iframe>
     </div>
   </div>
   <div class="cards4">
@@ -71,6 +71,7 @@
   <div class="subtabs" role="tablist">
     <button role="tab" aria-selected="true" data-sub="set-resumen" type="button">Resumen</button>
     <button role="tab" aria-selected="false" data-sub="set-hls" type="button">HLS 5.0 y 7.0</button>
+    <button role="tab" aria-selected="false" data-sub="set-quadrox" type="button">QUADROX-iR</button>
     <button role="tab" aria-selected="false" data-sub="set-palp" type="button">PALP</button>
     <button role="tab" aria-selected="false" data-sub="set-rotassist" type="button">ROTASSIST</button>
     <button role="tab" aria-selected="false" data-sub="set-mecc" type="button">MECC</button>
@@ -83,6 +84,7 @@
       <tbody>
         <tr><th scope="row"><button class="ir-set" type="button" data-ir="set-hls">HLS Set Advanced 5.0</button></th><td>v-v ECLS</td><td>Asistencia respiratoria</td></tr>
         <tr><th scope="row"><button class="ir-set" type="button" data-ir="set-hls">HLS Set Advanced 7.0</button></th><td>v-a ECLS</td><td>Asistencia cardiorrespiratoria</td></tr>
+        <tr><th scope="row"><button class="ir-set" type="button" data-ir="set-quadrox">QUADROX-iR</button></th><td>MECC</td><td>Circulación extracorpórea en cirugía cardíaca</td></tr>
         <tr><th scope="row"><button class="ir-set" type="button" data-ir="set-palp">PALP Set 2.8</button></th><td>PALP</td><td>Protección pulmonar asistida por bomba</td></tr>
         <tr><th scope="row"><button class="ir-set" type="button" data-ir="set-rotassist">ROTASSIST Set 9.9 y 2.8</button></th><td>VAD</td><td>Asistencia ventricular</td></tr>
         <tr><th scope="row"><button class="ir-set" type="button" data-ir="set-mecc">MECC y MECC-i Set</button></th><td>MECC</td><td>Asistencia cardiopulmonar en quirófano</td></tr>
@@ -243,6 +245,30 @@
     </figure>
   </div>
   </div>
+  </div>
+  <div class="subpanel" id="sub-set-quadrox" hidden>
+  <h3 class="recubrimientos-titulo">QUADROX-iR: circulación extracorpórea en cirugía cardíaca</h3>
+  <p class="set-texto">Oxigenador de membrana con intercambiador de calor y bomba centrífuga integrados, que se usa con el Cardiohelp. Existe en tamaños Adult y Small Adult.</p>
+  <div class="hls-layout">
+    <div class="tabla-hls tabla-quadrox">
+      <table>
+        <thead><tr><th scope="col">Característica</th><th scope="col">HLS Set Advanced (5.0 / 7.0)</th><th scope="col">QUADROX-iR</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Uso principal</th><td>Soporte vital extracorpóreo prolongado (ECMO veno-venoso o veno-arterial) y traslado de pacientes.</td><td>Circulación extracorpórea (CEC) en cirugía cardíaca convencional o mínimamente invasiva (MECC).</td></tr>
+          <tr><th scope="row">Duración de uso</th><td>Hasta 30 días.</td><td>Hasta 6 horas.</td></tr>
+          <tr><th scope="row">Tipo de membrana</th><td>Membrana de difusión de polimetilpenteno (PMP), sin poros abiertos (evita fugas de plasma a largo plazo).</td><td>Membrana microporosa de polipropileno (igual a la del QUADROX-i estándar).</td></tr>
+          <tr><th scope="row">Sensores integrados</th><td>Incluye 3 sensores de presión y 2 de temperatura integrados, además de medición venosa continua no invasiva (Hb, Hto, SvO₂).</td><td>No cuenta con el paquete completo de sensores integrados del módulo HLS (suele usarse con líneas de monitorización externas).</td></tr>
+          <tr><th scope="row">Filtro arterial</th><td>No lleva filtro arterial adicional (la propia membrana de difusión actúa como barrera).</td><td>Disponible con filtro arterial integrado opcional.</td></tr>
+          <tr><th scope="row">Recubrimiento</th><td>BIOLINE (heparina y albúmina) de extremo a extremo para máxima hemocompatibilidad a largo plazo.<small>Las versiones HIT Set llevan SOFTLINE (máx. 5 días).</small></td><td>Disponible con recubrimiento SOFTLINE (sin heparina) o BIOLINE.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="foto-hls">
+      <img src="assets/quadrox-ir.jpg" width="554" height="605" alt="Oxigenador Maquet QUADROX-iR con sus conexiones de sangre tapadas en rojo y azul">
+      <figcaption>QUADROX-iR</figcaption>
+    </figure>
+  </div>
+  <p class="set-fuente">Componentes y tamaños: <a href="https://www.accessdata.fda.gov/cdrh_docs/pdf10/K102726.pdf" target="_blank" rel="noopener">resumen de la FDA (K102726)</a>.</p>
   </div>
   <div class="subpanel" id="sub-set-palp" hidden>
   <h3 class="recubrimientos-titulo">PALP Set 2.8: protección pulmonar asistida por bomba</h3>
@@ -456,7 +482,7 @@
 <div class="device" id="device">
   <div class="device-top"><span>CARDIOHELP · PARÁMETROS A VIGILAR</span><div class="leds"><i class="led on" title="Red"></i><i class="led bat" title="Batería"></i></div></div>
   <p class="alarma-caso" id="alarmaCaso" role="status"></p>
-  <iframe class="consola-marco" id="consola" src="../cardiohelp/index.html?v=20261228b&amp;caso" title="Consola Cardiohelp del simulador"></iframe>
+  <iframe class="consola-marco" id="consola" src="../cardiohelp/index.html?v=20261228d&amp;caso" title="Consola Cardiohelp del simulador"></iframe>
   <div class="watch-pressures" aria-label="Presiones del circuito">
     <div><span>Pven</span><b data-k="pven">—</b></div>
     <div><span>Pint</span><b data-k="pint">—</b></div>

@@ -954,7 +954,7 @@ const TERAPIAS = {
     duracion: 'Hasta 30 días', lugar: 'UCI', transporte: 'Aire / tierra'
   },
   mecc: {
-    nombre: 'MECC', titulo: 'Derivación cardiopulmonar', set: 'MECC Set · MECC-i Set (con atrapaburbujas venoso, VBT)',
+    nombre: 'MECC', titulo: 'Derivación cardiopulmonar', set: 'MECC Set · MECC-i Set (con atrapaburbujas venoso, VBT) · QUADROX-iR',
     indicaciones: ['CABG', 'AVR', 'Asistencia cardiopulmonar pre y postoperatoria'],
     duracion: 'Hasta 6 horas', lugar: 'Quirófano', transporte: 'No'
   },
