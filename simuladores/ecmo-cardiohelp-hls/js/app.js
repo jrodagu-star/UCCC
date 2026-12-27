@@ -214,12 +214,12 @@ $('#btnMains').onclick = () => { model.battery = false; if (model.alarm && model
 
 function buildCircuit() {
   const svg = $('#hlsSvg');
-  svg.innerHTML = '<image href="assets/circuito-ecmo.jpg?v=20261227b" width="1536" height="1024"/>';
+  svg.innerHTML = '<image href="assets/circuito-ecmo.jpg?v=20261227c" width="1536" height="1024"/>';
   PARTS.forEach((p, i) => {
     const [x, y] = {
       drenaje: [660, 219], 'linea-v': [200, 322], bomba: [472, 578], pint: [622, 517], oxigenador: [795, 632],
       termo: [795, 862], part: [1147, 522], fbs: [1275, 522], 'linea-a': [1275, 345], retorno: [810, 219],
-      pven: [329, 513], sonda: [200, 517], gas: [798, 268], membrana: [884, 420],
+      pven: [329, 513], sonda: [200, 517], gas: [798, 340], membrana: [884, 420],
     }[p.id];
     const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     g.setAttribute('class', 'hs');
