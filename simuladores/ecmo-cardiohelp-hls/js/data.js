@@ -68,7 +68,7 @@ const DEFAULT_FEEDBACK = {
 const SCENARIOS = [
   {
     id: 'va-normal', name: 'ECMO-VA estable', cat: 'Funcionamiento normal', mode: 'va',
-    rpm: 3200, flow: 4.2, pven: -42, pint: 248, part: 226, dp: 22,
+    rpm: 3200, flow: 4.2, pven: -65, pint: 274, part: 248, dp: 26,
     svo2: 74, hb: 9.6, hct: 29, tven: 36.6, tart: 36.8,
     fdo2: 100, sweep: 3.0, map: 72, pulse: 18, spo2: 98, lactate: 2.1,
     alarm: null,
@@ -78,8 +78,8 @@ const SCENARIOS = [
   },
   {
     id: 'vv-normal', name: 'ECMO-VV estable', cat: 'Funcionamiento normal', mode: 'vv',
-    rpm: 3400, flow: 4.5, pven: -38, pint: 240, part: 218, dp: 22,
-    svo2: 78, hb: 10.1, hct: 31, tven: 36.7, tart: 36.8,
+    rpm: 3400, flow: 4.5, pven: -62, pint: 266, part: 240, dp: 26,
+    svo2: 73, hb: 10.1, hct: 31, tven: 36.7, tart: 36.8,
     fdo2: 100, sweep: 4.0, map: 76, pulse: 42, spo2: 92, lactate: 1.4,
     alarm: null,
     vignette: 'SDRA con ECMO-VV. El corazón nativo mantiene la circulación. El circuito se ocupa del intercambio gaseoso.',
@@ -105,7 +105,7 @@ const SCENARIOS = [
   },
   {
     id: 'hipovolemia', name: 'Hipovolemia', cat: 'Drenaje', mode: 'va',
-    rpm: 3300, flow: 2.9, pven: -96, pint: 200, part: 182, dp: 18,
+    rpm: 3300, flow: 2.9, pven: -112, pint: 200, part: 182, dp: 18,
     svo2: 60, hb: 8.4, hct: 26, tven: 36.4, tart: 36.6,
     fdo2: 100, sweep: 2.5, map: 61, pulse: 14, spo2: 97, lactate: 3.8,
     alarm: { title: 'Flujo bajo · Pven negativa', level: 'med' },
@@ -133,7 +133,7 @@ const SCENARIOS = [
   },
   {
     id: 'retorno', name: 'Línea de retorno acodada', cat: 'Retorno', mode: 'va',
-    rpm: 3400, flow: 2.7, pven: -36, pint: 338, part: 312, dp: 26,
+    rpm: 3400, flow: 2.7, pven: -58, pint: 338, part: 312, dp: 26,
     svo2: 70, hb: 9.5, hct: 29, tven: 36.6, tart: 36.8,
     fdo2: 100, sweep: 3.0, map: 58, pulse: 10, spo2: 95, lactate: 3.1,
     alarm: { title: 'Part alta · flujo bajo', level: 'high' },
@@ -148,7 +148,7 @@ const SCENARIOS = [
   },
   {
     id: 'recirculacion', name: 'Recirculación en ECMO-VV', cat: 'Oxigenación', mode: 'vv',
-    rpm: 3300, flow: 4.4, pven: -40, pint: 236, part: 214, dp: 22,
+    rpm: 3300, flow: 4.4, pven: -64, pint: 266, part: 244, dp: 22,
     svo2: 88, hb: 10.0, hct: 30, tven: 36.7, tart: 36.8,
     fdo2: 100, sweep: 4.0, map: 75, pulse: 44, spo2: 83, lactate: 1.5,
     alarm: { title: 'SpO₂ baja con SvO₂ del circuito alta', level: 'med' },
@@ -163,7 +163,7 @@ const SCENARIOS = [
   },
   {
     id: 'arlequin', name: 'Hipoxemia diferencial', cat: 'Oxigenación', mode: 'va',
-    rpm: 3100, flow: 3.8, pven: -44, pint: 242, part: 220, dp: 22,
+    rpm: 3100, flow: 3.8, pven: -64, pint: 268, part: 244, dp: 24,
     svo2: 72, hb: 9.4, hct: 28, tven: 36.6, tart: 36.7,
     fdo2: 100, sweep: 2.0, map: 70, pulse: 28, spo2: 99, spo2pre: 86,
     lactate: 2.0, harlequin: true,
@@ -179,7 +179,7 @@ const SCENARIOS = [
   },
   {
     id: 'vi', name: 'Distensión del ventrículo izquierdo', cat: 'Paciente', mode: 'va',
-    rpm: 3500, flow: 4.6, pven: -40, pint: 255, part: 232, dp: 23,
+    rpm: 3500, flow: 4.6, pven: -62, pint: 275, part: 252, dp: 23,
     svo2: 68, hb: 9.3, hct: 28, tven: 36.5, tart: 36.7,
     fdo2: 100, sweep: 3.5, map: 78, pulse: 6, spo2: 90, lactate: 3.6,
     alarm: { title: 'Presión de pulso casi plana', level: 'high' },
@@ -194,7 +194,7 @@ const SCENARIOS = [
   },
   {
     id: 'dp-alto', name: 'ΔP elevado', cat: 'Oxigenador', mode: 'va',
-    rpm: 3300, flow: 3.6, pven: -46, pint: 312, part: 248, dp: 64,
+    rpm: 3300, flow: 3.6, pven: -66, pint: 312, part: 248, dp: 64,
     svo2: 66, hb: 9.1, hct: 28, tven: 36.6, tart: 36.7,
     fdo2: 100, sweep: 3.0, map: 69, pulse: 16, spo2: 94, lactate: 2.8,
     alarm: { title: 'ΔP en ascenso', level: 'med' },
@@ -209,7 +209,7 @@ const SCENARIOS = [
   },
   {
     id: 'hipoxemia', name: 'Fallo de oxigenación de la membrana', cat: 'Oxigenador', mode: 'vv',
-    rpm: 3400, flow: 4.3, pven: -41, pint: 250, part: 226, dp: 24,
+    rpm: 3400, flow: 4.3, pven: -63, pint: 266, part: 242, dp: 24,
     svo2: 61, hb: 9.7, hct: 29, tven: 36.6, tart: 36.7,
     fdo2: 60, sweep: 4.0, map: 73, pulse: 41, spo2: 82, lactate: 1.7,
     alarm: { title: 'SpO₂ baja · FdO₂ 60 %', level: 'high' },
@@ -224,7 +224,7 @@ const SCENARIOS = [
   },
   {
     id: 'hipercapnia', name: 'Hipercapnia', cat: 'Oxigenador', mode: 'vv',
-    rpm: 3200, flow: 4.0, pven: -39, pint: 230, part: 210, dp: 20,
+    rpm: 3200, flow: 4.0, pven: -60, pint: 264, part: 244, dp: 20,
     svo2: 73, hb: 10.2, hct: 31, tven: 36.7, tart: 36.8,
     fdo2: 100, sweep: 1.0, map: 77, pulse: 46, spo2: 93, paco2: 68, lactate: 1.3,
     alarm: { title: 'PaCO₂ alta · sweep bajo', level: 'med' },
@@ -272,7 +272,7 @@ const SCENARIOS = [
   },
   {
     id: 'bateria', name: 'Consola en batería', cat: 'Equipo', mode: 'va',
-    rpm: 3200, flow: 4.1, pven: -43, pint: 246, part: 224, dp: 22,
+    rpm: 3200, flow: 4.1, pven: -65, pint: 272, part: 248, dp: 24,
     svo2: 73, hb: 9.6, hct: 29, tven: 36.6, tart: 36.8,
     fdo2: 100, sweep: 3.0, map: 71, pulse: 17, spo2: 98, lactate: 2.0,
     battery: true,
@@ -287,7 +287,7 @@ const SCENARIOS = [
   },
   {
     id: 'pierna', name: 'Isquemia de la pierna', cat: 'Paciente', mode: 'va',
-    rpm: 3300, flow: 4.0, pven: -44, pint: 250, part: 228, dp: 22,
+    rpm: 3300, flow: 4.0, pven: -64, pint: 272, part: 248, dp: 24,
     svo2: 72, hb: 9.5, hct: 29, tven: 36.6, tart: 36.7,
     fdo2: 100, sweep: 3.0, map: 73, pulse: 16, spo2: 97, lactate: 2.6,
     alarm: null,

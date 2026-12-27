@@ -433,10 +433,11 @@ const engine = {
   applyEffect(id, conRueda) {
     if (id === 'rpm-down' && !conRueda) model.setRpm(Math.max(1800, model.rpm - 300));
     if (id === 'volumen' || id === 'acodar' || id === 'rpm-down') {
+      const normales = { pven: -65, part: 244, pint: 268, dp: 24, svo2: Math.max(model.svo2, 70) };
       model.chatter = false;
-      model.pven = -48;
       model.flow = Math.max(model.flow, 3.8);
-      model.s = { ...model.s, flow: Math.max(model.s.flow, 3.8), pven: -48, chatter: false };
+      Object.assign(model, normales);
+      model.s = { ...model.s, ...normales, flow: Math.max(model.s.flow, 3.8), chatter: false };
     }
     if (id === 'fdo2-up') model.fdo2 = 100;
     if (id === 'sweep-up') { model.sweep = 4; model.paco2 = 42; }
