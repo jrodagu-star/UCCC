@@ -20,6 +20,7 @@ npx --yes serve simuladores
 - Circuito HLS con puntos interactivos
 - Consola Cardiohelp fotográfica: pantalla principal, presiones, eslabones, menú de terapias, batería, alarmas, calibraciones, global override, bloqueo, ajuste de bomba en RPM o LPM, ajustes, brillo y volumen, grabación de datos, historial de alarmas, modo batería, apagado, vistas de tubo, ambulancia y cronómetros y rueda
 - Flujo, rpm, presiones y SvO₂ en pantalla según el caso clínico
+- En Consola → Cómo leerla, cada parámetro abre su explicación y sus valores normales: Pven (P1) entre −50 y −100, Pint (P2) 250–350, Part (P3) 200–300 y ΔP menos de 50 mmHg
 - Bajo la consola: alarma del caso, Pven, Pint, Part, ΔP, SvO₂, Hb, Hct y temperaturas
 - La pantalla de sangre y las alarmas del equipo que faltan se añadirán cuando haya fotos
 - Mezclador Sechrist para la FdO₂ y caudalímetros para el sweep

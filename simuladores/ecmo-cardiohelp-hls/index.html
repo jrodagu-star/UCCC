@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador ECMO Cardiohelp · Set HLS</title>
-<link rel="stylesheet" href="css/styles.css?v=20261227d">
+<link rel="stylesheet" href="css/styles.css?v=20261227e">
 </head>
 <body>
 <header class="topbar">
@@ -71,15 +71,15 @@
     <aside class="info-card">
       <p class="eyebrow">Cómo leerla</p>
       <h3>Parámetros</h3>
-      <ul class="tight">
-        <li><strong>Flujo</strong> en L/min, medido en el sensor arterial.</li>
-        <li><strong>Rpm</strong>: en modo rpm la velocidad es fija y el flujo puede variar.</li>
-        <li><strong>Pven</strong>: presión de entrada. Muy negativa: sospecha de drenaje insuficiente.</li>
-        <li><strong>Part</strong>: presión de salida. Alta: resistencia en el retorno.</li>
-        <li><strong>ΔP</strong>: Pint − Part, caída de presión en el oxigenador.</li>
-        <li><strong>SvO₂, Hb, Hct y temperaturas</strong>: sonda venosa y sensor arterial. Hb, Hct y temperatura venosa se leen debajo de la consola.</li>
-        <li><strong>FdO₂</strong> del mezclador oxigena; el <strong>sweep</strong> de los caudalímetros elimina CO₂.</li>
-      </ul>
+      <p class="muted small">Pulsa un parámetro para ver su información.</p>
+      <details class="par" name="par"><summary>Flujo</summary><p>En L/min, medido en el sensor arterial.</p></details>
+      <details class="par" name="par"><summary>Rpm</summary><p>En modo rpm la velocidad es fija y el flujo puede variar.</p></details>
+      <details class="par" name="par"><summary>Pven (P1)</summary><p class="par-normal">Normal: entre −50 y −100 mmHg</p><p>Presión venosa de drenaje, a la entrada del módulo y antes de la bomba. Más negativa de −100 mmHg: sospecha de drenaje insuficiente.</p></details>
+      <details class="par" name="par"><summary>Pint (P2)</summary><p class="par-normal">Normal: 250–350 mmHg</p><p>Presión interna, después de la bomba y antes del oxigenador.</p></details>
+      <details class="par" name="par"><summary>Part (P3)</summary><p class="par-normal">Normal: 200–300 mmHg</p><p>Presión arterial, después del oxigenador, hacia el paciente. Alta: resistencia en el retorno.</p></details>
+      <details class="par" name="par"><summary>ΔP</summary><p class="par-normal">Normal: menos de 50 mmHg</p><p>Variación de presión en el oxigenador: Pint − Part (P2 − P3).</p></details>
+      <details class="par" name="par"><summary>SvO₂, Hb, Hct y temperaturas</summary><p>Sonda venosa y sensor arterial. Hb, Hct y temperatura venosa se leen debajo de la consola.</p></details>
+      <details class="par" name="par"><summary>FdO₂ y sweep</summary><p>La <strong>FdO₂</strong> del mezclador oxigena; el <strong>sweep</strong> de los caudalímetros elimina CO₂.</p></details>
     </aside>
   </div>
 </section>
@@ -238,7 +238,7 @@
 <div class="toast" id="toast" role="status"></div>
 <script src="js/data.js?v=20261226k"></script>
 <script src="js/sim.js?v=20261226k"></script>
-<script src="js/app.js?v=20261227c"></script>
+<script src="js/app.js?v=20261227e"></script>
 <script src="js/calentador.js?v=20261227d"></script>
 </body>
 </html>

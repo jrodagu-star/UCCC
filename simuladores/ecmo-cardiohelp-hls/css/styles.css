@@ -108,6 +108,11 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .part-list button{background:none;border:0;color:var(--text);padding:.15rem 0;text-align:left}
 .part-list button.on{color:var(--accent)}
 
+.par{border-top:1px solid var(--line)}
+.par summary{cursor:pointer;padding:.45rem 0;font-weight:650}
+.par summary:hover,.par[open] summary{color:var(--accent)}
+.par p{margin:0 0 .45rem;color:var(--muted)}
+.par .par-normal{color:var(--text);font-weight:700}
 .hls{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.4rem;overflow-x:auto}
 .hls svg{width:100%;height:auto;display:block}
 .hs{cursor:pointer}
