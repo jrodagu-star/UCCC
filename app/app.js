@@ -426,7 +426,7 @@ const SECTIONS = [
             id: 'simulador',
             title: 'Simulador ECMO Cardiohelp',
             description: 'Simulador de aprendizaje de ECMO con casos clínicos.',
-            path: '../simuladores/ecmo-cardiohelp-hls/?v=20261228f',
+            path: '../simuladores/ecmo-cardiohelp-hls/?v=20261228g',
             ext: '.html',
             view: 'document'
           }

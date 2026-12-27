@@ -66,7 +66,7 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .canulas-tablas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 1rem;align-items:start}
 .formula{margin:0 0 .6rem;padding:.8rem 1rem;background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);font-size:1.15rem;font-weight:700;text-align:center}
 .aviso{margin:0 0 .5rem;padding:.6rem .8rem;background:rgba(230,170,40,.12);border-left:4px solid #e6aa28;border-radius:8px}
-.aviso a{color:var(--accent)}
+.aviso a,.factores a{color:var(--accent)}
 .tabla-venosas-comparada{margin-bottom:.8rem}
 .factores{grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
 .galeria-nota{color:var(--muted);margin:0 0 .6rem}
