@@ -214,29 +214,17 @@ $('#btnMains').onclick = () => { model.battery = false; if (model.alarm && model
 
 function buildCircuit() {
   const svg = $('#hlsSvg');
-  svg.innerHTML = `
-    <rect x="20" y="70" width="860" height="18" rx="9" fill="#244056"/>
-    <rect x="20" y="250" width="860" height="18" rx="9" fill="#6a3030"/>
-    <text x="28" y="62" fill="#8fb7c9" font-size="13">Drenaje venoso</text>
-    <text x="28" y="292" fill="#e0a0a0" font-size="13">Retorno</text>
-    <rect x="300" y="108" width="250" height="130" rx="16" fill="#1a2833" stroke="#4d6678"/>
-    <circle cx="355" cy="173" r="34" fill="#243848" stroke="#7ddec8"/>
-    <text x="355" y="178" text-anchor="middle" fill="#d7efe9" font-size="12">Bomba</text>
-    <rect x="410" y="128" width="118" height="90" rx="8" fill="#203140" stroke="#7aa0b5"/>
-    <text x="469" y="178" text-anchor="middle" fill="#d7efe9" font-size="12">Oxigenador</text>
-    <rect x="548" y="96" width="18" height="28" rx="3" fill="#d7c27a"/>
-    <text x="575" y="112" fill="#d7c27a" font-size="12">Gas</text>
-  `;
+  svg.innerHTML = '<image href="assets/circuito-ecmo.jpg?v=20261227b" width="1536" height="1024"/>';
   PARTS.forEach((p, i) => {
-    const pos = [
-      [48, 79], [170, 79], [355, 173], [400, 128], [469, 173], [500, 210],
-      [545, 173], [640, 259], [760, 259], [850, 259], [250, 79], [210, 120],
-      [557, 88], [600, 150],
-    ][i];
+    const [x, y] = {
+      drenaje: [660, 219], 'linea-v': [200, 322], bomba: [472, 578], pint: [622, 517], oxigenador: [795, 632],
+      termo: [795, 862], part: [1147, 522], fbs: [1275, 522], 'linea-a': [1275, 345], retorno: [810, 219],
+      pven: [329, 513], sonda: [200, 517], gas: [798, 268], membrana: [884, 420],
+    }[p.id];
     const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     g.setAttribute('class', 'hs');
     g.setAttribute('data-id', p.id);
-    g.innerHTML = `<circle class="b" cx="${pos[0]}" cy="${pos[1]}" r="12"></circle><text x="${pos[0]}" y="${pos[1] + 4}">${i + 1}</text>`;
+    g.innerHTML = `<circle class="b" cx="${x}" cy="${y}" r="23"></circle><text x="${x}" y="${y + 8}">${i + 1}</text>`;
     g.onclick = () => selectPart(p.id);
     svg.appendChild(g);
   });
