@@ -11,7 +11,7 @@ Para abrirlo, haz doble clic en `index.html`.
 3. Pantalla de carga con barra de 20 segmentos.
 4. Pantalla principal con la alarma `Arterial bubble detected`. El reloj marca la hora del ordenador y cada zona táctil dice su nombre al pulsarla.
 5. El icono de la cuadrícula, bajo la casa, abre el menú de terapias. La X lo cierra.
-6. thApp, dentro del menú, abre la selección de terapia: v-a ECLS, v-v ECLS, VAD, MECC y PALP. La X y el ✓ vuelven a la pantalla principal.
+6. thApp, dentro del menú, abre la selección de terapia: v-a ECLS, v-v ECLS, VAD, MECC y PALP. La X y el ✓ vuelven a la pantalla principal. Al pulsar una terapia aparece debajo de la consola su explicación, tomada del esquema de la unidad: set, indicaciones, duración, lugar y transporte. PALP no está en el esquema.
 7. El botón de alimentación y batería, abajo a la derecha de la pantalla principal, muestra la carga de las dos baterías. El ✓ vuelve.
 8. La segunda pestaña del borde inferior cambia a la vista de presiones. La casa vuelve a la pantalla principal.
 9. En la vista de presiones, el icono SvO₂ abre sus alarmas. `Meas. cell detected: 3/8" HLS` es un mensaje informativo: la sonda venosa está conectada y reconoce la celda de medición de 3/8" del HLS Set. ✓ o ✗ cierran.
