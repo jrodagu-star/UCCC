@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador ECMO Cardiohelp · Set HLS</title>
-<link rel="stylesheet" href="css/styles.css?v=20261228b">
+<link rel="stylesheet" href="css/styles.css?v=20261228c">
 </head>
 <body>
 <header class="topbar">
@@ -67,21 +67,31 @@
 </section>
 
 <section class="panel" id="tab-hls">
-  <div class="section-head"><h2>Circuitos HLS</h2><p>Los sets de cada terapia del Cardiohelp. En las tablas comparativas, las filas resaltadas son las que cambian.</p></div>
+  <div class="section-head"><h2>Circuitos HLS</h2><p>Cada tipo de set tiene su página. En las tablas comparativas, las filas resaltadas son las que cambian.</p></div>
+  <div class="subtabs" role="tablist">
+    <button role="tab" aria-selected="true" data-sub="set-resumen" type="button">Resumen</button>
+    <button role="tab" aria-selected="false" data-sub="set-hls" type="button">HLS 5.0 y 7.0</button>
+    <button role="tab" aria-selected="false" data-sub="set-palp" type="button">PALP</button>
+    <button role="tab" aria-selected="false" data-sub="set-rotassist" type="button">ROTASSIST</button>
+    <button role="tab" aria-selected="false" data-sub="set-mecc" type="button">MECC</button>
+  </div>
+  <div class="subpanel" id="sub-set-resumen">
   <h3 class="recubrimientos-titulo">Tipos de set</h3>
   <div class="tabla-hls tabla-sets">
     <table>
       <thead><tr><th scope="col">Set</th><th scope="col">Terapia</th><th scope="col">Para qué</th></tr></thead>
       <tbody>
-        <tr><th scope="row">HLS Set Advanced 5.0</th><td>v-v ECLS</td><td>Asistencia respiratoria</td></tr>
-        <tr><th scope="row">HLS Set Advanced 7.0</th><td>v-a ECLS</td><td>Asistencia cardiorrespiratoria</td></tr>
-        <tr><th scope="row">PALP Set 2.8</th><td>PALP</td><td>Protección pulmonar asistida por bomba</td></tr>
-        <tr><th scope="row">ROTASSIST Set 9.9 y 2.8</th><td>VAD</td><td>Asistencia ventricular</td></tr>
-        <tr><th scope="row">MECC y MECC-i Set</th><td>MECC</td><td>Asistencia cardiopulmonar en quirófano</td></tr>
+        <tr><th scope="row"><button class="ir-set" type="button" data-ir="set-hls">HLS Set Advanced 5.0</button></th><td>v-v ECLS</td><td>Asistencia respiratoria</td></tr>
+        <tr><th scope="row"><button class="ir-set" type="button" data-ir="set-hls">HLS Set Advanced 7.0</button></th><td>v-a ECLS</td><td>Asistencia cardiorrespiratoria</td></tr>
+        <tr><th scope="row"><button class="ir-set" type="button" data-ir="set-palp">PALP Set 2.8</button></th><td>PALP</td><td>Protección pulmonar asistida por bomba</td></tr>
+        <tr><th scope="row"><button class="ir-set" type="button" data-ir="set-rotassist">ROTASSIST Set 9.9 y 2.8</button></th><td>VAD</td><td>Asistencia ventricular</td></tr>
+        <tr><th scope="row"><button class="ir-set" type="button" data-ir="set-mecc">MECC y MECC-i Set</button></th><td>MECC</td><td>Asistencia cardiopulmonar en quirófano</td></tr>
       </tbody>
     </table>
   </div>
   <p class="set-fuente">Los HLS tienen dos recubrimientos: BIOLINE y SOFTLINE, este último para pacientes con TIH.</p>
+  </div>
+  <div class="subpanel" id="sub-set-hls" hidden>
   <h3 class="recubrimientos-titulo">HLS Set Advanced 5.0 y 7.0</h3>
   <div class="hls-layout">
     <div class="tabla-hls">
@@ -125,86 +135,11 @@
       <p><b>Uso: certificado para 5 días</b></p>
     </article>
   </div>
-  <h3 class="recubrimientos-titulo">PALP Set 2.8: protección pulmonar asistida por bomba</h3>
-  <p class="set-texto">Combina la bomba centrífuga ROTASSIST 2.8 con una membrana de intercambio gaseoso. Su función principal es eliminar CO₂; la oxigenación es secundaria. No regula la temperatura: hay que vigilar la hipotermia.</p>
-  <div class="tabla-hls tabla-palp">
-    <table>
-      <thead><tr><th scope="col">Característica</th><th scope="col">PALP Set 2.8</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Flujo sanguíneo<small>El folleto general indica 0,2 – 0,8 l/min para la terapia</small></th><td>0,2 – 2,8 l/min</td></tr>
-        <tr><th scope="row">Superficie de la membrana</th><td>0,98 m²</td></tr>
-        <tr><th scope="row">Fibras de intercambio gaseoso</th><td>Membrana de difusión (PMP)</td></tr>
-        <tr><th scope="row">Volumen de cebado del PALP Module</th><td>80 ml</td></tr>
-        <tr><th scope="row">Volumen de cebado del set (con 2 tubos de 2,2 m)</th><td>247 ml</td></tr>
-        <tr><th scope="row">Tubos venoso y arterial</th><td>1/4"</td></tr>
-        <tr><th scope="row">Duración de uso con recubrimiento BIOLINE</th><td>Máx. 30 días</td></tr>
-        <tr><th scope="row">Duración de uso con recubrimiento SOFTLINE (PALP HIT Set)</th><td>Máx. 5 días</td></tr>
-        <tr><th scope="row">Indicaciones</th><td>SDRA precoz<br>EPOC hipercápnica descompensada<br>Hipercapnia</td></tr>
-        <tr><th scope="row">Lugar</th><td>UCI / Cuidados intermedios / Urgencias</td></tr>
-        <tr><th scope="row">Transporte</th><td>Aire / tierra</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="set-fuente">Fuentes: <a href="https://www.yumpu.com/en/document/view/42137740/palp-cardiohelp-system" target="_blank" rel="noopener">folleto del PALP Set</a>, <a href="https://ecmo.icu/wp-content/uploads/pdfs/Cardiohelp_instruction_guide1.5.pdf" target="_blank" rel="noopener">manual de formación</a> y <a href="https://jnciltd.com/uploads/products/brochure-cardiohelp-mcv-br-10000690-en-06.pdf" target="_blank" rel="noopener">folleto general</a>.</p>
-  <h3 class="recubrimientos-titulo">Sets ROTASSIST: asistencia ventricular (VAD)</h3>
-  <p class="set-texto">Los fungibles ROTASSIST Set 9.9 y ROTASSIST Set 2.8 están diseñados exclusivamente para asistencia ventricular (VAD) paracorpórea de corta a media duración (hasta 30 días) con el <a href="https://www.getinge.com/es/productos/sistema-cardiohelp/" target="_blank" rel="noopener">Sistema Cardiohelp</a>.</p>
-  <p class="set-texto">A diferencia de los sets HLS (que combinan bomba y oxigenador para ECMO), los sets ROTASSIST constan únicamente de una bomba centrífuga de levitación magnética sin oxigenador, destinada a dar soporte mecánico circulatorio (izquierdo, derecho o biventricular) en pacientes que conservan una función pulmonar adecuada.</p>
-  <div class="tabla-hls tabla-rotassist">
-    <table>
-      <thead><tr><th scope="col">Característica</th><th scope="col">ROTASSIST Set 9.9</th><th scope="col">ROTASSIST Set 2.8</th></tr></thead>
-      <tbody>
-        <tr class="dif"><th scope="row">Población diana</th><td>Adultos</td><td>Pediátrico / Neonatal</td></tr>
-        <tr class="dif"><th scope="row">Flujo máximo</th><td>Hasta 9,9 L/min</td><td>Hasta 2,8 L/min</td></tr>
-        <tr class="dif"><th scope="row">Volumen de cebado (cabezal)</th><td>29 ml</td><td>18,3 ml</td></tr>
-        <tr><th scope="row">Recubrimiento</th><td colspan="2">BIOLINE Coating</td></tr>
-        <tr><th scope="row">Duración aprobada</th><td colspan="2">Hasta 30 días</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="set-fuente">Fuente: <a href="https://www.cardiomedic.com.ar/Brochure/Brochure_cardiohelp_esp.pdf" target="_blank" rel="noopener">folleto del sistema Cardiohelp</a>.</p>
-  <div class="fotos-rotassist">
-    <figure>
-      <a href="assets/rotassist-cardiohelp.jpg" target="_blank" rel="noopener"><img src="assets/rotassist-cardiohelp.jpg" width="567" height="766" loading="lazy" alt="Consola Cardiohelp con la bomba centrífuga ROTASSIST montada en el lateral y las líneas de sangre conectadas"></a>
-      <figcaption>Bomba ROTASSIST montada en el Cardiohelp</figcaption>
-    </figure>
-    <figure>
-      <a href="assets/rotassist-bomba.jpg" target="_blank" rel="noopener"><img src="assets/rotassist-bomba.jpg" width="526" height="413" loading="lazy" alt="Bomba centrífuga ROTASSIST suelta, con sus conectores de entrada y salida marcados en azul"></a>
-      <figcaption>Bomba centrífuga ROTASSIST</figcaption>
-    </figure>
-  </div>
-  <h3 class="recubrimientos-titulo">Sets MECC y MECC-i: asistencia cardiopulmonar en quirófano</h3>
-  <p class="set-texto">El set MECC se usa para la asistencia cardiopulmonar operatoria. El MECC-i Set está optimizado específicamente para la perfusión intraoperatoria de corta duración (cirugía de revascularización coronaria, reemplazo valvular aórtico o soporte en hemodinámica) e incorpora el atrapaburbujas venoso activo (VBT).</p>
-  <div class="tabla-hls tabla-mecc">
-    <table>
-      <thead><tr><th scope="col">Característica</th><th scope="col">MECC-i Set</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Indicaciones</th><td>Revascularización coronaria (CABG)<br>Recambio valvular aórtico (AVR)<br>Asistencia cardiopulmonar pre y postoperatoria</td></tr>
-        <tr><th scope="row">Lugar</th><td>Quirófano / quirófano híbrido</td></tr>
-        <tr><th scope="row">Duración de uso</th><td>Hasta 6 horas</td></tr>
-        <tr><th scope="row">Flujo sanguíneo</th><td>0,5 – 7 l/min</td></tr>
-        <tr><th scope="row">Regulación de temperatura</th><td>15 – 40 °C</td></tr>
-        <tr><th scope="row">Transporte</th><td>No</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="set-fuente">Fuente de la tabla: <a href="https://jnciltd.com/uploads/products/brochure-cardiohelp-mcv-br-10000690-en-06.pdf" target="_blank" rel="noopener">folleto del sistema Cardiohelp</a>.</p>
-  <div class="fotos-rotassist fotos-mecc">
-    <figure>
-      <a href="assets/mecc-atrapaburbujas.jpg" target="_blank" rel="noopener"><img src="assets/mecc-atrapaburbujas.jpg" width="549" height="722" loading="lazy" alt="Atrapaburbujas venoso Maquet, con sus conexiones de entrada y salida"></a>
-      <figcaption>Atrapaburbujas venoso (VBT)</figcaption>
-    </figure>
-    <figure>
-      <a href="assets/mecc-modulo.jpg" target="_blank" rel="noopener"><img src="assets/mecc-modulo.jpg" width="791" height="756" loading="lazy" alt="Consola Cardiohelp con un módulo de oxigenación montado en el lateral"></a>
-      <figcaption>Módulo de oxigenación montado en el Cardiohelp</figcaption>
-    </figure>
-    <figure>
-      <a href="assets/mecc-quirofano.jpg" target="_blank" rel="noopener"><img src="assets/mecc-quirofano.jpg" width="759" height="661" loading="lazy" alt="Circuito de perfusión con sangre en quirófano, con el atrapaburbujas en la parte alta"></a>
-      <figcaption>Circuito en quirófano con atrapaburbujas</figcaption>
-    </figure>
-  </div>
   <h3 class="recubrimientos-titulo">El set HLS montado</h3>
-  <p class="galeria-nota">Las cinco primeras fotos llevan las partes rotuladas. Pulsa cualquiera de las demás para verla a tamaño completo.</p>
-  <div class="galeria-hls">
+  <p class="galeria-nota">Elige una miniatura para ver la foto ampliada. Las cinco primeras llevan las partes rotuladas; las otras dos se abren a tamaño completo al pulsarlas.</p>
+  <div class="visor">
+  <div class="visor-miniaturas" id="miniaturas" role="group" aria-label="Fotos del set HLS"></div>
+  <div class="visor-grande" id="visorGrande">
     <figure class="foto-rotulada">
       <div class="lienzo">
         <img src="assets/set-hls-colocacion.jpg" width="1024" height="646" loading="lazy" alt="HLS Module Advanced 7.0 colocado en el lateral de la consola, con sus partes rotuladas">
@@ -227,8 +162,8 @@
     <figure class="foto-rotulada">
       <div class="lienzo">
         <img src="assets/set-hls-cable.jpg" width="1024" height="640" loading="lazy" alt="Conexión del cable de datos entre el set HLS y la consola, con sus partes rotuladas">
-        <svg viewBox="0 0 1024 640" preserveAspectRatio="none" aria-hidden="true"><line x1="110" y1="75" x2="445" y2="125"/><circle cx="445" cy="125" r="7"/><line x1="865" y1="170" x2="505" y2="210"/><circle cx="505" cy="210" r="7"/><line x1="865" y1="375" x2="610" y2="312"/><circle cx="610" cy="312" r="7"/></svg>
-        <span class="rotulo" style="left:10.7%;top:11.7%" aria-hidden="true"><b>1</b><span>Conexión de datos al set HLS</span></span>
+        <svg viewBox="0 0 1024 640" preserveAspectRatio="none" aria-hidden="true"><line x1="140" y1="75" x2="445" y2="125"/><circle cx="445" cy="125" r="7"/><line x1="865" y1="170" x2="505" y2="210"/><circle cx="505" cy="210" r="7"/><line x1="865" y1="375" x2="610" y2="312"/><circle cx="610" cy="312" r="7"/></svg>
+        <span class="rotulo" style="left:13.7%;top:11.7%" aria-hidden="true"><b>1</b><span>Conexión de datos al set HLS</span></span>
         <span class="rotulo" style="left:84.5%;top:26.6%" aria-hidden="true"><b>2</b><span>Conexión de datos a la consola</span></span>
         <span class="rotulo" style="left:84.5%;top:58.6%" aria-hidden="true"><b>3</b><span>Conexión de la sonda de saturación venosa</span></span>
       </div>
@@ -239,7 +174,7 @@
         <li>Conexión de la sonda de saturación venosa</li>
       </ol>
     </figure>
-    <figure class="foto-rotulada" style="max-width:820px">
+    <figure class="foto-rotulada">
       <div class="lienzo">
         <img src="assets/set-hls-frontal.jpg" width="1019" height="994" loading="lazy" alt="Vista frontal del módulo HLS montado en la consola, con sus partes rotuladas">
         <svg viewBox="0 0 1019 994" preserveAspectRatio="none" aria-hidden="true"><line x1="905" y1="470" x2="655" y2="515"/><circle cx="655" cy="515" r="7"/><line x1="135" y1="55" x2="188" y2="165"/><circle cx="188" cy="165" r="7"/><line x1="75" y1="600" x2="350" y2="455"/><circle cx="350" cy="455" r="7"/><line x1="105" y1="350" x2="70" y2="235"/><circle cx="70" cy="235" r="7"/><line x1="540" y1="925" x2="500" y2="562"/><circle cx="500" cy="562" r="7"/><line x1="195" y1="920" x2="352" y2="700"/><circle cx="352" cy="700" r="7"/><line x1="875" y1="925" x2="655" y2="760"/><circle cx="655" cy="760" r="7"/></svg>
@@ -306,6 +241,91 @@
       <a href="assets/set-hls-llave.jpg" target="_blank" rel="noopener"><img src="assets/set-hls-llave.jpg" width="803" height="887" loading="lazy" alt="Línea accesoria con llave en la parte alta del módulo. La flecha señala su conexión."></a>
       <figcaption>Línea accesoria con llave en la parte alta del módulo. La flecha señala su conexión.</figcaption>
     </figure>
+  </div>
+  </div>
+  </div>
+  <div class="subpanel" id="sub-set-palp" hidden>
+  <h3 class="recubrimientos-titulo">PALP Set 2.8: protección pulmonar asistida por bomba</h3>
+  <p class="set-texto">Combina la bomba centrífuga ROTASSIST 2.8 con una membrana de intercambio gaseoso. Su función principal es eliminar CO₂; la oxigenación es secundaria. No regula la temperatura: hay que vigilar la hipotermia.</p>
+  <div class="tabla-hls tabla-palp">
+    <table>
+      <thead><tr><th scope="col">Característica</th><th scope="col">PALP Set 2.8</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Flujo sanguíneo<small>El folleto general indica 0,2 – 0,8 l/min para la terapia</small></th><td>0,2 – 2,8 l/min</td></tr>
+        <tr><th scope="row">Superficie de la membrana</th><td>0,98 m²</td></tr>
+        <tr><th scope="row">Fibras de intercambio gaseoso</th><td>Membrana de difusión (PMP)</td></tr>
+        <tr><th scope="row">Volumen de cebado del PALP Module</th><td>80 ml</td></tr>
+        <tr><th scope="row">Volumen de cebado del set (con 2 tubos de 2,2 m)</th><td>247 ml</td></tr>
+        <tr><th scope="row">Tubos venoso y arterial</th><td>1/4"</td></tr>
+        <tr><th scope="row">Duración de uso con recubrimiento BIOLINE</th><td>Máx. 30 días</td></tr>
+        <tr><th scope="row">Duración de uso con recubrimiento SOFTLINE (PALP HIT Set)</th><td>Máx. 5 días</td></tr>
+        <tr><th scope="row">Indicaciones</th><td>SDRA precoz<br>EPOC hipercápnica descompensada<br>Hipercapnia</td></tr>
+        <tr><th scope="row">Lugar</th><td>UCI / Cuidados intermedios / Urgencias</td></tr>
+        <tr><th scope="row">Transporte</th><td>Aire / tierra</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="set-fuente">Fuentes: <a href="https://www.yumpu.com/en/document/view/42137740/palp-cardiohelp-system" target="_blank" rel="noopener">folleto del PALP Set</a>, <a href="https://ecmo.icu/wp-content/uploads/pdfs/Cardiohelp_instruction_guide1.5.pdf" target="_blank" rel="noopener">manual de formación</a> y <a href="https://jnciltd.com/uploads/products/brochure-cardiohelp-mcv-br-10000690-en-06.pdf" target="_blank" rel="noopener">folleto general</a>.</p>
+  </div>
+  <div class="subpanel" id="sub-set-rotassist" hidden>
+  <h3 class="recubrimientos-titulo">Sets ROTASSIST: asistencia ventricular (VAD)</h3>
+  <p class="set-texto">Los fungibles ROTASSIST Set 9.9 y ROTASSIST Set 2.8 están diseñados exclusivamente para asistencia ventricular (VAD) paracorpórea de corta a media duración (hasta 30 días) con el <a href="https://www.getinge.com/es/productos/sistema-cardiohelp/" target="_blank" rel="noopener">Sistema Cardiohelp</a>.</p>
+  <p class="set-texto">A diferencia de los sets HLS (que combinan bomba y oxigenador para ECMO), los sets ROTASSIST constan únicamente de una bomba centrífuga de levitación magnética sin oxigenador, destinada a dar soporte mecánico circulatorio (izquierdo, derecho o biventricular) en pacientes que conservan una función pulmonar adecuada.</p>
+  <div class="tabla-hls tabla-rotassist">
+    <table>
+      <thead><tr><th scope="col">Característica</th><th scope="col">ROTASSIST Set 9.9</th><th scope="col">ROTASSIST Set 2.8</th></tr></thead>
+      <tbody>
+        <tr class="dif"><th scope="row">Población diana</th><td>Adultos</td><td>Pediátrico / Neonatal</td></tr>
+        <tr class="dif"><th scope="row">Flujo máximo</th><td>Hasta 9,9 L/min</td><td>Hasta 2,8 L/min</td></tr>
+        <tr class="dif"><th scope="row">Volumen de cebado (cabezal)</th><td>29 ml</td><td>18,3 ml</td></tr>
+        <tr><th scope="row">Recubrimiento</th><td colspan="2">BIOLINE Coating</td></tr>
+        <tr><th scope="row">Duración aprobada</th><td colspan="2">Hasta 30 días</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="set-fuente">Fuente: <a href="https://www.cardiomedic.com.ar/Brochure/Brochure_cardiohelp_esp.pdf" target="_blank" rel="noopener">folleto del sistema Cardiohelp</a>.</p>
+  <div class="fotos-rotassist">
+    <figure>
+      <a href="assets/rotassist-cardiohelp.jpg" target="_blank" rel="noopener"><img src="assets/rotassist-cardiohelp.jpg" width="567" height="766" loading="lazy" alt="Consola Cardiohelp con la bomba centrífuga ROTASSIST montada en el lateral y las líneas de sangre conectadas"></a>
+      <figcaption>Bomba ROTASSIST montada en el Cardiohelp</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/rotassist-bomba.jpg" target="_blank" rel="noopener"><img src="assets/rotassist-bomba.jpg" width="526" height="413" loading="lazy" alt="Bomba centrífuga ROTASSIST suelta, con sus conectores de entrada y salida marcados en azul"></a>
+      <figcaption>Bomba centrífuga ROTASSIST</figcaption>
+    </figure>
+  </div>
+  </div>
+  <div class="subpanel" id="sub-set-mecc" hidden>
+  <h3 class="recubrimientos-titulo">Sets MECC y MECC-i: asistencia cardiopulmonar en quirófano</h3>
+  <p class="set-texto">El set MECC se usa para la asistencia cardiopulmonar operatoria. El MECC-i Set está optimizado específicamente para la perfusión intraoperatoria de corta duración (cirugía de revascularización coronaria, reemplazo valvular aórtico o soporte en hemodinámica) e incorpora el atrapaburbujas venoso activo (VBT).</p>
+  <div class="tabla-hls tabla-mecc">
+    <table>
+      <thead><tr><th scope="col">Característica</th><th scope="col">MECC-i Set</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Indicaciones</th><td>Revascularización coronaria (CABG)<br>Recambio valvular aórtico (AVR)<br>Asistencia cardiopulmonar pre y postoperatoria</td></tr>
+        <tr><th scope="row">Lugar</th><td>Quirófano / quirófano híbrido</td></tr>
+        <tr><th scope="row">Duración de uso</th><td>Hasta 6 horas</td></tr>
+        <tr><th scope="row">Flujo sanguíneo</th><td>0,5 – 7 l/min</td></tr>
+        <tr><th scope="row">Regulación de temperatura</th><td>15 – 40 °C</td></tr>
+        <tr><th scope="row">Transporte</th><td>No</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="set-fuente">Fuente de la tabla: <a href="https://jnciltd.com/uploads/products/brochure-cardiohelp-mcv-br-10000690-en-06.pdf" target="_blank" rel="noopener">folleto del sistema Cardiohelp</a>.</p>
+  <div class="fotos-rotassist fotos-mecc">
+    <figure>
+      <a href="assets/mecc-atrapaburbujas.jpg" target="_blank" rel="noopener"><img src="assets/mecc-atrapaburbujas.jpg" width="549" height="722" loading="lazy" alt="Atrapaburbujas venoso Maquet, con sus conexiones de entrada y salida"></a>
+      <figcaption>Atrapaburbujas venoso (VBT)</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/mecc-modulo.jpg" target="_blank" rel="noopener"><img src="assets/mecc-modulo.jpg" width="791" height="756" loading="lazy" alt="Consola Cardiohelp con un módulo de oxigenación montado en el lateral"></a>
+      <figcaption>Módulo de oxigenación montado en el Cardiohelp</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/mecc-quirofano.jpg" target="_blank" rel="noopener"><img src="assets/mecc-quirofano.jpg" width="759" height="661" loading="lazy" alt="Circuito de perfusión con sangre en quirófano, con el atrapaburbujas en la parte alta"></a>
+      <figcaption>Circuito en quirófano con atrapaburbujas</figcaption>
+    </figure>
+  </div>
   </div>
 </section>
 
@@ -488,7 +508,7 @@
 <div class="toast" id="toast" role="status"></div>
 <script src="js/data.js?v=20261227g"></script>
 <script src="js/sim.js?v=20261226k"></script>
-<script src="js/app.js?v=20261227h"></script>
+<script src="js/app.js?v=20261228c"></script>
 <script src="js/calentador.js?v=20261227d"></script>
 </body>
 </html>

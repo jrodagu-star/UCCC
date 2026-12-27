@@ -523,14 +523,40 @@ function buildManejo() {
     $('#careList').appendChild(li);
   });
 }
-$$('.subtabs [data-sub]').forEach(b => b.onclick = () => {
-  $$('.subtabs [data-sub]').forEach(x => x.setAttribute('aria-selected', x === b));
-  $$('#tab-manejo .subpanel').forEach(sp => { sp.hidden = sp.id !== 'sub-' + b.dataset.sub; });
+function mostrarSub(panel, sub) {
+  panel.querySelectorAll('.subtabs [data-sub]').forEach(x => x.setAttribute('aria-selected', x.dataset.sub === sub));
+  panel.querySelectorAll('.subpanel').forEach(sp => { sp.hidden = sp.id !== 'sub-' + sub; });
+}
+$$('.subtabs [data-sub]').forEach(b => b.onclick = () => mostrarSub(b.closest('.panel'), b.dataset.sub));
+$$('[data-ir]').forEach(b => b.onclick = () => {
+  mostrarSub(b.closest('.panel'), b.dataset.ir);
+  window.scrollTo({ top: 0 });
 });
+
+function buildVisor() {
+  const fotos = $$('#visorGrande figure');
+  const botones = fotos.map((foto, i) => {
+    const img = foto.querySelector('img');
+    foto.style.setProperty('--ratio', img.getAttribute('width') / img.getAttribute('height'));
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', `Foto ${i + 1}: ${img.alt}`);
+    b.innerHTML = `<img src="${img.getAttribute('src')}" alt="" loading="lazy"><span>${i + 1}</span>`;
+    b.onclick = () => ver(i);
+    $('#miniaturas').appendChild(b);
+    return b;
+  });
+  function ver(n) {
+    fotos.forEach((foto, i) => { foto.hidden = i !== n; });
+    botones.forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+  }
+  ver(0);
+}
 
 buildCircuit();
 loadProc(PROCEDURES[0].id);
 buildManejo();
+buildVisor();
 engine.renderList();
 engine.load('va-normal');
 placeConsole('sim');
