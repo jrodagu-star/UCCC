@@ -418,6 +418,21 @@ const SECTIONS = [
         ]
       },
       {
+        id: 'simulador-ecmo-cardiohelp',
+        title: 'Simulador ECMO Cardiohelp',
+        description: 'Programa de aprendizaje de ECMO con consola Cardiohelp y set HLS.',
+        parts: [
+          {
+            id: 'simulador',
+            title: 'Simulador ECMO Cardiohelp',
+            description: 'Simulador de aprendizaje de ECMO con casos clínicos.',
+            path: '../simuladores/ecmo-cardiohelp-hls/?v=20261227a',
+            ext: '.html',
+            view: 'document'
+          }
+        ]
+      },
+      {
         id: 'tep',
         title: 'TEP',
         description: 'Guía rápida de bolsillo de tromboembolismo pulmonar agudo en UCI.',

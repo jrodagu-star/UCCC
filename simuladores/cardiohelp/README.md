@@ -1,6 +1,6 @@
 # Simulador Cardiohelp (Getinge)
 
-Simulador construido a partir de fotos reales de la consola, pantalla a pantalla. Sustituirá al de `simuladores/ecmo-cardiohelp-hls/`. No forma parte de la aplicación de la UCCC: se publica en https://jrodagu-star.github.io/UCCC/simuladores/cardiohelp/, sin enlace desde su menú.
+Simulador construido a partir de fotos reales de la consola, pantalla a pantalla. Es la consola del programa de casos de `simuladores/ecmo-cardiohelp-hls/`, que se abre desde la aplicación de la UCCC. Sola se publica en https://jrodagu-star.github.io/UCCC/simuladores/cardiohelp/.
 
 Para abrirlo, haz doble clic en `index.html`.
 
