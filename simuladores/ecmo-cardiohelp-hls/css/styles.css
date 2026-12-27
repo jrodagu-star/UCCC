@@ -54,6 +54,11 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .recubrimientos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:.8rem}
 .recubrimientos p{margin:0 0 .5rem}
 .recubrimientos p:last-child{margin:0}
+.galeria-nota{color:var(--muted);margin:0 0 .6rem}
+.galeria-hls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:.8rem}
+.galeria-hls figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.galeria-hls img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#000}
+.galeria-hls figcaption{padding:.55rem .7rem;font-size:.88rem}
 .btn{background:var(--surface2);border:1px solid var(--line2);border-radius:8px;padding:.5rem .9rem;font-weight:550}
 .btn:hover{border-color:var(--accent)}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
