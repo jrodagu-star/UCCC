@@ -69,6 +69,61 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .aviso a,.factores a{color:var(--accent)}
 .tabla-venosas-comparada{margin-bottom:.8rem}
 .factores{grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.sel-mandos{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-bottom:.6rem}
+.sel-etiqueta{display:block;font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.25rem}
+.sel-grupo{display:flex;flex-wrap:wrap;gap:.35rem}
+.sel-grupo button{background:var(--surface);border:1px solid var(--line2);border-radius:8px;padding:.35rem .7rem;min-height:2.3rem}
+.sel-grupo button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.sel-cuadro{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:1rem;align-items:start;margin-bottom:.8rem}
+.sel-esquema{margin:0;position:sticky;top:.6rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.5rem}
+.sel-esquema svg{display:block;width:100%;height:auto;max-height:calc(100vh - 7rem)}
+.sel-esquema figcaption{font-size:.78rem;color:var(--muted);padding:.3rem .2rem 0}
+.sel-leyenda{margin-right:.7rem;font-weight:700;color:var(--text)}
+.sel-leyenda::before{content:"";display:inline-block;width:.9rem;height:.35rem;border-radius:2px;margin-right:.3rem;vertical-align:middle}
+.sel-leyenda.drenaje::before{background:var(--ven)}
+.sel-leyenda.retorno::before{background:var(--art)}
+.sel-cuerpo{fill:#1c2630;stroke:var(--line2);stroke-width:1.5}
+.sel-corazon{fill:#2b2530;stroke:#5a4a5c;stroke-width:1.5}
+.sel-diafragma{fill:none;stroke:var(--faint);stroke-width:1.5;stroke-dasharray:4 5}
+.sel-vaso{fill:none;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.sel-vaso.ven{stroke:#2b4560}
+.sel-vaso.art{stroke:#54303a}
+.sel-rotulo{fill:var(--muted);font-size:12px}
+.sel-canula{cursor:pointer}
+.sel-canula.drenaje{--c:var(--ven)}
+.sel-canula.retorno{--c:var(--art)}
+.sel-tubo{fill:none;stroke:var(--c);stroke-linecap:round;stroke-linejoin:round}
+.sel-flujo{fill:none;stroke:#fff;opacity:.55;stroke-dasharray:3 15;stroke-linecap:round;stroke-linejoin:round;animation:sel-flujo 1.2s linear infinite}
+.sel-canula.drenaje .sel-flujo{animation-direction:reverse}
+@keyframes sel-flujo{from{stroke-dashoffset:36}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.sel-flujo{animation:none}}
+.sel-orificio{fill:#fff}
+.sel-conector{fill:var(--c);stroke:#fff;stroke-width:2}
+.sel-num{fill:#08121c;font-size:13px;font-weight:800}
+.sel-distal{fill:none;stroke:var(--art);stroke-width:3;stroke-dasharray:6 4}
+.sel-resumen{list-style:none;margin:0 0 .6rem;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.sel-resumen li{display:flex;align-items:center;gap:.4rem;background:var(--surface2);border-radius:99px;padding:.25rem .7rem .25rem .3rem;font-weight:700;font-size:.88rem}
+.sel-badge{display:inline-grid;place-items:center;flex:none;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--c,var(--art));color:#08121c;font-weight:800;font-size:.8rem}
+.drenaje{--c:var(--ven)}
+.retorno,.distal{--c:var(--art)}
+.sel-fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:.7rem}
+.sel-ficha{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:.8rem;transition:box-shadow .3s}
+.sel-ficha.destacada{box-shadow:0 0 0 3px var(--c)}
+.sel-ficha header{display:flex;gap:.6rem;align-items:center;margin-bottom:.4rem}
+.sel-ficha h4{margin:0}
+.sel-punta,.sel-nota,.sel-maximo{font-size:.84rem;color:var(--muted)}
+.sel-maximo{margin:0 0 .35rem}
+.sel-nota{margin:.5rem 0 0}
+.sel-diametro{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.84rem;margin:.6rem 0 .35rem}
+.sel-diametro input{width:5.5rem;background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:.3rem .5rem}
+.sel-calibres button.bien{border-color:var(--ok);box-shadow:inset 0 -3px 0 var(--ok)}
+.sel-calibres button.justa{border-color:var(--amber);box-shadow:inset 0 -3px 0 var(--amber)}
+.sel-calibres button.no{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.sel-ficha dl{margin:.6rem 0 0;font-size:.86rem}
+.sel-ficha dl div{display:flex;justify-content:space-between;gap:.8rem;border-top:1px solid var(--line);padding:.22rem 0}
+.sel-ficha dt{color:var(--muted)}
+.sel-ficha dd{margin:0;text-align:right;font-weight:600}
+@media (max-width:760px){.sel-cuadro{grid-template-columns:1fr}.sel-esquema{position:static}.sel-esquema svg{max-height:none;max-width:400px;margin:0 auto}}
 .galeria-nota{color:var(--muted);margin:0 0 .6rem}
 .ir-set{background:none;border:0;padding:0;color:var(--accent);font-weight:700;text-align:left;text-decoration:underline;text-underline-offset:3px}
 .visor{display:grid;grid-template-columns:120px minmax(0,1fr);gap:.8rem;align-items:start}
