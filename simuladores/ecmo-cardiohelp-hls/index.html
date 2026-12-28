@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador ECMO Cardiohelp · Set HLS</title>
-<link rel="stylesheet" href="css/styles.css?v=20261228g">
+<link rel="stylesheet" href="css/styles.css?v=20261228h">
 </head>
 <body>
 <header class="topbar">
@@ -353,7 +353,34 @@
 </section>
 
 <section class="panel" id="tab-canulas">
-  <div class="section-head"><h2>Cánulas</h2><p>Cánulas HLS: medidas, cálculo del calibre por ecografía y elección de la longitud.</p></div>
+  <div class="section-head"><h2>Cánulas</h2><p>Cánulas HLS: elige la configuración y los accesos, o consulta las medidas y los criterios.</p></div>
+  <div class="subtabs" role="tablist" aria-label="Apartados de cánulas">
+    <button type="button" role="tab" data-sub="can-selector" aria-selected="true">Elegir cánula</button>
+    <button type="button" role="tab" data-sub="can-ref" aria-selected="false">Medidas y criterios</button>
+  </div>
+  <div class="subpanel" id="sub-can-selector">
+    <div id="selector">
+      <div class="sel-mandos">
+        <div><span class="sel-etiqueta">Configuración</span><div class="sel-grupo" id="selConfig" role="group" aria-label="Configuración"></div></div>
+        <div><span class="sel-etiqueta">Accesos</span><div class="sel-grupo" id="selAcceso" role="group" aria-label="Accesos"></div></div>
+      </div>
+      <p class="set-texto" id="selTexto"></p>
+      <div class="sel-cuadro">
+        <figure class="sel-esquema">
+          <svg id="selSvg" viewBox="0 0 360 640" role="img"></svg>
+          <figcaption><span class="sel-leyenda drenaje">Drenaje</span><span class="sel-leyenda retorno">Retorno</span> Los puntos blancos son la zona perforada. Esquema orientativo, no a escala.</figcaption>
+        </figure>
+        <div>
+          <ul class="sel-resumen" id="selResumen" aria-label="Material elegido"></ul>
+          <div id="selAviso"></div>
+          <div class="sel-fichas" id="selFichas"></div>
+        </div>
+      </div>
+      <p class="set-texto">Comunes a las cánulas HLS: poliuretano reforzado con hilo plano, introductor bloqueado, marcas de profundidad, anillo de tope, inserción sobre guía de 0,038" y versiones BIOLINE (hasta 30 días con set PLS o HLS).</p>
+      <p class="set-fuente">Fuentes: <a href="https://santair.gr/wp-content/uploads/2021/01/hlscannulae_mcp_br_10018_en_1_screen.pdf" target="_blank" rel="noopener">folleto de las cánulas HLS</a>, guías de ELSO <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8315725/" target="_blank" rel="noopener">VV</a> y <a href="https://doi.org/10.1097/mat.0000000000001510" target="_blank" rel="noopener">VA</a>. No sustituye al protocolo de la unidad ni al criterio de quien canula.</p>
+    </div>
+  </div>
+  <div class="subpanel" id="sub-can-ref" hidden>
   <figure class="foto-hls foto-canulas">
     <img src="assets/canulas-hls.jpg" width="590" height="510" alt="Cánulas HLS con sus introductores: dos venosas largas con conector azul y dos arteriales con conector rojo">
     <figcaption>Cánulas HLS venosas (conector azul) y arteriales (conector rojo)</figcaption>
@@ -450,6 +477,7 @@
     </article>
   </div>
   <p class="set-fuente">Fuentes: <a href="https://www.getinge.com/sea/products/hls-cannulae/" target="_blank" rel="noopener">Getinge, cánulas HLS</a> y <a href="https://www.getinge.com/dam/hospital/documents/french/brochure_canules_hls-85135-fr.pdf" target="_blank" rel="noopener">folleto en francés</a>.</p>
+  </div>
 </section>
 
 <section class="panel" id="tab-consola">
@@ -628,6 +656,7 @@
 <script src="js/data.js?v=20261227g"></script>
 <script src="js/sim.js?v=20261226k"></script>
 <script src="js/app.js?v=20261228c"></script>
+<script src="js/canulas.js?v=20261228h"></script>
 <script src="js/calentador.js?v=20261227d"></script>
 </body>
 </html>
