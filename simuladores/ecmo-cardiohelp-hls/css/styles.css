@@ -69,6 +69,18 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .aviso a,.factores a{color:var(--accent)}
 .tabla-venosas-comparada{margin-bottom:.8rem}
 .factores{grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.sel-paciente{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.6rem 1.2rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;margin-bottom:.6rem}
+.sel-paciente input{width:6rem;min-height:2.3rem;background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:.3rem .5rem}
+.sel-paciente .btn:disabled{opacity:.45;cursor:not-allowed}
+.sel-paciente .btn[hidden]{display:none}
+.sel-pista{font-size:.84rem;color:var(--muted)}
+.sel-caja{fill:#0d1218;fill-opacity:.94;stroke:var(--c);stroke-width:1.5}
+.sel-dato{fill:var(--text);font-size:11.5px}
+.sel-dato.titulo{font-weight:800}
+.sel-sugerencia{font-size:.84rem;margin:0 0 .35rem}
+.sel-calibres button.sugerido::before{content:"★ "}
+.sel-normales{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 1rem;align-items:start}
+.sel-normales td.paciente{background:var(--accent);color:var(--accent-ink);font-weight:800}
 .sel-mandos{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-bottom:.6rem}
 .sel-etiqueta{display:block;font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.25rem}
 .sel-grupo{display:flex;flex-wrap:wrap;gap:.35rem}

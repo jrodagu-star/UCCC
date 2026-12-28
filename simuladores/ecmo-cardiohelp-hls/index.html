@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador ECMO Cardiohelp · Set HLS</title>
-<link rel="stylesheet" href="css/styles.css?v=20261228h">
+<link rel="stylesheet" href="css/styles.css?v=20261228i">
 </head>
 <body>
 <header class="topbar">
@@ -360,6 +360,13 @@
   </div>
   <div class="subpanel" id="sub-can-selector">
     <div id="selector">
+      <div class="sel-paciente">
+        <div><span class="sel-etiqueta">Paciente</span><div class="sel-grupo" id="selSexo" role="group" aria-label="Sexo"></div></div>
+        <label><span class="sel-etiqueta">Edad</span><input id="selEdad" type="number" inputmode="numeric" min="18" max="100" placeholder="años"></label>
+        <button type="button" class="btn primary" id="selCalcular">Calcular diámetros y cánulas</button>
+        <button type="button" class="btn" id="selLimpiar">Quitar cálculo</button>
+      </div>
+      <div id="selEstimado" aria-live="polite"></div>
       <div class="sel-mandos">
         <div><span class="sel-etiqueta">Configuración</span><div class="sel-grupo" id="selConfig" role="group" aria-label="Configuración"></div></div>
         <div><span class="sel-etiqueta">Accesos</span><div class="sel-grupo" id="selAcceso" role="group" aria-label="Accesos"></div></div>
@@ -376,6 +383,8 @@
           <div class="sel-fichas" id="selFichas"></div>
         </div>
       </div>
+      <h3 class="recubrimientos-titulo">Diámetros normales de los vasos por sexo y edad</h3>
+      <div class="sel-normales" id="selNormales"></div>
       <p class="set-texto">Comunes a las cánulas HLS: poliuretano reforzado con hilo plano, introductor bloqueado, marcas de profundidad, anillo de tope, inserción sobre guía de 0,038" y versiones BIOLINE (hasta 30 días con set PLS o HLS).</p>
       <p class="set-fuente">Fuentes: <a href="https://santair.gr/wp-content/uploads/2021/01/hlscannulae_mcp_br_10018_en_1_screen.pdf" target="_blank" rel="noopener">folleto de las cánulas HLS</a>, guías de ELSO <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8315725/" target="_blank" rel="noopener">VV</a> y <a href="https://doi.org/10.1097/mat.0000000000001510" target="_blank" rel="noopener">VA</a>. No sustituye al protocolo de la unidad ni al criterio de quien canula.</p>
     </div>
@@ -656,7 +665,7 @@
 <script src="js/data.js?v=20261227g"></script>
 <script src="js/sim.js?v=20261226k"></script>
 <script src="js/app.js?v=20261228c"></script>
-<script src="js/canulas.js?v=20261228h"></script>
+<script src="js/canulas.js?v=20261228i"></script>
 <script src="js/calentador.js?v=20261227d"></script>
 </body>
 </html>
