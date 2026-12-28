@@ -118,7 +118,7 @@
     },
   };
 
-  const estado = { config: 'VV', acceso: {}, serie: {}, fr: {}, diametro: {} };
+  const estado = { config: 'VV', acceso: {}, serie: {}, fr: {}, diametro: {}, sexo: '', edad: 0, calculado: false };
   const accesoActual = () => {
     const accesos = CONFIGS[estado.config].accesos;
     return accesos[estado.acceso[estado.config]] ? estado.acceso[estado.config] : Object.keys(accesos)[0];
@@ -127,16 +127,57 @@
   const serieDe = c => estado.serie[clave(c)] || Object.keys(c.series)[0];
   const frDe = c => {
     const fr = estado.fr[clave(c)];
-    return SERIES[serieDe(c)].frs.includes(fr) && ajuste(fr, c.vaso) !== 'no' ? fr : null;
+    return SERIES[serieDe(c)].frs.includes(fr) && ajuste(fr, c.vaso) !== 'no' ? fr : sugerido(c);
   };
   /* French = 3 × mm: con fr > 3·D no cabe y con fr > 2·D pasa de dos tercios del vaso. */
   function ajuste(fr, vaso) {
-    const d = estado.diametro[vaso];
+    const d = diametroDe(vaso);
     if (!d) return '';
     if (fr > 3 * d + 1e-9) return 'no';
     return fr > 2 * d + 1e-9 ? 'justa' : 'bien';
   }
   const modelo = (serie, fr) => `${serie} ${fr}${SERIES[serie].largo}`;
+
+  /* Medias en adultos, en mm. Arteria femoral común: Sandgren 1999. Vena femoral común: Fronek 2001,
+     que publica sexo y edad por separado (global 11,84). Yugular interna derecha, anteroposterior: sin
+     diferencia por sexo en J Cukurova Anesth Surg 9(3):612. */
+  const ARTERIA = [
+    { hasta: 32, texto: '18–32', hombre: 9.0, mujer: 7.5 },
+    { hasta: 53, texto: '33–53', hombre: 10.0, mujer: 8.2 },
+    { hasta: 100, texto: '54 o más', hombre: 10.4, mujer: 9.2 },
+  ];
+  const VENA_SEXO = { hombre: 12.9, mujer: 11.22 }, VENA_GLOBAL = 11.84;
+  const VENA_EDAD = [
+    { hasta: 49, texto: '18–49', media: 12.14 },
+    { hasta: 59, texto: '50–59', media: 12.15 },
+    { hasta: 69, texto: '60–69', media: 11.61 },
+    { hasta: 100, texto: '70 o más', media: 11.21 },
+  ];
+  const YUGULAR = [
+    { hasta: 50, texto: '18–50', media: 8.67 },
+    { hasta: 100, texto: '51 o más', media: 10.64 },
+  ];
+  const redondo = n => Math.round(n * 10) / 10;
+  const coma = n => String(redondo(n)).replace('.', ',');
+  const tramo = (tabla, edad) => tabla.find(t => edad <= t.hasta);
+  const venaFemoral = (sexo, fila) => redondo(VENA_SEXO[sexo] + fila.media - VENA_GLOBAL);
+  const pacienteValido = () => Boolean(estado.sexo) && estado.edad >= 18 && estado.edad <= 100;
+
+  function referencia(vaso) {
+    if (!estado.calculado || !pacienteValido()) return 0;
+    if (vaso === 'afi') return tramo(ARTERIA, estado.edad)[estado.sexo];
+    if (vaso === 'vyd') return redondo(tramo(YUGULAR, estado.edad).media);
+    return venaFemoral(estado.sexo, tramo(VENA_EDAD, estado.edad));
+  }
+  const diametroDe = vaso => estado.diametro[vaso] || referencia(vaso);
+
+  /* El mayor de la serie dentro de dos tercios del vaso; en la arteria, además, sin pasar de 17 Fr. */
+  function sugerido(c) {
+    const d = diametroDe(c.vaso);
+    if (!estado.calculado || !d) return null;
+    const tope = c.vaso === 'afi' ? Math.min(2 * d, 17) : 2 * d;
+    return SERIES[serieDe(c)].frs.filter(fr => fr <= tope + 1e-9).pop() || null;
+  }
 
   const NS = 'http://www.w3.org/2000/svg';
   function el(padre, tag, attrs = {}, texto) {
@@ -184,6 +225,21 @@
     for (const [x, y, texto, ancla] of rotulos) el(svg, 'text', { x, y, class: 'sel-rotulo', 'text-anchor': ancla || 'start' }, texto);
   }
 
+  const ROTULOS = { vfd: [2, 428], vfi: [252, 428], afi: [252, 428], vyd: [2, 84] };
+
+  function rotular(g, c, i) {
+    const serie = serieDe(c), fr = frDe(c), d = diametroDe(c.vaso);
+    const [x, y] = ROTULOS[c.vaso];
+    const lineas = [
+      `${i + 1} · ${serie}${fr ? ` ${fr} Fr` : ''}`,
+      fr ? `Ø ${MM[fr]} mm` : 'Ø sin elegir',
+      `Largo ${SERIES[serie].largo} cm`,
+    ];
+    if (d) lineas.push(`Vaso ${estado.diametro[c.vaso] ? '' : '≈ '}${coma(d)} mm`);
+    el(g, 'rect', { class: 'sel-caja', x, y, width: 106, height: 8 + lineas.length * 14, rx: 7 });
+    lineas.forEach((texto, n) => el(g, 'text', { class: 'sel-dato' + (n ? '' : ' titulo'), x: x + 7, y: y + 16 + n * 14 }, texto));
+  }
+
   function dibujarCanula(svg, c, i) {
     const serie = serieDe(c), s = SERIES[serie], fr = frDe(c);
     const puntos = c.series[serie].via;
@@ -197,6 +253,7 @@
     el(g, 'circle', { class: 'sel-conector', cx: x, cy: y, r: 11 });
     el(g, 'text', { class: 'sel-num', x, y: y + 4.5, 'text-anchor': 'middle' }, i + 1);
     el(g, 'title', {}, `${i + 1}. ${serie} en ${VASOS[c.vaso].toLowerCase()}`);
+    rotular(g, c, i);
     g.addEventListener('click', () => {
       const ficha = raiz.querySelector(`.sel-ficha[data-i="${i}"]`);
       ficha.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -214,10 +271,10 @@
   const boton = (texto, activo, datos) => `<button type="button" aria-pressed="${activo}" ${datos}>${texto}</button>`;
 
   function eleccion(c, i) {
-    const serie = serieDe(c), s = SERIES[serie], fr = frDe(c), d = estado.diametro[c.vaso];
+    const serie = serieDe(c), s = SERIES[serie], fr = frDe(c), d = diametroDe(c.vaso), propuesto = sugerido(c);
     const calibres = s.frs.map(f => {
       const a = ajuste(f, c.vaso);
-      return boton(`${f} Fr`, f === fr, `class="${a}" data-fr="${f}" data-i="${i}"${a === 'no' ? ' disabled' : ''}`);
+      return boton(`${f} Fr`, f === fr, `class="${a}${f === propuesto ? ' sugerido' : ''}" data-fr="${f}" data-i="${i}"${a === 'no' ? ' disabled' : ''}`);
     }).join('');
     const orificios = s.arterial ? '2 orificios laterales' : fr ? `${s.orificios[fr]} orificios` : `${Math.min(...Object.values(s.orificios))} a ${Math.max(...Object.values(s.orificios))} orificios`;
     const datos = [
@@ -229,7 +286,12 @@
       ['Kit de inserción', s.arterial ? 'PIK 100 (guía 100 cm)' : 'PIK 150 (guía 150 cm)'],
     ];
     const sinSitio = d && s.frs.every(f => ajuste(f, c.vaso) === 'no');
-    return `${d ? `<p class="sel-maximo">Máximo ${Math.floor(3 * d + 1e-9)} Fr · dos tercios del vaso: hasta ${Math.floor(2 * d + 1e-9)} Fr</p>` : ''}
+    const regla = c.vaso === 'afi' ? 'el mayor dentro de dos tercios del vaso, sin pasar de 17 Fr' : 'el mayor dentro de dos tercios del vaso';
+    const consejo = !estado.calculado || !d ? '' : propuesto
+      ? `<p class="sel-sugerencia">★ Sugerido: <b>${modelo(serie, propuesto)}</b>, ${regla}.</p>`
+      : '<p class="aviso">Ningún calibre de esta serie queda dentro de dos tercios del vaso.</p>';
+    return `${d ? `<p class="sel-maximo">Vaso ${coma(d)} mm (${estado.diametro[c.vaso] ? 'medido' : 'estimado por sexo y edad'}) · máximo ${Math.floor(3 * d + 1e-9)} Fr · dos tercios: hasta ${Math.floor(2 * d + 1e-9)} Fr</p>` : ''}
+      ${consejo}
       <div class="sel-grupo sel-calibres" role="group" aria-label="Calibre">${calibres}</div>
       ${sinSitio ? '<p class="aviso">Ningún calibre de esta serie cabe en un vaso de ese diámetro.</p>' : ''}
       <dl>${datos.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
@@ -243,10 +305,41 @@
       <p class="sel-punta">Punta: ${c.series[serie].punta}.</p>
       <div class="sel-grupo" role="group" aria-label="Tipo de cánula">${tipos}</div>
       <label class="sel-diametro">Diámetro del vaso por eco (mm)
-        <input type="number" inputmode="decimal" min="1" max="40" step="0.1" data-vaso="${c.vaso}" value="${estado.diametro[c.vaso] || ''}" placeholder="mm"></label>
+        <input type="number" inputmode="decimal" min="1" max="40" step="0.1" data-vaso="${c.vaso}" value="${estado.diametro[c.vaso] || ''}" placeholder="${referencia(c.vaso) ? `≈ ${coma(referencia(c.vaso))}` : 'mm'}"></label>
       <div class="sel-eleccion">${eleccion(c, i)}</div>
       ${c.nota ? `<p class="sel-nota">${c.nota}</p>` : ''}
     </article>`;
+  }
+
+  function tablaNormal(titulo, columnas, filas, nota) {
+    return `<div><h4>${titulo}</h4><div class="tabla-hls"><table>
+      <thead><tr><th scope="col">Edad (años)</th>${columnas.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead>
+      <tbody>${filas.map(([texto, celdas]) => `<tr><th scope="row">${texto}</th>${celdas.map(([v, marcada]) => `<td${marcada ? ' class="paciente"' : ''}>${coma(v)} mm</td>`).join('')}</tr>`).join('')}</tbody>
+    </table></div><p class="set-fuente">${nota}</p></div>`;
+  }
+
+  function pintarPaciente() {
+    const valido = pacienteValido();
+    raiz.querySelector('#selSexo').innerHTML = [['hombre', 'Hombre'], ['mujer', 'Mujer']].map(([k, t]) => boton(t, k === estado.sexo, `data-sexo="${k}"`)).join('');
+    raiz.querySelector('#selCalcular').disabled = !valido;
+    raiz.querySelector('#selLimpiar').hidden = !estado.calculado;
+    raiz.querySelector('#selEstimado').innerHTML = estado.calculado && valido
+      ? '<p class="aviso"><b>Diámetros estimados con medias de población.</b> Cada persona se aparta de la media: mide el vaso por ecografía y escríbelo en su ficha, que sustituye a la estimación.</p>'
+      : valido ? '' : '<p class="sel-pista">Elige sexo y edad (adultos, de 18 a 100 años) para calcular.</p>';
+
+    const marca = (tabla, fila, sexo) => valido && tramo(tabla, estado.edad) === fila && (!sexo || sexo === estado.sexo);
+    const sexos = ['hombre', 'mujer'];
+    const enlace = (doi, texto) => `<a href="https://doi.org/${doi}" target="_blank" rel="noopener">${texto}</a>`;
+    raiz.querySelector('#selNormales').innerHTML =
+      tablaNormal('Vena femoral común', ['Hombre', 'Mujer'],
+        VENA_EDAD.map(f => [f.texto, sexos.map(x => [venaFemoral(x, f), marca(VENA_EDAD, f, x)])]),
+        `${enlace('10.1067/mva.2001.113496', 'Fronek 2001')}, 1975 adultos. Combina sus medias por sexo y por edad, publicadas por separado.`) +
+      tablaNormal('Arteria femoral común', ['Hombre', 'Mujer'],
+        ARTERIA.map(f => [f.texto, sexos.map(x => [f[x], marca(ARTERIA, f, x)])]),
+        `${enlace('10.1016/S0741-5214(99)70279-X', 'Sandgren 1999')}. Grupos con edad media de 25, 40 y 67 años.`) +
+      tablaNormal('Vena yugular interna derecha', ['Hombre y mujer'],
+        YUGULAR.map(f => [f.texto, [[f.media, marca(YUGULAR, f)]]]),
+        `${enlace('10.36516/jocass.1812317', 'Estudio en 156 adultos')}. Diámetro anteroposterior en reposo, sin diferencia por sexo.`);
   }
 
   /* Lo que depende del calibre, aparte, para no repintar el campo mientras se escribe. */
@@ -264,6 +357,8 @@
     const elegidas = acceso.canulas.map((c, i) => `<li><span class="sel-badge ${c.rol}">${i + 1}</span>${frDe(c) ? modelo(serieDe(c), frDe(c)) : `${serieDe(c)} · falta el calibre`}</li>`);
     if (acceso.distal) elegidas.push('<li><span class="sel-badge distal">+</span>Perfusión distal 6–8 Fr</li>');
     raiz.querySelector('#selResumen').innerHTML = elegidas.join('');
+    raiz.querySelectorAll('input[data-vaso]').forEach(campo => { campo.placeholder = referencia(campo.dataset.vaso) ? `≈ ${coma(referencia(campo.dataset.vaso))}` : 'mm'; });
+    pintarPaciente();
   }
 
   function pintar() {
@@ -284,18 +379,30 @@
   raiz.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
-    const { config, acceso, serie, fr, i } = b.dataset;
+    if (b.id === 'selCalcular' || b.id === 'selLimpiar') {
+      estado.calculado = b.id === 'selCalcular';
+      estado.fr = {};
+      pintar();
+      return;
+    }
+    const { config, acceso, serie, fr, sexo, i } = b.dataset;
     const canula = i === undefined ? null : CONFIGS[estado.config].accesos[accesoActual()].canulas[i];
     if (config) estado.config = config;
     if (acceso) estado.acceso[estado.config] = acceso;
     if (serie) estado.serie[clave(canula)] = serie;
     if (fr) estado.fr[clave(canula)] = Number(fr);
-    const atributo = ['config', 'acceso', 'serie', 'fr'].find(a => b.dataset[a] !== undefined);
+    if (sexo) estado.sexo = sexo;
+    const atributo = ['config', 'acceso', 'serie', 'fr', 'sexo'].find(a => b.dataset[a] !== undefined);
     pintar();
     raiz.querySelector(`button[data-${atributo}="${b.dataset[atributo]}"]${i === undefined ? '' : `[data-i="${i}"]`}`)?.focus({ preventScroll: true });
   });
 
   raiz.addEventListener('input', e => {
+    if (e.target.id === 'selEdad') {
+      estado.edad = Number(e.target.value);
+      pintarEleccion();
+      return;
+    }
     const campo = e.target.closest('input[data-vaso]');
     if (!campo) return;
     const d = Number(campo.value);
