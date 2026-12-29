@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador ECMO Cardiohelp · Set HLS</title>
-<link rel="stylesheet" href="css/styles.css?v=20261228i">
+<link rel="stylesheet" href="css/styles.css?v=20261229b">
 </head>
 <body>
 <header class="topbar">
@@ -614,12 +614,7 @@
   <div class="device-top"><span>CARDIOHELP · PARÁMETROS A VIGILAR</span><div class="leds"><i class="led on" title="Red"></i><i class="led bat" title="Batería"></i></div></div>
   <p class="alarma-caso" id="alarmaCaso" role="status"></p>
   <iframe class="consola-marco" id="consola" src="../cardiohelp/index.html?v=20261228e&amp;caso" title="Consola Cardiohelp del simulador"></iframe>
-  <div class="watch-pressures" aria-label="Presiones del circuito">
-    <div><span>Pven</span><b data-k="pven">—</b></div>
-    <div><span>Pint</span><b data-k="pint">—</b></div>
-    <div><span>Part</span><b data-k="part">—</b></div>
-    <div><span>ΔP</span><b data-k="dp">—</b></div>
-  </div>
+  <div class="pres-bars" id="presBars" aria-label="Presiones del circuito"></div>
   <div class="watch-pressures watch-blood" aria-label="Parámetros de la sangre">
     <div><span>SvO₂</span><b data-k="svo2">—</b></div>
     <div><span>Hb</span><b data-k="hb">—</b></div>
@@ -665,7 +660,8 @@
 <div class="toast" id="toast" role="status"></div>
 <script src="js/data.js?v=20261227g"></script>
 <script src="js/sim.js?v=20261226k"></script>
-<script src="js/app.js?v=20261228c"></script>
+<script src="js/presiones.js?v=20261229b"></script>
+<script src="js/app.js?v=20261229b"></script>
 <script src="js/canulas.js?v=20261228i"></script>
 <script src="js/calentador.js?v=20261227d"></script>
 </body>
