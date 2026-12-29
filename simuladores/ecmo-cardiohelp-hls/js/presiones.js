@@ -45,5 +45,17 @@ const BarrasPresion = (() => {
     barra.setAttribute('aria-valuetext', `${v} mmHg, ${texto.toLowerCase()}`);
   }
 
-  return { crear, poner };
+  function rotular(esquema, k, valor) {
+    const rotulo = esquema.querySelector(`[data-r="${k}"]`);
+    const v = Math.round(valor);
+    if (rotulo.dataset.v === String(v)) return;
+    rotulo.dataset.v = v;
+    const [clase, texto] = estado(PRESIONES.find(x => x.k === k), v);
+    rotulo.setAttribute('class', 'ep es-' + clase);
+    const cifraEl = rotulo.querySelector('.rot-valor');
+    cifraEl.textContent = cifra(v);
+    cifraEl.setAttribute('aria-label', `${v} mmHg, ${texto.toLowerCase()}`);
+  }
+
+  return { crear, poner, rotular };
 })();

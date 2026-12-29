@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador ECMO Cardiohelp · Set HLS</title>
-<link rel="stylesheet" href="css/styles.css?v=20261229b">
+<link rel="stylesheet" href="css/styles.css?v=20261229d">
 </head>
 <body>
 <header class="topbar">
@@ -494,6 +494,7 @@
   <div class="section-head"><h2>Consola Cardiohelp</h2><p>Enciende, navega y gira la rueda sobre la consola: pestañas de presiones y eslabones, menú de terapias, batería, alarmas y calibraciones, y global override (triángulo y S). Las lecturas son las del caso cargado. El mezclador marca la FdO₂ y los caudalímetros, el sweep. El calentador HU 35 se enciende con su botón redondo y la temperatura se ajusta con las flechas.</p></div>
   <div class="console-layout">
     <div id="slotConsola"></div>
+    <div class="consola-lado">
     <aside class="info-card">
       <p class="eyebrow">Cómo leerla</p>
       <h3>Parámetros</h3>
@@ -508,6 +509,32 @@
       <details class="par" name="par"><summary>Hb, Hct y temperaturas</summary><p>Sonda venosa y sensor arterial. Se leen debajo de la consola.</p></details>
       <details class="par" name="par"><summary>FdO₂ y sweep</summary><p>La <strong>FdO₂</strong> del mezclador oxigena; el <strong>sweep</strong> de los caudalímetros elimina CO₂.</p></details>
     </aside>
+    <figure class="info-card esquema-presiones">
+      <p class="eyebrow">Esquema del circuito</p>
+      <svg id="esquemaPresiones" viewBox="0 0 1024 683" role="group" aria-label="Circuito ECMO con las presiones Pven, Pint y Part de la consola">
+        <image href="assets/esquema-presiones.jpg" width="1024" height="683"/>
+        <g class="ep" data-r="pven" transform="translate(163 306)">
+          <rect width="156" height="84" rx="7"/>
+          <text class="rot-nombre" x="78" y="23">Pven = P1</text>
+          <text class="rot-valor" x="78" y="55">—</text>
+          <text class="rot-normal" x="78" y="76">normal −50 a −100</text>
+        </g>
+        <g class="ep" data-r="pint" transform="translate(316 232)">
+          <rect width="156" height="84" rx="7"/>
+          <text class="rot-nombre" x="78" y="23">Pint = P2</text>
+          <text class="rot-valor" x="78" y="55">—</text>
+          <text class="rot-normal" x="78" y="76">normal 250 a 350</text>
+        </g>
+        <g class="ep" data-r="part" transform="translate(751 334)">
+          <rect width="156" height="84" rx="7"/>
+          <text class="rot-nombre" x="78" y="23">Part = P3</text>
+          <text class="rot-valor" x="78" y="55">—</text>
+          <text class="rot-normal" x="78" y="76">normal 200 a 300</text>
+        </g>
+      </svg>
+      <figcaption class="muted small">Pven, Pint y Part muestran en mmHg el valor actual de la consola. En ámbar o rojo, fuera del rango normal.</figcaption>
+    </figure>
+    </div>
   </div>
 </section>
 
@@ -660,8 +687,8 @@
 <div class="toast" id="toast" role="status"></div>
 <script src="js/data.js?v=20261227g"></script>
 <script src="js/sim.js?v=20261226k"></script>
-<script src="js/presiones.js?v=20261229b"></script>
-<script src="js/app.js?v=20261229b"></script>
+<script src="js/presiones.js?v=20261229d"></script>
+<script src="js/app.js?v=20261229d"></script>
 <script src="js/canulas.js?v=20261228i"></script>
 <script src="js/calentador.js?v=20261229c"></script>
 </body>
