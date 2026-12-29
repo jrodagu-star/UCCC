@@ -149,6 +149,7 @@ function paintPatient() {
   $('#sweepOut').textContent = m.sweep.toFixed(1).replace('.', ',') + ' L/min';
   const press = $('#device');
   for (const k of ['pven', 'pint', 'part', 'dp']) BarrasPresion.poner(press, k, m[k]);
+  for (const k of ['pven', 'pint', 'part']) BarrasPresion.rotular($('#esquemaPresiones'), k, m[k]);
   const setB = (k, text, warn) => {
     const el = press.querySelector(`[data-k="${k}"]`);
     el.textContent = text;

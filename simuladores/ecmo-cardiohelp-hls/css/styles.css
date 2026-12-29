@@ -199,6 +199,18 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .pres-escala{position:relative;height:1.05rem;margin-top:.2rem;color:#8aa0ae;font:.66rem var(--mono)}
 .pres-escala i{position:absolute;transform:translateX(-50%);font-style:normal}
 .pres-estado{font-size:.72rem;font-weight:700;color:var(--estado)}
+.consola-lado{display:flex;flex-direction:column;gap:.9rem;min-width:0}
+.esquema-presiones{margin:0}
+.esquema-presiones svg{display:block;width:100%;height:auto;border-radius:8px}
+.esquema-presiones figcaption{margin-top:.5rem}
+.ep{--tinta:#14528f}
+.ep.es-aviso{--tinta:#8a5200}
+.ep.es-mal{--tinta:#b8211b}
+.ep rect{fill:#fff;stroke:var(--tinta);stroke-width:3}
+.ep text{fill:var(--tinta);text-anchor:middle;font-family:var(--font)}
+.ep .rot-nombre{font-size:21px;font-weight:600}
+.ep .rot-valor{font:800 32px var(--mono)}
+.ep .rot-normal{fill:#44525e;font-size:15px}
 .gas-panel{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.55rem}
 .gas-panel .gas-card{flex:1 1 150px}
 .gas-panel .heater-card{flex:4 1 340px}
