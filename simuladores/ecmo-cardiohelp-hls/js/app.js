@@ -148,15 +148,7 @@ function paintPatient() {
   $('#fdo2Out').textContent = Math.round(m.fdo2) + ' %';
   $('#sweepOut').textContent = m.sweep.toFixed(1).replace('.', ',') + ' L/min';
   const press = $('#device');
-  const setP = (k, v, warn) => {
-    const el = press.querySelector(`[data-k="${k}"]`);
-    el.textContent = Math.round(v) + ' mmHg';
-    el.classList.toggle('warn', !!warn);
-  };
-  setP('pven', m.pven, m.pven < -100);
-  setP('pint', m.pint, m.pint > 350);
-  setP('part', m.part, m.part > 300);
-  setP('dp', m.dp, m.dp > 50);
+  for (const k of ['pven', 'pint', 'part', 'dp']) BarrasPresion.poner(press, k, m[k]);
   const setB = (k, text, warn) => {
     const el = press.querySelector(`[data-k="${k}"]`);
     el.textContent = text;
@@ -558,6 +550,7 @@ loadProc(PROCEDURES[0].id);
 buildManejo();
 buildVisor();
 engine.renderList();
+BarrasPresion.crear($('#presBars'));
 engine.load('va-normal');
 placeConsole('sim');
 

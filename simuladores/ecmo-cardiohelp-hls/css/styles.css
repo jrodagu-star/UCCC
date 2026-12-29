@@ -186,6 +186,19 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .watch-pressures span{display:block;color:#8aa0ae;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase}
 .watch-pressures b{font-family:var(--mono);font-size:.95rem}
 .watch-pressures b.warn{color:#ffb15a}
+.pres-bars{display:grid;grid-template-columns:1fr 1fr;gap:.35rem;margin-top:.5rem}
+.pres{--estado:var(--ok);background:#121a22;border:1px solid #314252;border-radius:8px;padding:.35rem .6rem}
+.pres.es-aviso{--estado:var(--amber)}
+.pres.es-mal{--estado:var(--bad);border-color:var(--bad)}
+.pres p{margin:0}
+.pres-cab{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0 .4rem}
+.pres-cab span{color:#8aa0ae;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase}
+.pres-cab b{font-family:var(--mono);font-size:1.05rem;color:var(--estado)}
+.pres-barra{position:relative;height:11px;margin-top:.4rem;border-radius:6px;background:linear-gradient(to right,var(--c-bajo) 0 var(--lo),var(--ok) var(--lo) var(--hi),var(--c-alto) var(--hi) 100%)}
+.pres-marca{position:absolute;left:0;top:-4px;bottom:-4px;width:5px;margin-left:-2.5px;background:#fff;border:1px solid #000;border-radius:3px;transition:left .15s linear}
+.pres-escala{position:relative;height:1.05rem;margin-top:.2rem;color:#8aa0ae;font:.66rem var(--mono)}
+.pres-escala i{position:absolute;transform:translateX(-50%);font-style:normal}
+.pres-estado{font-size:.72rem;font-weight:700;color:var(--estado)}
 .gas-panel{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.55rem}
 .gas-panel .gas-card{flex:1 1 150px}
 .gas-panel .heater-card{flex:4 1 340px}
