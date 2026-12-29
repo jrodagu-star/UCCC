@@ -70,4 +70,4 @@ main{width:min(100%,1298px,calc((100vh - 96px) * 1298 / 790));min-width:300px}
 html.caso{overflow:hidden}
 html.caso body{min-height:0;display:block;padding:0;background:transparent}
 html.caso main{width:100%;min-width:0}
-html.caso #reiniciar,html.caso #red,html.demo .pie{display:none}
+html.caso #reiniciar,html.caso #red{display:none}

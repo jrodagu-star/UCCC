@@ -98,7 +98,6 @@
   });
 
   document.documentElement.classList.add('caso');
-  if (parametros.has('demo')) document.documentElement.classList.add('demo');
   ESTADOS.principal.texto = 'Pantalla principal con las lecturas del caso.';
   ir('principal');
 
