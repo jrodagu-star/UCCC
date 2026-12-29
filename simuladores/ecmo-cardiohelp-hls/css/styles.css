@@ -155,10 +155,13 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .lienzo circle{fill:#ffe600;stroke:#000;stroke-width:2}
 .rotulo{position:absolute;transform:translate(-50%,-50%);width:max-content;max-width:25%;padding:.3rem .5rem;background:rgba(10,16,22,.92);color:#fff;border:2px solid #ffe600;border-radius:8px;font-size:.85rem;font-weight:650;line-height:1.25;text-align:center}
 .rotulo b,.leyenda{display:none}
+.rotulo.num{width:1.7rem;height:1.7rem;max-width:none;padding:0;border:1px solid #000;border-radius:50%;background:#ffe600;color:#000;font-size:.88rem;line-height:1.6rem}
+.rotulo.num b{display:block}
 @container (max-width:620px){
   .rotulo{width:1.35rem;height:1.35rem;max-width:none;padding:0;border:1px solid #000;border-radius:50%;background:#ffe600;color:#000;font-size:.78rem;line-height:1.25rem}
   .rotulo b{display:block}
   .rotulo span{display:none}
+  .rotulo.num{width:1.35rem;height:1.35rem;font-size:.78rem;line-height:1.25rem}
   .leyenda{display:block;margin:0;padding:0 .7rem .6rem 2rem;font-size:.85rem}
 }
 @media (max-width:700px){
