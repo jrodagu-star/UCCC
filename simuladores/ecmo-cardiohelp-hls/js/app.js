@@ -6,9 +6,7 @@ const STORE = 'uccc-ecmo-cardiohelp-hls';
 let tab = 'inicio';
 let modePref = 'va';
 const model = new EcmoModel();
-const heroModel = new EcmoModel();
 const consola = $('#consola');
-const heroConsola = $('#heroConsola');
 let situacion = null; // pantalla abierta en la consola, para recuperarla al cambiar de pestaña
 let giro = 0;
 let giroT;
@@ -114,14 +112,11 @@ function girarRueda(cambio) {
 window.addEventListener('message', (e) => {
   const d = e.data;
   if (d?.canal !== 'cardiohelp') return;
-  const marco = [consola, heroConsola].find(f => f.contentWindow === e.source);
-  if (!marco) return;
-  if (d.tipo === 'alto') marco.style.height = d.alto + 'px';
-  else if (marco === heroConsola) {
-    if (d.tipo === 'listo') { enviado.delete(marco); enviarConsola(marco, heroModel); }
-  } else if (d.tipo === 'listo') {
-    enviado.delete(marco);
-    enviarConsola(marco, model, situacion);
+  if (e.source !== consola.contentWindow) return;
+  if (d.tipo === 'alto') consola.style.height = d.alto + 'px';
+  else if (d.tipo === 'listo') {
+    enviado.delete(consola);
+    enviarConsola(consola, model, situacion);
   } else if (d.tipo === 'vista') situacion = d.situacion;
   else if (d.tipo === 'girar') girarRueda(d.cambio);
   else if (d.tipo === 'terapia') $(`[data-mode="${d.modo}"]`)?.click();
@@ -559,7 +554,6 @@ let last = performance.now();
 function loop(now) {
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
   if (tab === 'sim' || tab === 'consola') { model.tick(dt); paintPatient(); }
-  if (tab === 'inicio') { heroModel.tick(dt); enviarConsola(heroConsola, heroModel); }
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);

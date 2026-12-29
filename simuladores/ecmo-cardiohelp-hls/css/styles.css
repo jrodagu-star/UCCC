@@ -174,9 +174,9 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:1.2rem;align-items:center;margin-bottom:1.1rem}
 .lead{color:var(--muted);font-size:1.02rem}
 .hero-cta{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
-.hero-screen{background:#071018;border:1px solid var(--line);border-radius:14px;padding:.6rem}
+.hero-screen{background:#30343a;border:1px solid var(--line);border-radius:14px;padding:.6rem}
 .consola-marco{display:block;width:100%;aspect-ratio:1298/830;border:0;color-scheme:normal}
-.hero-screen .consola-marco{aspect-ratio:1298/790;pointer-events:none}
+.hero-screen img{display:block;width:auto;height:auto;max-width:100%;max-height:640px;margin:0 auto}
 .alarma-caso{margin:0 0 .45rem;padding:.35rem .6rem;border:1px solid #314252;border-radius:8px;background:#121a22;color:var(--muted);font-weight:700;font-size:.85rem}
 .alarma-caso.alta{background:#8d1e24;border-color:#8d1e24;color:#fff}
 .alarma-caso.media{background:#7a5a12;border-color:#7a5a12;color:#fff}
