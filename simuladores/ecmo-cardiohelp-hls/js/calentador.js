@@ -5,8 +5,9 @@ const raiz = document.querySelector('#calentador');
 if (!raiz) return;
 
 const PASO = 0.1;
+/* La columna va de 0 (marca inferior) a 1 (marca superior): sube al encender y baja al apagar. */
 const st = {
-  fase: 'off', t: 0, real: 25.3, consigna: 35, nivel: 0.69, destino: 0.69,
+  fase: 'off', t: 0, real: 25.3, consigna: 35, nivel: 0, agua: 1,
   espera38: false, armado: 0, sujeto38: false, silencio: 0, aviso: '', tAviso: 0, reloj: 0,
 };
 
@@ -78,7 +79,7 @@ raiz.innerHTML = `
 
 const q = (s) => raiz.querySelector(s);
 const encendido = () => st.fase !== 'off';
-const faltaAgua = () => st.nivel < 0;
+const faltaAgua = () => st.agua < 0;
 const alarma = () => st.fase === 'marcha' && (st.espera38 || faltaAgua());
 const avisar = (texto) => { st.aviso = texto; st.tAviso = 5; };
 
@@ -125,7 +126,7 @@ function pintar() {
   const lecturas = { real: st.real, consigna: st.consigna };
   const texto = pantalla();
   const y = 410 - st.nivel * 285;
-  const clave = [st.fase, st.real.toFixed(1), st.consigna.toFixed(1), texto, y.toFixed(1), alarma(), estado()].join('|');
+  const clave = [st.fase, st.real.toFixed(1), st.consigna.toFixed(1), texto, y.toFixed(1), st.agua, alarma(), estado()].join('|');
   if (clave === pintado) return;
   pintado = clave;
   Object.entries(lecturas).forEach(([id, valor]) => {
@@ -145,8 +146,10 @@ function pintar() {
   q('#huEstado').textContent = estado();
   q('#huEstado').classList.toggle('alarma', alarma());
   q('#huNivelTexto').textContent = faltaAgua() ? 'Nivel de agua por debajo de la marca inferior.'
-    : st.nivel < 0.9 ? 'Nivel de agua: la columna amarilla debe llegar a la marca superior.'
-      : 'Nivel de agua correcto: la columna llega arriba.';
+    : !encendido() ? 'Al encender, la columna de agua sube desde la marca inferior.'
+      : st.nivel < st.agua - 0.005 ? 'El agua está subiendo…'
+        : st.nivel < 0.99 ? 'Nivel de agua bajo: la columna no llega a la marca superior.'
+          : 'Nivel de agua correcto: la columna llega arriba.';
 }
 
 function paso() {
@@ -155,7 +158,8 @@ function paso() {
   st.tAviso = Math.max(0, st.tAviso - PASO);
   st.silencio = Math.max(0, st.silencio - PASO);
   if (!st.sujeto38) st.armado = Math.max(0, st.armado - PASO);
-  st.nivel += Math.max(-0.06, Math.min(0.03, st.destino - st.nivel));
+  const destino = encendido() ? st.agua : Math.min(st.agua, 0);
+  st.nivel += Math.max(-0.03, Math.min(0.016, destino - st.nivel));
   if (st.fase === 'test' && st.t >= 3) { st.fase = 'ok'; st.t = 0; }
   else if (st.fase === 'ok' && st.t >= 1.5) st.fase = 'marcha';
   if (st.fase === 'off') st.real = Math.max(Math.min(st.real, 25.3), st.real - 0.03 * PASO);
@@ -213,10 +217,10 @@ raiz.querySelectorAll('.hk').forEach(k => {
 
 q('#huLlenar').onclick = () => {
   if (encendido()) avisar('El manual pide rellenar con el calentador apagado y desenchufado.');
-  else st.destino = 0.96;
+  else st.agua = 1;
   pintar();
 };
-q('#huVaciar').onclick = () => { st.destino = Math.max(-0.15, st.destino - 0.4); pintar(); };
+q('#huVaciar').onclick = () => { st.agua = Math.max(-0.15, st.agua - 0.4); pintar(); };
 
 pintar();
 setInterval(paso, PASO * 1000);
