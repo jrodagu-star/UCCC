@@ -322,6 +322,25 @@ const SCENARIOS = [
    En el equipo real mandan las instrucciones de uso y el procedimiento de la unidad. */
 const PROCEDURES = [
   {
+    id: 'crrt',
+    name: 'Hemofiltración con Prismaflex',
+    goal: 'Conectar la Prismaflex al set HLS después de la bomba: acceso tras el oxigenador y retorno antes. Debajo tienes el resumen y las fotos.',
+    steps: [
+      { a: 'crrt-material', label: 'Preparar entre dos personas el campo estéril, 2 jeringas de 10 ml y tapones rojos' },
+      { a: 'crrt-burbuja', label: 'Comprobar el ajuste de la intervención de burbujas arteriales según el protocolo de la unidad' },
+      { a: 'crrt-aspirar', label: 'Aspirar los conectores Luer del oxigenador, sin lavar nunca hacia el circuito' },
+      { a: 'crrt-acceso', label: 'Conectar la línea de acceso (roja) al puerto de después del oxigenador' },
+      { a: 'crrt-retorno', label: 'Conectar la línea de retorno (azul) al puerto de antes del oxigenador' },
+      { a: 'crrt-iniciar', label: 'Abrir llaves y pinzas, iniciar la terapia y vigilar las presiones de la Prismaflex' },
+    ],
+    distractors: ['crrt-lavar', 'crrt-antes-bomba', 'crrt-retorno-post'],
+    wrong: {
+      'crrt-lavar': 'En los Luer solo se aspira. Lavar hacia el circuito puede meter aire.',
+      'crrt-antes-bomba': 'Antes de la bomba la presión es negativa y puede entrar aire. El hemofiltro va siempre después de la bomba.',
+      'crrt-retorno-post': 'El retorno va antes del oxigenador, que retiene las microburbujas. Después es solo un rescate si las presiones no se controlan.',
+    },
+  },
+  {
     id: 'montaje',
     name: 'Montaje y conexiones',
     goal: 'Dejar el módulo HLS encajado y con sensores, gas y bandeja conectados antes de inicializar.',
@@ -442,25 +461,6 @@ const PROCEDURES = [
       'cebar-pasivo': 'El paciente ya está conectado. No se vuelve al cebado.',
       'calibrar-flujo': 'En esta emergencia se recupera el giro. La calibración de flujo no es el primer paso.',
       'quitar-pinza': 'Las pinzas se quitan cuando el módulo ya está en el mando de emergencia.',
-    },
-  },
-  {
-    id: 'crrt',
-    name: 'Conexión de hemofiltro (Prismaflex)',
-    goal: 'Conectar la Prismaflex al set HLS después de la bomba: acceso tras el oxigenador y retorno antes. Debajo tienes el resumen y las fotos.',
-    steps: [
-      { a: 'crrt-material', label: 'Preparar entre dos personas el campo estéril, 2 jeringas de 10 ml y tapones rojos' },
-      { a: 'crrt-burbuja', label: 'Comprobar el ajuste de la intervención de burbujas arteriales según el protocolo de la unidad' },
-      { a: 'crrt-aspirar', label: 'Aspirar los conectores Luer del oxigenador, sin lavar nunca hacia el circuito' },
-      { a: 'crrt-acceso', label: 'Conectar la línea de acceso (roja) al puerto de después del oxigenador' },
-      { a: 'crrt-retorno', label: 'Conectar la línea de retorno (azul) al puerto de antes del oxigenador' },
-      { a: 'crrt-iniciar', label: 'Abrir llaves y pinzas, iniciar la terapia y vigilar las presiones de la Prismaflex' },
-    ],
-    distractors: ['crrt-lavar', 'crrt-antes-bomba', 'crrt-retorno-post'],
-    wrong: {
-      'crrt-lavar': 'En los Luer solo se aspira. Lavar hacia el circuito puede meter aire.',
-      'crrt-antes-bomba': 'Antes de la bomba la presión es negativa y puede entrar aire. El hemofiltro va siempre después de la bomba.',
-      'crrt-retorno-post': 'El retorno va antes del oxigenador, que retiene las microburbujas. Después es solo un rescate si las presiones no se controlan.',
     },
   },
 ];

@@ -273,6 +273,7 @@ function renderProc() {
   $('#procGoal').textContent = p.goal;
   const crrt = p.id === 'crrt';
   $('#procGuia').hidden = !crrt;
+  $('#crrtApoyo').hidden = !crrt;
   $('#crrtSeguridad').hidden = !crrt;
   $('#procSeguridad').hidden = crrt;
   const alarm = $('#procAlarm');
