@@ -316,7 +316,6 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 #slotSim .col-consola{grid-area:consola;padding:.3rem .3rem 0}
 #slotSim .col-monitores{grid-area:monitores}
 #slotSim .col-lado{grid-area:lado}
-#slotSim #respiradorFoto{width:72%;align-self:center}
 #slotSim .watch-pressures.watch-blood{grid-template-columns:repeat(3,1fr)}
 #slotSim .device-top{grid-area:top}
 #slotSim .alarma-caso{grid-area:alarma}
@@ -459,7 +458,6 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
   #slotSim .col-monitores{margin-top:.5rem}
   #slotSim .col-lado{flex-direction:column;align-items:stretch}
   #slotSim .col-lado>*{flex:none;max-width:none}
-  #slotSim #respiradorFoto{width:85%}
   #slotSim .gas-panel{justify-content:center}
   #slotSim .gas-panel .gas-card{flex:0 1 130px}
   main{padding:.75rem}
