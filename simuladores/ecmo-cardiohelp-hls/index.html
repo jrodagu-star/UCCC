@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador ECMO Cardiohelp · Set HLS</title>
-<link rel="stylesheet" href="css/styles.css?v=20261230n">
+<link rel="stylesheet" href="css/styles.css?v=20261230o">
 </head>
 <body>
 <header class="topbar">
@@ -739,11 +739,23 @@
       </div>
     </div>
     <aside>
+      <div class="equipos">
+        <button class="foto-equipo" id="monitorFoto" type="button" aria-label="Ampliar la foto del monitor del paciente">
+          <img src="assets/monitor-paciente.webp?v=20261230o" width="750" height="561" alt="">
+          <span>Monitor</span>
+        </button>
+        <button class="foto-equipo" id="respiradorFoto" type="button" aria-label="Ampliar la foto del respirador">
+          <img src="assets/respirador.webp?v=20261230o" width="607" height="1425" alt="">
+          <span>Respirador</span>
+        </button>
+      </div>
       <button class="foto-paciente" id="pacienteFoto" type="button" aria-label="Ampliar la foto del circuito completo en el paciente">
         <img src="assets/ecmo-paciente.jpg" width="654" height="480" alt="">
         <span>Circuito del paciente</span>
       </button>
       <div hidden>
+        <figure class="equipo-figura" id="monitorFigura"><img src="assets/monitor-paciente.webp?v=20261230o" width="750" height="561" alt="Monitor de paciente con ECG, presión arterial, pulsioximetría y respiración"><figcaption>Monitor de paciente Nihon Kohden Life Scope.</figcaption></figure>
+        <figure class="equipo-figura" id="respiradorFigura"><img src="assets/respirador.webp?v=20261230o" width="607" height="1425" alt="Respirador en su carro con pantalla, humidificador y tubuladuras"><figcaption>Respirador Hamilton-S1 con humidificador y tubuladuras.</figcaption></figure>
         <figure id="pacienteFigura"><img src="assets/ecmo-paciente.jpg" width="654" height="480" alt="Paciente en la cama con cánulas femorales conectadas al equipo de ECMO"><figcaption>Circuito completo: cánulas femorales, líneas y oxigenador en el carro, junto a la cama.</figcaption></figure>
       </div>
       <div class="case-card">
@@ -862,7 +874,7 @@
 <script src="js/data.js?v=20261230m"></script>
 <script src="js/sim.js?v=20261226k"></script>
 <script src="js/presiones.js?v=20261229d"></script>
-<script src="js/app.js?v=20261230m"></script>
+<script src="js/app.js?v=20261230o"></script>
 <script src="js/canulas.js?v=20261228i"></script>
 <script src="js/calentador.js?v=20261229c"></script>
 </body>

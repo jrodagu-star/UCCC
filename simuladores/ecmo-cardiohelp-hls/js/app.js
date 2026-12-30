@@ -584,6 +584,8 @@ function buildMiniaturas() {
 }
 $('#crrtApoyo').onclick = () => ampliar($('#crrtApoyoFigura'));
 $('#pacienteFoto').onclick = () => ampliar($('#pacienteFigura'));
+$('#monitorFoto').onclick = () => ampliar($('#monitorFigura'));
+$('#respiradorFoto').onclick = () => ampliar($('#respiradorFigura'));
 $('#ampliadaCerrar').onclick = () => $('#ampliada').close();
 // Un clic en el fondo oscuro llega con el propio diálogo como destino.
 $('#ampliada').onclick = (e) => { if (e.target === $('#ampliada')) $('#ampliada').close(); };

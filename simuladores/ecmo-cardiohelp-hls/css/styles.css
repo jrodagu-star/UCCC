@@ -50,6 +50,12 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .foto-hls{margin:0;background:#fff;border-radius:var(--radius);overflow:hidden;text-align:center}
 .foto-hls img{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
 .foto-hls figcaption{padding:.5rem;color:#24303a;font-weight:650}
+.equipos{display:flex;gap:.4rem;max-width:320px;margin:0 auto .4rem}
+.foto-equipo{flex:1.9 1 0;display:flex;flex-direction:column;align-items:center;gap:.25rem;min-width:0;padding:.35rem;background:#30333a;border:2px solid var(--line2);border-radius:var(--radius);color:#fff;font-weight:700;font-size:.85rem}
+.foto-equipo+.foto-equipo{flex-grow:1}
+.foto-equipo:hover,.foto-equipo:focus-visible{border-color:var(--accent)}
+.foto-equipo img{display:block;width:100%;height:130px;object-fit:contain}
+.visor-grande figure.equipo-figura{background:#30333a}
 .foto-paciente{display:block;width:100%;max-width:320px;margin:0 auto .6rem;padding:.35rem;background:#fff;border:2px solid var(--line2);border-radius:var(--radius);color:#24303a;font-weight:700;font-size:.85rem}
 .foto-paciente:hover,.foto-paciente:focus-visible{border-color:var(--accent)}
 .foto-paciente img{display:block;width:100%;height:auto}
