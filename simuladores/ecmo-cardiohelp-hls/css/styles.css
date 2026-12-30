@@ -50,13 +50,11 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .foto-hls{margin:0;background:#fff;border-radius:var(--radius);overflow:hidden;text-align:center}
 .foto-hls img{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
 .foto-hls figcaption{padding:.5rem;color:#24303a;font-weight:650}
-.equipos{display:flex;gap:.4rem;max-width:320px;margin:0 auto .4rem}
-.foto-equipo{flex:1.9 1 0;display:flex;flex-direction:column;align-items:center;gap:.25rem;min-width:0;padding:.35rem;background:#30333a;border:2px solid var(--line2);border-radius:var(--radius);color:#fff;font-weight:700;font-size:.85rem}
-.foto-equipo+.foto-equipo{flex-grow:1}
+.foto-equipo{display:block;width:100%;padding:.35rem;background:#121a22;border:2px solid #314252;border-radius:10px;color:#c5d2dc;font-weight:700;font-size:.8rem;text-align:center}
 .foto-equipo:hover,.foto-equipo:focus-visible{border-color:var(--accent)}
-.foto-equipo img{display:block;width:100%;height:130px;object-fit:contain}
+.foto-equipo img{display:block;width:100%;height:auto}
 .visor-grande figure.equipo-figura{background:#30333a}
-.foto-paciente{display:block;width:100%;max-width:320px;margin:0 auto .6rem;padding:.35rem;background:#fff;border:2px solid var(--line2);border-radius:var(--radius);color:#24303a;font-weight:700;font-size:.85rem}
+.foto-paciente{display:block;width:100%;max-width:320px;margin:0 auto;padding:.35rem;background:#fff;border:2px solid var(--line2);border-radius:var(--radius);color:#24303a;font-weight:700;font-size:.85rem}
 .foto-paciente:hover,.foto-paciente:focus-visible{border-color:var(--accent)}
 .foto-paciente img{display:block;width:100%;height:auto}
 .recubrimientos-titulo{margin:1.1rem 0 .6rem}
@@ -299,25 +297,37 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .knob-row{display:flex;align-items:center;gap:.4rem;margin-top:.55rem}
 .knob-row output{font-family:var(--mono);min-width:5.5rem}
 
-.sim-layout{grid-template-columns:190px minmax(0,1fr) 250px}
+.sim-layout{grid-template-columns:190px minmax(0,1fr)}
+.sim-centro{min-width:0}
+.caso-banda{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.5rem 1.4rem;margin-bottom:.7rem;padding:.65rem .85rem}
+.caso-banda h3,.caso-banda p{margin:0 0 .25rem}
+.caso-banda .case-tools{margin-top:.35rem}
+.caso-banda>div{flex:1 1 320px}
+.caso-banda .gasos{flex:0 1 340px;margin:0}
+.sim-seguimiento{display:flex;flex-direction:column;gap:.7rem;min-width:0}
+.col-dev{display:contents}
+#slotConsola .solo-sim,#slotSim .solo-consola{display:none}
 .patient.patient-monitor{display:none}
-#slotSim .device{display:grid;grid-template-columns:minmax(0,1fr) clamp(170px,26%,230px);column-gap:.6rem;align-content:start;grid-template-areas:"top top" "alarma alarma" "consola gas" "presiones paciente" "sangre paciente" "rueda paciente" "botones botones"}
+#slotSim .device{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) clamp(170px,19%,250px);column-gap:.6rem;align-content:start;grid-template-areas:"top top top" "alarma alarma alarma" "consola monitores lado" "botones botones botones"}
+#slotSim .col-dev{display:flex;flex-direction:column;gap:.5rem;min-width:0}
+#slotSim .col-consola{grid-area:consola;padding:.3rem .3rem 0}
+#slotSim .col-monitores{grid-area:monitores}
+#slotSim .col-lado{grid-area:lado}
+#slotSim #respiradorFoto{width:72%;align-self:center}
+#slotSim .watch-pressures.watch-blood{grid-template-columns:repeat(3,1fr)}
 #slotSim .device-top{grid-area:top}
 #slotSim .alarma-caso{grid-area:alarma}
-#slotSim .consola-marco{grid-area:consola}
-#slotSim .gas-panel{grid-area:gas;align-self:start;flex-wrap:nowrap;gap:.35rem;margin-top:0}
+#slotSim .gas-panel{flex-wrap:nowrap;gap:.35rem;margin-top:0}
 #slotSim .gas-panel .gas-card{flex:1 1 0;min-width:0;padding:.3rem}
 #slotSim .gas-panel .heater-card{display:none}
 #slotSim .gas-label{font-size:.58rem;letter-spacing:.02em;min-height:2.6em;overflow-wrap:anywhere}
 #slotSim .flows{width:min(80%,132px)}
 #slotSim .gas-card output{font-size:.8rem}
-#slotSim .pres-bars{grid-area:presiones}
-#slotSim .watch-blood{grid-area:sangre}
-#slotSim .knob-row{grid-area:rueda;align-self:start}
+#slotSim .pres-bars,#slotSim .watch-blood,#slotSim .knob-row{margin-top:0}
 #slotSim .console-controls{grid-area:botones}
-#slotSim .patient-monitor{grid-area:paciente;display:grid;grid-template-columns:1fr;gap:.35rem;margin-top:.5rem;align-self:start}
+#slotSim .patient-monitor{display:grid;grid-template-columns:1fr;gap:.35rem;margin-top:0}
 #slotSim .patient-monitor .gas-label{margin:0;text-align:center}
-#slotSim .patient-monitor div{display:flex;justify-content:space-between;align-items:baseline;gap:.4rem;background:#121a22;border:1px solid #314252;border-radius:8px;padding:.45rem .6rem}
+#slotSim .patient-monitor div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.4rem;background:#121a22;border:1px solid #314252;border-radius:8px;padding:.45rem .6rem}
 #slotSim .patient-monitor b{font-size:1.5rem}
 .scen-list{display:flex;flex-direction:column;gap:.3rem}
 .scen-list summary{cursor:pointer;background:var(--surface2);border:1px solid var(--line2);border-radius:8px;padding:.55rem .65rem;font-weight:700}
@@ -426,6 +436,9 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
   .proc-layout{grid-template-columns:180px minmax(0,1fr)}
   .cards4,.grid3{grid-template-columns:1fr 1fr}
   .sim-under{grid-template-columns:1fr}
+  #slotSim .device{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"top top" "alarma alarma" "consola monitores" "lado lado" "botones botones"}
+  #slotSim .col-lado{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-start;margin-top:.5rem}
+  #slotSim .col-lado>*{flex:1 1 200px;max-width:320px}
 }
 @media (max-width:700px){
   .hls svg{min-width:760px}
@@ -439,8 +452,12 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
   .proc-apoyo{width:68px}
   .cards4,.grid2,.grid3,.qtopics,.patient,.watch-pressures{grid-template-columns:1fr 1fr}
   .watch-pressures.watch-blood{grid-template-columns:repeat(3,1fr)}
-  #slotSim .device{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "alarma" "consola" "gas" "presiones" "sangre" "rueda" "paciente" "botones"}
-  #slotSim .gas-panel{justify-content:center;margin-top:.5rem}
+  #slotSim .device{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "alarma" "consola" "monitores" "lado" "botones"}
+  #slotSim .col-monitores{margin-top:.5rem}
+  #slotSim .col-lado{flex-direction:column;align-items:stretch}
+  #slotSim .col-lado>*{flex:none;max-width:none}
+  #slotSim #respiradorFoto{width:85%}
+  #slotSim .gas-panel{justify-content:center}
   #slotSim .gas-panel .gas-card{flex:0 1 130px}
   main{padding:.75rem}
 }

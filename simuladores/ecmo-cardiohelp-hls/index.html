@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador ECMO Cardiohelp · Set HLS</title>
-<link rel="stylesheet" href="css/styles.css?v=20261230o">
+<link rel="stylesheet" href="css/styles.css?v=20261230p">
 </head>
 <body>
 <header class="topbar">
@@ -731,50 +731,38 @@
 <section class="panel" id="tab-sim">
   <div class="sim-layout">
     <aside class="scen-list" id="scenList" aria-label="Escenarios"></aside>
-    <div>
-      <div id="slotSim"></div>
-      <div class="sim-under">
-        <div class="actions-card"><h4>Acciones a pie de cama</h4><div class="action-grid" id="actionGrid"></div></div>
-        <div class="log-card"><h4>Registro</h4><ul id="log"></ul></div>
-      </div>
-    </div>
-    <aside>
-      <div class="equipos">
-        <button class="foto-equipo" id="monitorFoto" type="button" aria-label="Ampliar la foto del monitor del paciente">
-          <img src="assets/monitor-paciente.webp?v=20261230o" width="750" height="561" alt="">
-          <span>Monitor</span>
-        </button>
-        <button class="foto-equipo" id="respiradorFoto" type="button" aria-label="Ampliar la foto del respirador">
-          <img src="assets/respirador.webp?v=20261230o" width="607" height="1425" alt="">
-          <span>Respirador</span>
-        </button>
-      </div>
-      <button class="foto-paciente" id="pacienteFoto" type="button" aria-label="Ampliar la foto del circuito completo en el paciente">
-        <img src="assets/ecmo-paciente.jpg" width="654" height="480" alt="">
-        <span>Circuito del paciente</span>
-      </button>
-      <div hidden>
-        <figure class="equipo-figura" id="monitorFigura"><img src="assets/monitor-paciente.webp?v=20261230o" width="750" height="561" alt="Monitor de paciente con ECG, presión arterial, pulsioximetría y respiración"><figcaption>Monitor de paciente Nihon Kohden Life Scope.</figcaption></figure>
-        <figure class="equipo-figura" id="respiradorFigura"><img src="assets/respirador.webp?v=20261230o" width="607" height="1425" alt="Respirador en su carro con pantalla, humidificador y tubuladuras"><figcaption>Respirador Hamilton-S1 con humidificador y tubuladuras.</figcaption></figure>
-        <figure id="pacienteFigura"><img src="assets/ecmo-paciente.jpg" width="654" height="480" alt="Paciente en la cama con cánulas femorales conectadas al equipo de ECMO"><figcaption>Circuito completo: cánulas femorales, líneas y oxigenador en el carro, junto a la cama.</figcaption></figure>
-      </div>
-      <div class="case-card">
-        <p class="eyebrow" id="scCat">Funcionamiento normal</p>
-        <h3 id="scName">ECMO-VA estable</h3>
-        <p id="scVignette"></p>
+    <div class="sim-centro">
+      <div class="case-card caso-banda">
+        <div>
+          <p class="eyebrow" id="scCat">Funcionamiento normal</p>
+          <h3 id="scName">ECMO-VA estable</h3>
+          <p id="scVignette"></p>
+          <div class="case-tools">
+            <label class="toggle"><input type="checkbox" id="showSteps"> Mostrar pasos</label>
+            <button class="btn sm" id="restartBtn" type="button">Reiniciar</button>
+          </div>
+        </div>
         <table class="gasos" id="scGasos" hidden>
           <caption>Gasometrías de ejemplo</caption>
           <thead><tr><th scope="col">Muestra</th><th scope="col">pO₂<small>mmHg</small></th><th scope="col">SatO₂</th></tr></thead>
           <tbody></tbody>
         </table>
-        <div class="case-tools">
-          <label class="toggle"><input type="checkbox" id="showSteps"> Mostrar pasos</label>
-          <button class="btn sm" id="restartBtn" type="button">Reiniciar</button>
+      </div>
+      <div id="slotSim"></div>
+      <div class="sim-under">
+        <div class="actions-card"><h4>Acciones a pie de cama</h4><div class="action-grid" id="actionGrid"></div></div>
+        <div class="sim-seguimiento">
+          <div class="steps-card hide-steps" id="stepsCard"><h4>Pasos</h4><ol id="stepsList"></ol></div>
+          <div class="explain-card" id="explain" hidden></div>
+          <div class="log-card"><h4>Registro</h4><ul id="log"></ul></div>
         </div>
       </div>
-      <div class="steps-card hide-steps" id="stepsCard"><h4>Pasos</h4><ol id="stepsList"></ol></div>
-      <div class="explain-card" id="explain" hidden></div>
-    </aside>
+      <div hidden>
+        <figure class="equipo-figura" id="monitorFigura"><img src="assets/monitor-paciente.webp?v=20261230o" width="750" height="561" alt="Monitor de paciente con ECG, presión arterial, pulsioximetría y respiración"><figcaption>Monitor de paciente Nihon Kohden Life Scope.</figcaption></figure>
+        <figure class="equipo-figura" id="respiradorFigura"><img src="assets/respirador-pantalla.webp?v=20261230p" width="616" height="640" alt="Pantalla del respirador con las curvas de presión y flujo"><figcaption>Monitor del respirador Hamilton-S1.</figcaption></figure>
+        <figure id="pacienteFigura"><img src="assets/ecmo-paciente.jpg" width="654" height="480" alt="Paciente en la cama con cánulas femorales conectadas al equipo de ECMO"><figcaption>Circuito completo: cánulas femorales, líneas y oxigenador en el carro, junto a la cama.</figcaption></figure>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -817,49 +805,67 @@
 </main>
 
 <div class="device" id="device">
-  <div class="device-top"><span>CARDIOHELP · PARÁMETROS A VIGILAR</span><div class="leds"><i class="led on" title="Red"></i><i class="led bat" title="Batería"></i></div></div>
+  <div class="device-top"><span class="solo-sim">VISIÓN GENERAL DEL PACIENTE</span><span class="solo-consola">CARDIOHELP · PARÁMETROS A VIGILAR</span><div class="leds"><i class="led on" title="Red"></i><i class="led bat" title="Batería"></i></div></div>
   <p class="alarma-caso" id="alarmaCaso" role="status"></p>
-  <iframe class="consola-marco" id="consola" src="../cardiohelp/index.html?v=20261228e&amp;caso" title="Consola Cardiohelp del simulador"></iframe>
-  <div class="pres-bars" id="presBars" aria-label="Presiones del circuito"></div>
-  <div class="watch-pressures watch-blood" aria-label="Parámetros de la sangre">
-    <div><span>SvO₂</span><b data-k="svo2">—</b></div>
-    <div><span>Hb</span><b data-k="hb">—</b></div>
-    <div><span>Hct</span><b data-k="hct">—</b></div>
-    <div><span>T venosa</span><b data-k="tven">—</b></div>
-    <div><span>T arterial</span><b data-k="tart">—</b></div>
-  </div>
-  <div class="knob-row">
-    <button class="btn sm" id="rpmDown" type="button">− rpm</button>
-    <output id="rpmOut">3200 rpm</output>
-    <button class="btn sm" id="rpmUp" type="button">+ rpm</button>
-    <output id="flowOut">4,2 L/min</output>
-  </div>
-  <div class="gas-panel">
-    <div class="gas-card">
-      <p class="gas-label">Oxigenación · mezclador</p>
-      <div class="mixer" id="mixer" role="slider" tabindex="0" aria-label="FdO₂ del mezclador" aria-valuemin="21" aria-valuemax="100" aria-valuenow="100">
-        <img src="assets/mezclador-sechrist.jpg" alt="Mezclador aire-oxígeno Sechrist" draggable="false">
-        <i class="mixer-pointer" id="mixerPointer"></i>
-      </div>
-      <output id="fdo2Out">100 %</output>
+  <div class="col-dev col-consola">
+    <iframe class="consola-marco" id="consola" src="../cardiohelp/index.html?v=20261228e&amp;caso" title="Consola Cardiohelp del simulador"></iframe>
+    <div class="pres-bars" id="presBars" aria-label="Presiones del circuito"></div>
+    <div class="watch-pressures watch-blood" aria-label="Parámetros de la sangre">
+      <div><span>SvO₂</span><b data-k="svo2">—</b></div>
+      <div><span>Hb</span><b data-k="hb">—</b></div>
+      <div><span>Hct</span><b data-k="hct">—</b></div>
+      <div><span>T venosa</span><b data-k="tven">—</b></div>
+      <div><span>T arterial</span><b data-k="tart">—</b></div>
     </div>
-    <div class="gas-card">
-      <p class="gas-label">Barrido · caudalímetros</p>
-      <div class="flows" id="flows" role="slider" tabindex="0" aria-label="Sweep de los caudalímetros" aria-valuemin="0" aria-valuemax="10" aria-valuenow="3">
-        <img src="assets/caudalimetros.jpg" alt="Caudalímetros de oxígeno y aire" draggable="false">
-        <i class="ball red" id="ballLow"></i>
-        <i class="ball black" id="ballSweep"></i>
-      </div>
-      <output id="sweepOut">3,0 L/min</output>
+    <div class="knob-row">
+      <button class="btn sm" id="rpmDown" type="button">− rpm</button>
+      <output id="rpmOut">3200 rpm</output>
+      <button class="btn sm" id="rpmUp" type="button">+ rpm</button>
+      <output id="flowOut">4,2 L/min</output>
     </div>
-    <div class="gas-card heater-card" id="calentador"></div>
   </div>
-  <div class="patient patient-monitor" aria-label="Monitorización del paciente">
-    <p class="gas-label">Paciente</p>
-    <div><span>PAM</span><b id="ptMap">72</b></div>
-    <div><span>Presión de pulso</span><b id="ptPulse">18</b></div>
-    <div><span>SpO₂ de referencia</span><b id="ptSpo2">98</b></div>
-    <div><span>Lactato</span><b id="ptLac">2,1</b></div>
+  <div class="col-dev col-monitores">
+    <button class="foto-equipo solo-sim" id="monitorFoto" type="button" aria-label="Ampliar la foto del monitor del paciente">
+      <img src="assets/monitor-paciente.webp?v=20261230p" width="750" height="561" alt="">
+      <span>Monitor del paciente</span>
+    </button>
+    <button class="foto-equipo solo-sim" id="respiradorFoto" type="button" aria-label="Ampliar la pantalla del respirador">
+      <img src="assets/respirador-pantalla.webp?v=20261230p" width="616" height="640" alt="">
+      <span>Respirador</span>
+    </button>
+  </div>
+  <div class="col-dev col-lado">
+    <button class="foto-paciente solo-sim" id="pacienteFoto" type="button" aria-label="Ampliar la foto del circuito completo en el paciente">
+      <img src="assets/ecmo-paciente.jpg" width="654" height="480" alt="">
+      <span>Circuito del paciente</span>
+    </button>
+    <div class="patient patient-monitor" aria-label="Monitorización del paciente">
+      <p class="gas-label">Paciente</p>
+      <div><span>PAM</span><b id="ptMap">72</b></div>
+      <div><span>Presión de pulso</span><b id="ptPulse">18</b></div>
+      <div><span>SpO₂ de referencia</span><b id="ptSpo2">98</b></div>
+      <div><span>Lactato</span><b id="ptLac">2,1</b></div>
+    </div>
+    <div class="gas-panel">
+      <div class="gas-card">
+        <p class="gas-label">Oxigenación · mezclador</p>
+        <div class="mixer" id="mixer" role="slider" tabindex="0" aria-label="FdO₂ del mezclador" aria-valuemin="21" aria-valuemax="100" aria-valuenow="100">
+          <img src="assets/mezclador-sechrist.jpg" alt="Mezclador aire-oxígeno Sechrist" draggable="false">
+          <i class="mixer-pointer" id="mixerPointer"></i>
+        </div>
+        <output id="fdo2Out">100 %</output>
+      </div>
+      <div class="gas-card">
+        <p class="gas-label">Barrido · caudalímetros</p>
+        <div class="flows" id="flows" role="slider" tabindex="0" aria-label="Sweep de los caudalímetros" aria-valuemin="0" aria-valuemax="10" aria-valuenow="3">
+          <img src="assets/caudalimetros.jpg" alt="Caudalímetros de oxígeno y aire" draggable="false">
+          <i class="ball red" id="ballLow"></i>
+          <i class="ball black" id="ballSweep"></i>
+        </div>
+        <output id="sweepOut">3,0 L/min</output>
+      </div>
+      <div class="gas-card heater-card" id="calentador"></div>
+    </div>
   </div>
   <div class="console-controls">
     <button class="btn sm" id="btnFdo2" type="button">Subir FdO₂</button>
