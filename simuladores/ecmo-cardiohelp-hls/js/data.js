@@ -444,9 +444,37 @@ const PROCEDURES = [
       'quitar-pinza': 'Las pinzas se quitan cuando el módulo ya está en el mando de emergencia.',
     },
   },
+  {
+    id: 'crrt',
+    name: 'Conexión de hemofiltro (Prismaflex)',
+    goal: 'Conectar la Prismaflex al set HLS después de la bomba: acceso tras el oxigenador y retorno antes. Debajo tienes el resumen y las fotos.',
+    steps: [
+      { a: 'crrt-material', label: 'Preparar entre dos personas el campo estéril, 2 jeringas de 10 ml y tapones rojos' },
+      { a: 'crrt-burbuja', label: 'Reconfirmar que la intervención de burbujas arteriales está en OFF, según el protocolo' },
+      { a: 'crrt-aspirar', label: 'Aspirar los conectores Luer del oxigenador, sin lavar nunca hacia el circuito' },
+      { a: 'crrt-acceso', label: 'Conectar la línea de acceso (roja) al puerto de después del oxigenador' },
+      { a: 'crrt-retorno', label: 'Conectar la línea de retorno (azul) al puerto de antes del oxigenador' },
+      { a: 'crrt-iniciar', label: 'Abrir llaves y pinzas, iniciar la terapia y vigilar las presiones de la Prismaflex' },
+    ],
+    distractors: ['crrt-lavar', 'crrt-antes-bomba', 'crrt-retorno-post'],
+    wrong: {
+      'crrt-lavar': 'En los Luer solo se aspira. Lavar hacia el circuito puede meter aire.',
+      'crrt-antes-bomba': 'Antes de la bomba la presión es negativa y puede entrar aire. El hemofiltro va siempre después de la bomba.',
+      'crrt-retorno-post': 'El retorno va antes del oxigenador, que retiene las microburbujas. Después es solo un rescate si las presiones no se controlan.',
+    },
+  },
 ];
 
 const PROC_ACTIONS = {
+  'crrt-material': 'Preparar el material estéril',
+  'crrt-burbuja': 'Comprobar intervención de burbujas en OFF',
+  'crrt-aspirar': 'Aspirar los conectores Luer',
+  'crrt-acceso': 'Acceso tras el oxigenador',
+  'crrt-retorno': 'Retorno antes del oxigenador',
+  'crrt-iniciar': 'Iniciar la Prismaflex',
+  'crrt-lavar': 'Lavar los Luer con suero',
+  'crrt-antes-bomba': 'Acceso antes de la bomba',
+  'crrt-retorno-post': 'Retorno tras el oxigenador',
   guantes: 'Ponerse guantes',
   caducidad: 'Comprobar caducidad e integridad',
   esteril: 'Comprobar esterilización y etiqueta de gas',

@@ -271,6 +271,10 @@ function renderProc() {
   $('#procCat').textContent = 'Procedimiento';
   $('#procName').textContent = p.name;
   $('#procGoal').textContent = p.goal;
+  const crrt = p.id === 'crrt';
+  $('#procGuia').hidden = !crrt;
+  $('#crrtSeguridad').hidden = !crrt;
+  $('#procSeguridad').hidden = crrt;
   const alarm = $('#procAlarm');
   if (proc.alarm) {
     alarm.hidden = false;
