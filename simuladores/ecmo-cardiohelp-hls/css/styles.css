@@ -319,7 +319,19 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .patient span{color:var(--muted);font-size:.72rem}
 
 .prime-layout,.proc-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:.9rem}
-.proc-layout{grid-template-columns:220px minmax(0,1fr) 280px}
+.proc-layout{grid-template-columns:240px minmax(0,1fr);align-items:start}
+.proc-menu{align-self:stretch;padding-right:.9rem;border-right:2px solid var(--line2)}
+.proc-detalle{min-width:0;padding-left:.3rem}
+.proc-titulo{display:flex;gap:.9rem;align-items:flex-start}
+.proc-apoyo{flex:none;width:92px;padding:0;border:2px solid var(--line);border-radius:8px;overflow:hidden;background:#000}
+.proc-apoyo[hidden]{display:none}
+.proc-apoyo:hover{border-color:var(--accent)}
+.proc-apoyo img{display:block;width:100%;height:auto}
+.proc-apuntes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:.7rem;align-items:start;margin:.7rem 0 1rem}
+.visor-miniaturas.proc-miniaturas{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));max-width:820px}
+.ampliada{margin:auto;padding:.6rem;width:min(96vw,1040px,calc((92vh - 8rem) * var(--ratio,1.5) + 1.2rem));max-height:94vh;overflow:auto;background:var(--surface2);color:var(--text);border:1px solid var(--line2);border-radius:var(--radius)}
+.ampliada::backdrop{background:rgba(0,0,0,.82)}
+.ampliada>button{display:block;margin:0 0 .5rem auto}
 .proc-alarm{margin:.5rem 0;padding:.45rem .6rem;border-radius:8px;background:#8d1e24;color:#fff;font-weight:700}
 .proc-alarm.mid{background:#7a5a12}
 .proc-next{margin:.55rem 0;color:var(--text)}
@@ -360,7 +372,8 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .toast.show{opacity:1;transform:translateX(-50%)}
 
 @media (max-width:1100px){
-  .sim-layout,.circuit-layout,.console-layout,.prime-layout,.proc-layout,.hls-layout,.hero{grid-template-columns:1fr}
+  .sim-layout,.circuit-layout,.console-layout,.prime-layout,.hls-layout,.hero{grid-template-columns:1fr}
+  .proc-layout{grid-template-columns:180px minmax(0,1fr)}
   .cards4,.grid3{grid-template-columns:1fr 1fr}
   .sim-under{grid-template-columns:1fr}
 }
@@ -370,6 +383,10 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
   .tabla-hls th,.tabla-hls td{padding:.45rem .4rem}
   .topbar{flex-direction:column;align-items:stretch}
   .mode-sw{margin-left:0}
+  .proc-layout{grid-template-columns:1fr}
+  .proc-menu{padding:0 0 .9rem;border-right:0;border-bottom:2px solid var(--line2)}
+  .proc-detalle{padding-left:0}
+  .proc-apoyo{width:68px}
   .cards4,.grid2,.grid3,.qtopics,.patient,.watch-pressures{grid-template-columns:1fr 1fr}
   .watch-pressures.watch-blood{grid-template-columns:repeat(3,1fr)}
   main{padding:.75rem}

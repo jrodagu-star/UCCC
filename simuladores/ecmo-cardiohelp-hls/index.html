@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador ECMO Cardiohelp · Set HLS</title>
-<link rel="stylesheet" href="css/styles.css?v=20261230d">
+<link rel="stylesheet" href="css/styles.css?v=20261230g">
 </head>
 <body>
 <header class="topbar">
@@ -590,12 +590,17 @@
 <section class="panel" id="tab-cebado">
   <div class="section-head"><h2>Procedimientos del Cardiohelp</h2><p>Hemofiltración con Prismaflex y secuencia docente del montaje del HLS Advanced: conexiones, botones según lo que se quiera hacer, cebado, alarmas y mando de emergencia. En el equipo real mandan las instrucciones de uso y el procedimiento de la unidad.</p></div>
   <div class="proc-layout">
-    <aside class="scen-list" id="procList" aria-label="Procedimientos"></aside>
-    <div>
+    <aside class="scen-list proc-menu" id="procList" aria-label="Procedimientos"></aside>
+    <div class="proc-detalle">
       <div class="case-card">
-        <p class="eyebrow" id="procCat">Montaje</p>
-        <h3 id="procName">Montaje y conexiones</h3>
-        <p id="procGoal"></p>
+        <div class="proc-titulo">
+          <button class="proc-apoyo" id="crrtApoyo" type="button" aria-label="Ampliar la foto del hemofiltro conectado" hidden><img src="assets/crrt-apoyo.jpg?v=20261230f" width="758" height="1020" alt=""></button>
+          <div>
+            <p class="eyebrow" id="procCat">Montaje</p>
+            <h3 id="procName">Montaje y conexiones</h3>
+            <p id="procGoal"></p>
+          </div>
+        </div>
         <div class="proc-alarm" id="procAlarm" hidden></div>
         <p class="proc-next" id="procNext"></p>
         <div class="proc-state" id="procState"></div>
@@ -605,12 +610,10 @@
         <div class="action-grid" id="procActions"></div>
       </div>
       <p style="margin-top:.7rem"><button class="btn sm" id="primeReset" type="button">Reiniciar procedimiento</button></p>
-      <div class="fotos-rotassist" id="crrtApoyo" style="max-width:480px" hidden>
-        <figure><img src="assets/crrt-apoyo.jpg?v=20261230f" width="758" height="1020" alt="Módulo HLS con dos líneas del hemofiltro unidas por llaves de tres pasos, una con conector azul y otra con conector rojo"><figcaption>Hemofiltro conectado al set HLS con dos llaves de tres pasos: conector azul, retorno; conector rojo, acceso.</figcaption></figure>
-      </div>
-    </div>
-    <aside class="log-card"><h4>Registro</h4><ul id="primeLog"></ul>
-      <h4 style="margin-top:1rem">Puntos de seguridad</h4>
+      <div class="proc-apuntes">
+        <div class="log-card"><h4>Registro</h4><ul id="primeLog"></ul></div>
+        <div class="log-card">
+      <h4>Puntos de seguridad</h4>
       <ul class="tight" id="crrtSeguridad" hidden>
         <li>Siempre después de la bomba, en presión positiva.</li>
         <li>El retorno del hemofiltro, antes del oxigenador.</li>
@@ -626,100 +629,107 @@
         <li>El flujo se calibra a 0 L/min con la bomba parada y la línea pinzada detrás del sensor.</li>
         <li>Si falla la consola, el módulo pasa al mando de emergencia con las líneas pinzadas.</li>
       </ul>
-    </aside>
+        </div>
+      </div>
+      <div id="procGuia" hidden>
+        <h3 class="recubrimientos-titulo">Hemofiltro (CRRT, Prismaflex) en el circuito de ECMO</h3>
+        <div class="recubrimientos">
+          <div class="info-card">
+            <h4>Principio</h4>
+            <ul class="tight">
+              <li>Siempre en la zona de <strong>presión positiva</strong>, después de la bomba, para que no entre aire.</li>
+              <li>El <strong>retorno del hemofiltro antes del oxigenador</strong>, que actúa como trampa de microburbujas (ayuda, pero no lo garantiza).</li>
+              <li>Parte de la sangre ya depurada recircula: en torno al 5 % con 200 ml/min de CRRT y 4 L/min de ECMO. Se acepta por seguridad.</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4>Antes de empezar</h4>
+            <ul class="tight">
+              <li>Procedimiento estéril, <strong>dos personas</strong>, enfermería de UCI formada en ECMO.</li>
+              <li>Carro de curas, equipo estéril, 2 jeringas de 10 ml y tapones rojos.</li>
+              <li>Comprobar el ajuste de la <strong>intervención de burbujas arteriales</strong> según el protocolo de la unidad antes de tocar el circuito.</li>
+              <li>En los Luer <strong>solo se aspira</strong>. Nunca se lava hacia el circuito.</li>
+              <li><strong>No</strong> se conecta a un LVAD temporal.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="recubrimientos-titulo">Dónde van las líneas</h3>
+        <div class="tabla-hls">
+          <table>
+            <thead><tr><th scope="col">Circuito</th><th scope="col">Acceso (roja, extracción)</th><th scope="col">Retorno (azul, devolución)</th></tr></thead>
+            <tbody>
+              <tr class="dif"><th scope="row">HLS<small>el de este simulador</small></th><td>Luer de <strong>después</strong> del oxigenador (salida), con alargadera ancha</td><td>Luer de <strong>antes</strong> del oxigenador (entrada), con alargadera ancha</td></tr>
+              <tr><th scope="row">PLS</th><td>Entre bomba y oxigenador: el Luer más cercano a la bomba</td><td>Entre bomba y oxigenador: el Luer más cercano al oxigenador</td></tr>
+              <tr><th scope="row">RVAD temporal<small>conexiones que intercala antes el perfusionista</small></th><td>Conexión más cercana a la bomba</td><td>Conexión más distal, hacia el paciente</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="set-fuente">Plasmaféresis simultánea: usa las mismas llaves de tres pasos de acceso y retorno, pausando un momento el hemofiltro para conectarla.</p>
+
+        <h3 class="recubrimientos-titulo">Fotos de la conexión</h3>
+        <p class="galeria-nota">Pulsa una miniatura para ampliar la foto.</p>
+        <div class="visor-miniaturas proc-miniaturas" id="crrtMiniaturas" role="group" aria-label="Fotos de la conexión del hemofiltro"></div>
+        <div id="crrtFotos" hidden>
+            <figure><img src="assets/crrt-llaves.jpg?v=20261230a" width="1024" height="662" loading="lazy" alt="Alargaderas con llave de tres pasos y pinza sobre un paño"><figcaption>Alargaderas con llave de tres pasos y pinza, preparadas.</figcaption></figure>
+            <figure class="foto-rotulada"><div class="lienzo">
+            <img src="assets/crrt-alargaderas.jpg?v=20261230a" width="1024" height="758" loading="lazy" alt="Conexión preoxigenador del módulo HLS, para el retorno del hemofiltro">
+            <svg viewBox="0 0 1024 758" preserveAspectRatio="none" aria-hidden="true"><line x1="850" y1="695" x2="757" y2="606"/><ellipse cx="722" cy="573" rx="46" ry="50"/></svg>
+            <span class="rotulo" style="left:83.0%;top:91.7%" aria-hidden="true"><b>1</b><span>Conexión preoxigenador: retorno del hemofiltro al paciente</span></span>
+          </div><figcaption>Conexión preoxigenador: rama de retorno del hemofiltro al paciente (línea azul).</figcaption>
+          <ol class="leyenda">
+            <li value="1">Conexión preoxigenador: retorno del hemofiltro al paciente</li>
+          </ol></figure>
+            <figure class="foto-rotulada"><div class="lienzo">
+            <img src="assets/crrt-puerto.jpg?v=20261230a" width="905" height="915" loading="lazy" alt="Conexiones postoxigenador del módulo HLS, para la entrada al hemofiltro">
+            <svg viewBox="0 0 905 915" preserveAspectRatio="none" aria-hidden="true"><line x1="160" y1="830" x2="298" y2="739"/><ellipse cx="342" cy="710" rx="52" ry="54"/><line x1="765" y1="420" x2="716" y2="531"/><ellipse cx="685" cy="602" rx="64" ry="82"/></svg>
+            <span class="rotulo" style="left:17.7%;top:90.7%" aria-hidden="true"><b>2</b><span>Conexión postoxigenador: entrada al hemofiltro</span></span>
+            <span class="rotulo" style="left:84.5%;top:45.9%" aria-hidden="true"><b>3</b><span>Conexión postoxigenador: entrada al hemofiltro</span></span>
+          </div><figcaption>Conexiones postoxigenador: rama de entrada al hemofiltro (línea roja).</figcaption>
+          <ol class="leyenda">
+            <li value="2">Conexión postoxigenador: entrada al hemofiltro</li>
+            <li value="3">Conexión postoxigenador: entrada al hemofiltro</li>
+          </ol></figure>
+            <figure><img src="assets/crrt-lineas.jpg?v=20261230a" width="1024" height="739" loading="lazy" alt="Líneas roja y azul del hemofiltro junto a las llaves con jeringas"><figcaption>Líneas del hemofiltro (roja, acceso; azul, retorno) y llaves con jeringa.</figcaption></figure>
+            <figure><img src="assets/crrt-hls.jpg?v=20261230a" width="775" height="1024" loading="lazy" alt="Set HLS con el retorno del hemofiltro antes del oxigenador y el acceso después"><figcaption>HLS: retorno (Return) antes del oxigenador y acceso (Access) después. Foto: Alfred ECMO Guideline.</figcaption></figure>
+            <figure><img src="assets/crrt-pls.jpg?v=20261230a" width="770" height="1024" loading="lazy" alt="Set PLS con el acceso y el retorno del hemofiltro entre la bomba y el oxigenador"><figcaption>PLS: acceso (Access) junto a la bomba y retorno (Return) junto al oxigenador. Foto: Alfred ECMO Guideline.</figcaption></figure>
+        </div>
+
+        <div class="recubrimientos" style="margin-top:1rem">
+          <div class="info-card">
+            <h4>Desconexión y retorno de sangre</h4>
+            <ol>
+              <li>Parar la Prismaflex.</li>
+              <li>Cerrar la llave de tres pasos hacia el ECMO y pinzar la línea de acceso.</li>
+              <li>Desconectar el acceso y poner un tapón rojo estéril en la llave del ECMO.</li>
+              <li>Entregar la línea al segundo operador, que la conecta a una bolsa de suero salino.</li>
+              <li>Retornar o recircular como de costumbre. Si el set lleva tiempo parado o puede tener coágulos, no se retorna.</li>
+              <li>Retirar igual la línea de retorno y tapar la llave.</li>
+            </ol>
+          </div>
+          <div class="info-card">
+            <h4>Alarmas de presión alta en la Prismaflex</h4>
+            <p>Son frecuentes con flujos altos de ECMO o cánulas pequeñas (retorno de 15 Fr en VA). El retorno admite como mucho +350 mmHg; el acceso alarma de serie en +300 (ajustable hasta +450). Compáralo con Pint y Part.</p>
+            <ul class="tight">
+              <li>Bajar el flujo de sangre de la CRRT (habitual, 150 a 250 ml/min); se depura menos.</li>
+              <li>Bajar el flujo del ECMO, si el paciente lo permite.</li>
+              <li>Cambiar el set ST 100 por un ST 150.</li>
+              <li>Pasar el retorno a después del oxigenador: ayuda poco y aumenta el riesgo de embolia gaseosa (en VA va directo a la arteria).</li>
+              <li>Retornar fuera del ECMO (vía periférica gruesa, mínimo 16 G) o canalizar un vascath.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="set-fuente">Resumen docente de la Alfred ECMO Guideline (<a href="https://ecmo.icu/daily-care-nursing-routine-crrt-and-plasmapheresis/" target="_blank" rel="noopener">conexión de CRRT</a> y <a href="https://ecmo.icu/daily-care-organ-support-in-ecmo-use-of-crrt/" target="_blank" rel="noopener">uso de CRRT</a>) y de los límites del manual de la Prismaflex. Manda el protocolo de la unidad.</p>
+      </div>
+      <div hidden>
+        <figure id="crrtApoyoFigura"><img src="assets/crrt-apoyo.jpg?v=20261230f" width="758" height="1020" alt="Módulo HLS con dos líneas del hemofiltro unidas por llaves de tres pasos, una con conector azul y otra con conector rojo"><figcaption>Hemofiltro conectado al set HLS con dos llaves de tres pasos: conector azul, retorno; conector rojo, acceso.</figcaption></figure>
+      </div>
+    </div>
   </div>
-  <div id="procGuia" hidden>
-    <h3 class="recubrimientos-titulo">Hemofiltro (CRRT, Prismaflex) en el circuito de ECMO</h3>
-    <div class="recubrimientos">
-      <div class="info-card">
-        <h4>Principio</h4>
-        <ul class="tight">
-          <li>Siempre en la zona de <strong>presión positiva</strong>, después de la bomba, para que no entre aire.</li>
-          <li>El <strong>retorno del hemofiltro antes del oxigenador</strong>, que actúa como trampa de microburbujas (ayuda, pero no lo garantiza).</li>
-          <li>Parte de la sangre ya depurada recircula: en torno al 5 % con 200 ml/min de CRRT y 4 L/min de ECMO. Se acepta por seguridad.</li>
-        </ul>
-      </div>
-      <div class="info-card">
-        <h4>Antes de empezar</h4>
-        <ul class="tight">
-          <li>Procedimiento estéril, <strong>dos personas</strong>, enfermería de UCI formada en ECMO.</li>
-          <li>Carro de curas, equipo estéril, 2 jeringas de 10 ml y tapones rojos.</li>
-          <li>Comprobar el ajuste de la <strong>intervención de burbujas arteriales</strong> según el protocolo de la unidad antes de tocar el circuito.</li>
-          <li>En los Luer <strong>solo se aspira</strong>. Nunca se lava hacia el circuito.</li>
-          <li><strong>No</strong> se conecta a un LVAD temporal.</li>
-        </ul>
-      </div>
-    </div>
-
-    <h3 class="recubrimientos-titulo">Dónde van las líneas</h3>
-    <div class="tabla-hls">
-      <table>
-        <thead><tr><th scope="col">Circuito</th><th scope="col">Acceso (roja, extracción)</th><th scope="col">Retorno (azul, devolución)</th></tr></thead>
-        <tbody>
-          <tr class="dif"><th scope="row">HLS<small>el de este simulador</small></th><td>Luer de <strong>después</strong> del oxigenador (salida), con alargadera ancha</td><td>Luer de <strong>antes</strong> del oxigenador (entrada), con alargadera ancha</td></tr>
-          <tr><th scope="row">PLS</th><td>Entre bomba y oxigenador: el Luer más cercano a la bomba</td><td>Entre bomba y oxigenador: el Luer más cercano al oxigenador</td></tr>
-          <tr><th scope="row">RVAD temporal<small>conexiones que intercala antes el perfusionista</small></th><td>Conexión más cercana a la bomba</td><td>Conexión más distal, hacia el paciente</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="set-fuente">Plasmaféresis simultánea: usa las mismas llaves de tres pasos de acceso y retorno, pausando un momento el hemofiltro para conectarla.</p>
-
-    <h3 class="recubrimientos-titulo">Fotos de la conexión</h3>
-    <p class="galeria-nota">Elige una miniatura para ver la foto ampliada.</p>
-    <div class="visor">
-      <div class="visor-miniaturas" id="crrtMiniaturas" role="group" aria-label="Fotos de la conexión del hemofiltro"></div>
-      <div class="visor-grande" id="crrtGrande">
-        <figure><img src="assets/crrt-llaves.jpg?v=20261230a" width="1024" height="662" loading="lazy" alt="Alargaderas con llave de tres pasos y pinza sobre un paño"><figcaption>Alargaderas con llave de tres pasos y pinza, preparadas.</figcaption></figure>
-        <figure class="foto-rotulada"><div class="lienzo">
-        <img src="assets/crrt-alargaderas.jpg?v=20261230a" width="1024" height="758" loading="lazy" alt="Conexión preoxigenador del módulo HLS, para el retorno del hemofiltro">
-        <svg viewBox="0 0 1024 758" preserveAspectRatio="none" aria-hidden="true"><line x1="850" y1="695" x2="757" y2="606"/><ellipse cx="722" cy="573" rx="46" ry="50"/></svg>
-        <span class="rotulo" style="left:83.0%;top:91.7%" aria-hidden="true"><b>1</b><span>Conexión preoxigenador: retorno del hemofiltro al paciente</span></span>
-      </div><figcaption>Conexión preoxigenador: rama de retorno del hemofiltro al paciente (línea azul).</figcaption>
-      <ol class="leyenda">
-        <li value="1">Conexión preoxigenador: retorno del hemofiltro al paciente</li>
-      </ol></figure>
-        <figure class="foto-rotulada"><div class="lienzo">
-        <img src="assets/crrt-puerto.jpg?v=20261230a" width="905" height="915" loading="lazy" alt="Conexiones postoxigenador del módulo HLS, para la entrada al hemofiltro">
-        <svg viewBox="0 0 905 915" preserveAspectRatio="none" aria-hidden="true"><line x1="160" y1="830" x2="298" y2="739"/><ellipse cx="342" cy="710" rx="52" ry="54"/><line x1="765" y1="420" x2="716" y2="531"/><ellipse cx="685" cy="602" rx="64" ry="82"/></svg>
-        <span class="rotulo" style="left:17.7%;top:90.7%" aria-hidden="true"><b>2</b><span>Conexión postoxigenador: entrada al hemofiltro</span></span>
-        <span class="rotulo" style="left:84.5%;top:45.9%" aria-hidden="true"><b>3</b><span>Conexión postoxigenador: entrada al hemofiltro</span></span>
-      </div><figcaption>Conexiones postoxigenador: rama de entrada al hemofiltro (línea roja).</figcaption>
-      <ol class="leyenda">
-        <li value="2">Conexión postoxigenador: entrada al hemofiltro</li>
-        <li value="3">Conexión postoxigenador: entrada al hemofiltro</li>
-      </ol></figure>
-        <figure><img src="assets/crrt-lineas.jpg?v=20261230a" width="1024" height="739" loading="lazy" alt="Líneas roja y azul del hemofiltro junto a las llaves con jeringas"><figcaption>Líneas del hemofiltro (roja, acceso; azul, retorno) y llaves con jeringa.</figcaption></figure>
-        <figure><img src="assets/crrt-hls.jpg?v=20261230a" width="775" height="1024" loading="lazy" alt="Set HLS con el retorno del hemofiltro antes del oxigenador y el acceso después"><figcaption>HLS: retorno (Return) antes del oxigenador y acceso (Access) después. Foto: Alfred ECMO Guideline.</figcaption></figure>
-        <figure><img src="assets/crrt-pls.jpg?v=20261230a" width="770" height="1024" loading="lazy" alt="Set PLS con el acceso y el retorno del hemofiltro entre la bomba y el oxigenador"><figcaption>PLS: acceso (Access) junto a la bomba y retorno (Return) junto al oxigenador. Foto: Alfred ECMO Guideline.</figcaption></figure>
-      </div>
-    </div>
-
-    <div class="recubrimientos" style="margin-top:1rem">
-      <div class="info-card">
-        <h4>Desconexión y retorno de sangre</h4>
-        <ol>
-          <li>Parar la Prismaflex.</li>
-          <li>Cerrar la llave de tres pasos hacia el ECMO y pinzar la línea de acceso.</li>
-          <li>Desconectar el acceso y poner un tapón rojo estéril en la llave del ECMO.</li>
-          <li>Entregar la línea al segundo operador, que la conecta a una bolsa de suero salino.</li>
-          <li>Retornar o recircular como de costumbre. Si el set lleva tiempo parado o puede tener coágulos, no se retorna.</li>
-          <li>Retirar igual la línea de retorno y tapar la llave.</li>
-        </ol>
-      </div>
-      <div class="info-card">
-        <h4>Alarmas de presión alta en la Prismaflex</h4>
-        <p>Son frecuentes con flujos altos de ECMO o cánulas pequeñas (retorno de 15 Fr en VA). El retorno admite como mucho +350 mmHg; el acceso alarma de serie en +300 (ajustable hasta +450). Compáralo con Pint y Part.</p>
-        <ul class="tight">
-          <li>Bajar el flujo de sangre de la CRRT (habitual, 150 a 250 ml/min); se depura menos.</li>
-          <li>Bajar el flujo del ECMO, si el paciente lo permite.</li>
-          <li>Cambiar el set ST 100 por un ST 150.</li>
-          <li>Pasar el retorno a después del oxigenador: ayuda poco y aumenta el riesgo de embolia gaseosa (en VA va directo a la arteria).</li>
-          <li>Retornar fuera del ECMO (vía periférica gruesa, mínimo 16 G) o canalizar un vascath.</li>
-        </ul>
-      </div>
-    </div>
-    <p class="set-fuente">Resumen docente de la Alfred ECMO Guideline (<a href="https://ecmo.icu/daily-care-nursing-routine-crrt-and-plasmapheresis/" target="_blank" rel="noopener">conexión de CRRT</a> y <a href="https://ecmo.icu/daily-care-organ-support-in-ecmo-use-of-crrt/" target="_blank" rel="noopener">uso de CRRT</a>) y de los límites del manual de la Prismaflex. Manda el protocolo de la unidad.</p>
-  </div>
+  <dialog class="ampliada" id="ampliada" aria-label="Foto ampliada">
+    <button class="btn sm" id="ampliadaCerrar" type="button">Cerrar</button>
+    <div class="visor-grande" id="ampliadaFoto"></div>
+  </dialog>
 </section>
 
 <section class="panel" id="tab-sim">
@@ -839,7 +849,7 @@
 <script src="js/data.js?v=20261230f"></script>
 <script src="js/sim.js?v=20261226k"></script>
 <script src="js/presiones.js?v=20261229d"></script>
-<script src="js/app.js?v=20261230f"></script>
+<script src="js/app.js?v=20261230g"></script>
 <script src="js/canulas.js?v=20261228i"></script>
 <script src="js/calentador.js?v=20261229c"></script>
 </body>
