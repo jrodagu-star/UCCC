@@ -525,8 +525,8 @@ $$('[data-ir]').forEach(b => b.onclick = () => {
   window.scrollTo({ top: 0 });
 });
 
-function buildVisor() {
-  const fotos = $$('#visorGrande figure');
+function buildVisor(grande, miniaturas) {
+  const fotos = $$(grande + ' figure');
   const botones = fotos.map((foto, i) => {
     const img = foto.querySelector('img');
     foto.style.setProperty('--ratio', img.getAttribute('width') / img.getAttribute('height'));
@@ -535,7 +535,7 @@ function buildVisor() {
     b.setAttribute('aria-label', `Foto ${i + 1}: ${img.alt}`);
     b.innerHTML = `<img src="${img.getAttribute('src')}" alt="" loading="lazy"><span>${i + 1}</span>`;
     b.onclick = () => ver(i);
-    $('#miniaturas').appendChild(b);
+    $(miniaturas).appendChild(b);
     return b;
   });
   function ver(n) {
@@ -548,7 +548,8 @@ function buildVisor() {
 buildCircuit();
 loadProc(PROCEDURES[0].id);
 buildManejo();
-buildVisor();
+buildVisor('#visorGrande', '#miniaturas');
+buildVisor('#crrtGrande', '#crrtMiniaturas');
 engine.renderList();
 BarrasPresion.crear($('#presBars'));
 engine.load('va-normal');
