@@ -147,18 +147,19 @@ const SCENARIOS = [
     wrong: { volumen: 'Dar volumen no abre una línea de retorno acodada.' },
   },
   {
-    id: 'recirculacion', name: 'Recirculación en ECMO-VV', cat: 'Oxigenación', mode: 'vv',
+    id: 'recirculacion', name: 'Recirculación', cat: 'Oxigenación',
     rpm: 3300, flow: 4.4, pven: -64, pint: 266, part: 244, dp: 22,
     svo2: 88, hb: 10.0, hct: 30, tven: 36.7, tart: 36.8,
     fdo2: 100, sweep: 4.0, map: 75, pulse: 44, spo2: 83, lactate: 1.5,
     alarm: { title: 'SpO₂ baja con SvO₂ del circuito alta', level: 'med' },
-    vignette: 'ECMO-VV. El paciente está al 83 %. La SvO₂ que lee la sonda venosa es 88 %, demasiado parecida a la sangre de retorno. El flujo del circuito es bueno.',
+    gasos: { sitio: 'arterial', paciente: [48, 83], pre: [57, 88], post: [420, 100] },
+    vignette: 'El paciente está al 83 %. La SvO₂ que lee la sonda venosa es 88 %, demasiado parecida a la sangre de retorno. El flujo del circuito es bueno.',
     see: ['Flujo conservado.', 'SvO₂ del circuito alta.', 'SpO₂ del paciente baja.'],
     steps: [
       { a: 'canulas', label: 'Sospechar recirculación y revisar posición de las cánulas' },
       { a: 'avisar', label: 'Avisar al equipo ECMO para valorar recolocación' },
     ],
-    teach: 'Si la sangre recién oxigenada vuelve a entrar por la cánula de drenaje, el circuito se oxigena a sí mismo y el paciente no.',
+    teach: 'Si la sangre recién oxigenada vuelve a entrar por la cánula de drenaje, el circuito se oxigena a sí mismo y el paciente no. Puede darse en ECMO-VV y también en VA periférico.',
     wrong: { 'fdo2-up': 'La FdO₂ ya está al 100 %. El problema es que esa sangre no llega al paciente.' },
   },
   {
@@ -168,6 +169,7 @@ const SCENARIOS = [
     fdo2: 100, sweep: 2.0, map: 70, pulse: 28, spo2: 99, spo2pre: 86,
     lactate: 2.0, harlequin: true,
     alarm: { title: 'SpO₂ preductal baja · pierna bien saturada', level: 'high' },
+    gasos: { sitio: 'radial derecha', paciente: [52, 86], pre: [39, 72], post: [420, 100] },
     vignette: 'ECMO-VA femoral con recuperación parcial del VI y pulmones enfermos. El pulsioxímetro del pie marca 99 %. La mano derecha y el NIRS cerebral están peor.',
     see: ['Saturación alta en la pierna.', 'Saturación baja en territorio preductal.', 'El VI ya eyecta sangre poco oxigenada.'],
     steps: [

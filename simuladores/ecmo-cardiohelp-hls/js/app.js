@@ -341,12 +341,13 @@ const engine = {
     this.s = s; this.done = s.steps.map(() => false); this.resolved = false;
     model.resetFrom(s);
     clearTimeout(giroT); giro = 0;
-    modePref = s.mode;
+    modePref = s.mode || modePref;
     $$('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x.dataset.mode === modePref));
     $$('#scenList button').forEach(b => b.classList.toggle('on', b.dataset.id === id));
     $('#scCat').textContent = s.cat;
     $('#scName').textContent = s.name;
     $('#scVignette').textContent = s.vignette;
+    this.renderGasos();
     $('#log').innerHTML = '';
     $('#explain').hidden = true;
     this.log(s.alarm ? 'warn' : 'info', s.alarm ? s.alarm.title : 'Sin alarmas. Explora la consola.');
@@ -374,6 +375,14 @@ const engine = {
       b.onclick = () => this.load(s.id);
       apartado.appendChild(b);
     });
+  },
+  renderGasos() {
+    const g = this.s.gasos;
+    $('#scGasos').hidden = !g;
+    if (!g) return;
+    const muestras = [['Paciente', g.sitio, g.paciente], ['Preoxigenador', '', g.pre], ['Postoxigenador', '', g.post]];
+    $('#scGasos tbody').innerHTML = muestras.map(([nombre, sitio, [po2, sat]]) =>
+      `<tr><th scope="row">${nombre}${sitio ? `<small>${sitio}</small>` : ''}</th><td>${po2}</td><td>${sat} %</td></tr>`).join('');
   },
   renderSteps() {
     const ol = $('#stepsList'); ol.innerHTML = '';

@@ -340,6 +340,15 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .steps-card li.done{color:var(--ok)}
 .steps-card li.next{color:var(--text);font-weight:700}
 .steps-card.hide-steps li:not(.done){color:transparent;text-shadow:0 0 8px #93a3b0}
+.gasos{width:100%;border-collapse:collapse;margin:.2rem 0 .6rem;font-size:.84rem}
+.gasos[hidden]{display:none}
+.gasos caption{text-align:left;font-weight:700;margin-bottom:.25rem}
+.gasos th,.gasos td{border-top:1px solid var(--line);padding:.3rem 0;text-align:right;white-space:nowrap}
+.gasos th:first-child{text-align:left}
+.gasos thead th{color:var(--muted);font-size:.72rem;font-weight:600;vertical-align:bottom}
+.gasos tbody th{font-weight:600}
+.gasos small{display:block;color:var(--muted);font-weight:400}
+.gasos td{font-family:var(--mono);font-size:.95rem;font-weight:700;padding-left:.4rem}
 .case-tools{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
 .toggle{display:flex;align-items:center;gap:.3rem;font-size:.82rem;color:var(--muted)}
 .patient{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-top:.6rem}
