@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador ECMO Cardiohelp · Set HLS</title>
-<link rel="stylesheet" href="css/styles.css?v=20261230p">
+<link rel="stylesheet" href="css/styles.css?v=20261230q">
 </head>
 <body>
 <header class="topbar">
@@ -758,7 +758,7 @@
         </div>
       </div>
       <div hidden>
-        <figure class="equipo-figura" id="monitorFigura"><img src="assets/monitor-paciente.webp?v=20261230o" width="750" height="561" alt="Monitor de paciente con ECG, presión arterial, pulsioximetría y respiración"><figcaption>Monitor de paciente Nihon Kohden Life Scope.</figcaption></figure>
+        <figure class="equipo-figura" id="monitorFigura"><span class="monitor-marco"><img src="assets/monitor-paciente.webp?v=20261230q" width="750" height="561" alt="Monitor de paciente"><canvas class="monitor-vivo" aria-hidden="true"></canvas></span><figcaption>Pantalla simulada con los datos del caso, sobre la foto de un monitor Nihon Kohden Life Scope. La frecuencia cardiaca y la respiratoria son de ejemplo.</figcaption></figure>
         <figure class="equipo-figura" id="respiradorFigura"><img src="assets/respirador-pantalla.webp?v=20261230p" width="616" height="640" alt="Pantalla del respirador con las curvas de presión y flujo"><figcaption>Monitor del respirador Hamilton-S1.</figcaption></figure>
         <figure id="pacienteFigura"><img src="assets/ecmo-paciente.jpg" width="654" height="480" alt="Paciente en la cama con cánulas femorales conectadas al equipo de ECMO"><figcaption>Circuito completo: cánulas femorales, líneas y oxigenador en el carro, junto a la cama.</figcaption></figure>
       </div>
@@ -825,8 +825,8 @@
     </div>
   </div>
   <div class="col-dev col-monitores">
-    <button class="foto-equipo solo-sim" id="monitorFoto" type="button" aria-label="Ampliar la foto del monitor del paciente">
-      <img src="assets/monitor-paciente.webp?v=20261230p" width="750" height="561" alt="">
+    <button class="foto-equipo solo-sim" id="monitorFoto" type="button" aria-label="Ampliar el monitor del paciente">
+      <span class="monitor-marco"><img src="assets/monitor-paciente.webp?v=20261230q" width="750" height="561" alt=""><canvas class="monitor-vivo" aria-hidden="true"></canvas></span>
       <span>Monitor del paciente</span>
     </button>
     <button class="foto-equipo solo-sim" id="respiradorFoto" type="button" aria-label="Ampliar la pantalla del respirador">
@@ -877,10 +877,11 @@
 </div>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="js/data.js?v=20261230m"></script>
+<script src="js/data.js?v=20261230q"></script>
 <script src="js/sim.js?v=20261226k"></script>
 <script src="js/presiones.js?v=20261229d"></script>
-<script src="js/app.js?v=20261230o"></script>
+<script src="js/monitor.js?v=20261230q"></script>
+<script src="js/app.js?v=20261230q"></script>
 <script src="js/canulas.js?v=20261228i"></script>
 <script src="js/calentador.js?v=20261229c"></script>
 </body>

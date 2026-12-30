@@ -161,6 +161,10 @@ function paintPatient() {
   alarma.className = 'alarma-caso' + (m.alarm ? (m.alarm.level === 'high' ? ' alta' : ' media') : '');
   enviarConsola(consola, m);
   paintGas(m);
+  MonitorPaciente.pintar({
+    modo: modePref, fc: m.s.fc, fr: 10, map: m.map, pulso: m.pulse,
+    sat: m.harlequin ? m.spo2pre : m.spo2, satPie: m.harlequin ? m.spo2 : null,
+  });
 }
 
 $('#rpmDown').onclick = () => { model.setRpm(model.rpm - 100); engine.onConsole('rpm-down'); paintPatient(); };

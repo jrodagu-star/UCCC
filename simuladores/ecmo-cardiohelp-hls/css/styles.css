@@ -53,6 +53,9 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .foto-equipo{display:block;width:100%;padding:.35rem;background:#121a22;border:2px solid #314252;border-radius:10px;color:#c5d2dc;font-weight:700;font-size:.8rem;text-align:center}
 .foto-equipo:hover,.foto-equipo:focus-visible{border-color:var(--accent)}
 .foto-equipo img{display:block;width:100%;height:auto}
+.monitor-marco{display:block;position:relative}
+.monitor-marco img{display:block;width:100%;height:auto}
+.monitor-vivo{position:absolute;left:7.333%;top:12.478%;width:84.8%;height:58.11%}
 .visor-grande figure.equipo-figura{background:#30333a}
 .foto-paciente{display:block;width:100%;max-width:320px;margin:0 auto;padding:.35rem;background:#fff;border:2px solid var(--line2);border-radius:var(--radius);color:#24303a;font-weight:700;font-size:.85rem}
 .foto-paciente:hover,.foto-paciente:focus-visible{border-color:var(--accent)}
