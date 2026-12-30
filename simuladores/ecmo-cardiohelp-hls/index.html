@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador ECMO Cardiohelp · Set HLS</title>
-<link rel="stylesheet" href="css/styles.css?v=20261230k">
+<link rel="stylesheet" href="css/styles.css?v=20261230l">
 </head>
 <body>
 <header class="topbar">
@@ -64,11 +64,6 @@
       <ol class="part-list" id="partList"></ol>
     </aside>
   </div>
-  <h3 class="recubrimientos-titulo">El circuito en el paciente</h3>
-  <figure class="foto-hls foto-paciente">
-    <img src="assets/ecmo-paciente.jpg" width="654" height="480" alt="Paciente en la cama con cánulas femorales conectadas al equipo de ECMO, sobre fondo blanco">
-    <figcaption>Cánulas femorales, líneas y oxigenador en el carro, junto a la cama.</figcaption>
-  </figure>
 </section>
 
 <section class="panel" id="tab-hls">
@@ -731,10 +726,6 @@
       </div>
     </div>
   </div>
-  <dialog class="ampliada" id="ampliada" aria-label="Foto ampliada">
-    <button class="btn sm" id="ampliadaCerrar" type="button">Cerrar</button>
-    <div class="visor-grande" id="ampliadaFoto"></div>
-  </dialog>
 </section>
 
 <section class="panel" id="tab-sim">
@@ -748,6 +739,13 @@
       </div>
     </div>
     <aside>
+      <button class="foto-paciente" id="pacienteFoto" type="button" aria-label="Ampliar la foto del circuito completo en el paciente">
+        <img src="assets/ecmo-paciente.jpg" width="654" height="480" alt="">
+        <span>Circuito del paciente</span>
+      </button>
+      <div hidden>
+        <figure id="pacienteFigura"><img src="assets/ecmo-paciente.jpg" width="654" height="480" alt="Paciente en la cama con cánulas femorales conectadas al equipo de ECMO"><figcaption>Circuito completo: cánulas femorales, líneas y oxigenador en el carro, junto a la cama.</figcaption></figure>
+      </div>
       <div class="case-card">
         <p class="eyebrow" id="scCat">Funcionamiento normal</p>
         <h3 id="scName">ECMO-VA estable</h3>
@@ -795,6 +793,10 @@
   <div class="section-head"><h2>Autoevaluación</h2><p>Dieciséis preguntas sobre el circuito, la consola, el montaje y las prioridades de seguridad.</p></div>
   <div class="quiz" id="quiz"></div>
 </section>
+  <dialog class="ampliada" id="ampliada" aria-label="Foto ampliada">
+    <button class="btn sm" id="ampliadaCerrar" type="button">Cerrar</button>
+    <div class="visor-grande" id="ampliadaFoto"></div>
+  </dialog>
 </main>
 
 <div class="device" id="device">
@@ -855,7 +857,7 @@
 <script src="js/data.js?v=20261230f"></script>
 <script src="js/sim.js?v=20261226k"></script>
 <script src="js/presiones.js?v=20261229d"></script>
-<script src="js/app.js?v=20261230j"></script>
+<script src="js/app.js?v=20261230l"></script>
 <script src="js/canulas.js?v=20261228i"></script>
 <script src="js/calentador.js?v=20261229c"></script>
 </body>
