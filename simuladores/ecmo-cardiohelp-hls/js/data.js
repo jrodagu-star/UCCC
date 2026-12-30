@@ -450,7 +450,7 @@ const PROCEDURES = [
     goal: 'Conectar la Prismaflex al set HLS después de la bomba: acceso tras el oxigenador y retorno antes. Debajo tienes el resumen y las fotos.',
     steps: [
       { a: 'crrt-material', label: 'Preparar entre dos personas el campo estéril, 2 jeringas de 10 ml y tapones rojos' },
-      { a: 'crrt-burbuja', label: 'Reconfirmar que la intervención de burbujas arteriales está en OFF, según el protocolo' },
+      { a: 'crrt-burbuja', label: 'Comprobar el ajuste de la intervención de burbujas arteriales según el protocolo de la unidad' },
       { a: 'crrt-aspirar', label: 'Aspirar los conectores Luer del oxigenador, sin lavar nunca hacia el circuito' },
       { a: 'crrt-acceso', label: 'Conectar la línea de acceso (roja) al puerto de después del oxigenador' },
       { a: 'crrt-retorno', label: 'Conectar la línea de retorno (azul) al puerto de antes del oxigenador' },
@@ -467,7 +467,7 @@ const PROCEDURES = [
 
 const PROC_ACTIONS = {
   'crrt-material': 'Preparar el material estéril',
-  'crrt-burbuja': 'Comprobar intervención de burbujas en OFF',
+  'crrt-burbuja': 'Comprobar la intervención de burbujas',
   'crrt-aspirar': 'Aspirar los conectores Luer',
   'crrt-acceso': 'Acceso tras el oxigenador',
   'crrt-retorno': 'Retorno antes del oxigenador',
