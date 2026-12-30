@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador ECMO Cardiohelp · Set HLS</title>
-<link rel="stylesheet" href="css/styles.css?v=20261230l">
+<link rel="stylesheet" href="css/styles.css?v=20261230m">
 </head>
 <body>
 <header class="topbar">
@@ -750,6 +750,11 @@
         <p class="eyebrow" id="scCat">Funcionamiento normal</p>
         <h3 id="scName">ECMO-VA estable</h3>
         <p id="scVignette"></p>
+        <table class="gasos" id="scGasos" hidden>
+          <caption>Gasometrías de ejemplo</caption>
+          <thead><tr><th scope="col">Muestra</th><th scope="col">pO₂<small>mmHg</small></th><th scope="col">SatO₂</th></tr></thead>
+          <tbody></tbody>
+        </table>
         <div class="case-tools">
           <label class="toggle"><input type="checkbox" id="showSteps"> Mostrar pasos</label>
           <button class="btn sm" id="restartBtn" type="button">Reiniciar</button>
@@ -854,10 +859,10 @@
 </div>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="js/data.js?v=20261230f"></script>
+<script src="js/data.js?v=20261230m"></script>
 <script src="js/sim.js?v=20261226k"></script>
 <script src="js/presiones.js?v=20261229d"></script>
-<script src="js/app.js?v=20261230l"></script>
+<script src="js/app.js?v=20261230m"></script>
 <script src="js/canulas.js?v=20261228i"></script>
 <script src="js/calentador.js?v=20261229c"></script>
 </body>
