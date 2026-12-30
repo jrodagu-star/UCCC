@@ -310,7 +310,14 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 #slotSim .patient-monitor div{display:flex;justify-content:space-between;align-items:baseline;gap:.4rem;background:#121a22;border:1px solid #314252;border-radius:8px;padding:.45rem .6rem}
 #slotSim .patient-monitor b{font-size:1.5rem}
 .scen-list{display:flex;flex-direction:column;gap:.3rem}
-.scen-list h4{margin:.4rem 0 .15rem}
+.scen-list summary{cursor:pointer;background:var(--surface2);border:1px solid var(--line2);border-radius:8px;padding:.55rem .65rem;font-weight:700}
+.scen-list summary:hover{border-color:var(--accent)}
+.scen-list details:has(button.on)>summary{border-left:5px solid var(--accent)}
+.scen-list details button{display:block;width:calc(100% - .6rem);margin:.3rem 0 0 .6rem}
+#slotSim .device{background:#d9e1e8;border-color:#b3c0cb}
+#slotSim .device-top,#slotSim .knob-row output,#slotSim .patient-monitor .gas-label{color:#1d2c38}
+#slotSim .consola-marco{background:#121a22;border-radius:6px;box-shadow:0 0 0 .3rem #121a22}
+.sim-under{--surface:#d9e1e8;--surface2:#fff;--line:#b3c0cb;--line2:#93a5b4;--text:#16212b;--muted:#3f505d;--faint:#4d5d69;--ok:#0f6e3a;--bad:#b0201a;--amber:#855000;color:var(--text)}
 .scen-list button{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.4rem .55rem;color:var(--muted)}
 .scen-list button.on{color:var(--text);border-color:var(--accent);background:#16302c}
 .scen-list button.done{box-shadow:inset 3px 0 0 var(--ok)}
