@@ -526,8 +526,8 @@ $$('[data-ir]').forEach(b => b.onclick = () => {
   window.scrollTo({ top: 0 });
 });
 
-function buildVisor(grande, miniaturas) {
-  const fotos = $$(grande + ' figure');
+function buildVisor() {
+  const fotos = $$('#visorGrande figure');
   const botones = fotos.map((foto, i) => {
     const img = foto.querySelector('img');
     foto.style.setProperty('--ratio', img.getAttribute('width') / img.getAttribute('height'));
@@ -536,7 +536,7 @@ function buildVisor(grande, miniaturas) {
     b.setAttribute('aria-label', `Foto ${i + 1}: ${img.alt}`);
     b.innerHTML = `<img src="${img.getAttribute('src')}" alt="" loading="lazy"><span>${i + 1}</span>`;
     b.onclick = () => ver(i);
-    $(miniaturas).appendChild(b);
+    $('#miniaturas').appendChild(b);
     return b;
   });
   function ver(n) {
@@ -546,11 +546,36 @@ function buildVisor(grande, miniaturas) {
   ver(0);
 }
 
+function ampliar(figura) {
+  const copia = figura.cloneNode(true);
+  copia.removeAttribute('id');
+  const img = copia.querySelector('img');
+  img.removeAttribute('loading');
+  $('#ampliada').style.setProperty('--ratio', img.getAttribute('width') / img.getAttribute('height'));
+  $('#ampliadaFoto').replaceChildren(copia);
+  $('#ampliada').showModal();
+}
+function buildMiniaturas() {
+  $$('#crrtFotos figure').forEach((figura, i) => {
+    const img = figura.querySelector('img');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', `Ampliar la foto ${i + 1}: ${img.alt}`);
+    b.innerHTML = `<img src="${img.getAttribute('src')}" alt="" loading="lazy"><span>${i + 1}</span>`;
+    b.onclick = () => ampliar(figura);
+    $('#crrtMiniaturas').appendChild(b);
+  });
+}
+$('#crrtApoyo').onclick = () => ampliar($('#crrtApoyoFigura'));
+$('#ampliadaCerrar').onclick = () => $('#ampliada').close();
+// Un clic en el fondo oscuro llega con el propio diálogo como destino.
+$('#ampliada').onclick = (e) => { if (e.target === $('#ampliada')) $('#ampliada').close(); };
+
 buildCircuit();
 loadProc(PROCEDURES[0].id);
 buildManejo();
-buildVisor('#visorGrande', '#miniaturas');
-buildVisor('#crrtGrande', '#crrtMiniaturas');
+buildVisor();
+buildMiniaturas();
 engine.renderList();
 BarrasPresion.crear($('#presBars'));
 engine.load('va-normal');
