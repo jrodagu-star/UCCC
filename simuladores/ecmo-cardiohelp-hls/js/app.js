@@ -356,16 +356,23 @@ const engine = {
   log(cls, msg) { const li = document.createElement('li'); li.className = cls; li.textContent = msg; $('#log').prepend(li); },
   renderList() {
     const box = $('#scenList');
+    const abiertos = new Set($$('details[open]', box).map(d => d.dataset.cat));
     box.innerHTML = '';
-    let cat = '';
+    const apartados = new Map();
     SCENARIOS.forEach(s => {
-      if (s.cat !== cat) { cat = s.cat; const h = document.createElement('h4'); h.textContent = cat; box.appendChild(h); }
+      let apartado = apartados.get(s.cat);
+      if (!apartado) {
+        apartado = document.createElement('details');
+        apartado.name = 'escenarios'; apartado.dataset.cat = s.cat; apartado.open = abiertos.has(s.cat);
+        const titulo = document.createElement('summary'); titulo.textContent = s.cat;
+        apartado.appendChild(titulo); box.appendChild(apartado); apartados.set(s.cat, apartado);
+      }
       const b = document.createElement('button');
       b.type = 'button'; b.dataset.id = s.id;
       b.textContent = s.name;
       if (doneSet.has(s.id)) b.classList.add('done');
       b.onclick = () => this.load(s.id);
-      box.appendChild(b);
+      apartado.appendChild(b);
     });
   },
   renderSteps() {
