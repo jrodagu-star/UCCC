@@ -289,7 +289,26 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .knob-row{display:flex;align-items:center;gap:.4rem;margin-top:.55rem}
 .knob-row output{font-family:var(--mono);min-width:5.5rem}
 
-.sim-layout{grid-template-columns:210px minmax(0,1fr) 280px}
+.sim-layout{grid-template-columns:190px minmax(0,1fr) 250px}
+.patient.patient-monitor{display:none}
+#slotSim .device{display:grid;grid-template-columns:minmax(0,1fr) clamp(170px,26%,230px);column-gap:.6rem;align-content:start;grid-template-areas:"top top" "alarma alarma" "consola gas" "presiones paciente" "sangre paciente" "rueda paciente" "botones botones"}
+#slotSim .device-top{grid-area:top}
+#slotSim .alarma-caso{grid-area:alarma}
+#slotSim .consola-marco{grid-area:consola}
+#slotSim .gas-panel{grid-area:gas;align-self:start;flex-wrap:nowrap;gap:.35rem;margin-top:0}
+#slotSim .gas-panel .gas-card{flex:1 1 0;min-width:0;padding:.3rem}
+#slotSim .gas-panel .heater-card{display:none}
+#slotSim .gas-label{font-size:.58rem;letter-spacing:.02em;min-height:2.6em;overflow-wrap:anywhere}
+#slotSim .flows{width:min(80%,132px)}
+#slotSim .gas-card output{font-size:.8rem}
+#slotSim .pres-bars{grid-area:presiones}
+#slotSim .watch-blood{grid-area:sangre}
+#slotSim .knob-row{grid-area:rueda;align-self:start}
+#slotSim .console-controls{grid-area:botones}
+#slotSim .patient-monitor{grid-area:paciente;display:grid;grid-template-columns:1fr;gap:.35rem;margin-top:.5rem;align-self:start}
+#slotSim .patient-monitor .gas-label{margin:0;text-align:center}
+#slotSim .patient-monitor div{display:flex;justify-content:space-between;align-items:baseline;gap:.4rem;background:#121a22;border:1px solid #314252;border-radius:8px;padding:.45rem .6rem}
+#slotSim .patient-monitor b{font-size:1.5rem}
 .scen-list{display:flex;flex-direction:column;gap:.3rem}
 .scen-list h4{margin:.4rem 0 .15rem}
 .scen-list button{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.4rem .55rem;color:var(--muted)}
@@ -394,5 +413,8 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
   .proc-apoyo{width:68px}
   .cards4,.grid2,.grid3,.qtopics,.patient,.watch-pressures{grid-template-columns:1fr 1fr}
   .watch-pressures.watch-blood{grid-template-columns:repeat(3,1fr)}
+  #slotSim .device{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "alarma" "consola" "gas" "presiones" "sangre" "rueda" "paciente" "botones"}
+  #slotSim .gas-panel{justify-content:center;margin-top:.5rem}
+  #slotSim .gas-panel .gas-card{flex:0 1 130px}
   main{padding:.75rem}
 }

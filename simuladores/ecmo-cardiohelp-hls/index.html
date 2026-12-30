@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador ECMO Cardiohelp · Set HLS</title>
-<link rel="stylesheet" href="css/styles.css?v=20261230h">
+<link rel="stylesheet" href="css/styles.css?v=20261230i">
 </head>
 <body>
 <header class="topbar">
@@ -747,12 +747,6 @@
         <p class="eyebrow" id="scCat">Funcionamiento normal</p>
         <h3 id="scName">ECMO-VA estable</h3>
         <p id="scVignette"></p>
-        <div class="patient">
-          <div><span>PAM</span><b id="ptMap">72</b></div>
-          <div><span>Presión de pulso</span><b id="ptPulse">18</b></div>
-          <div><span>SpO₂ de referencia</span><b id="ptSpo2">98</b></div>
-          <div><span>Lactato</span><b id="ptLac">2,1</b></div>
-        </div>
         <div class="case-tools">
           <label class="toggle"><input type="checkbox" id="showSteps"> Mostrar pasos</label>
           <button class="btn sm" id="restartBtn" type="button">Reiniciar</button>
@@ -835,6 +829,13 @@
       <output id="sweepOut">3,0 L/min</output>
     </div>
     <div class="gas-card heater-card" id="calentador"></div>
+  </div>
+  <div class="patient patient-monitor" aria-label="Monitorización del paciente">
+    <p class="gas-label">Paciente</p>
+    <div><span>PAM</span><b id="ptMap">72</b></div>
+    <div><span>Presión de pulso</span><b id="ptPulse">18</b></div>
+    <div><span>SpO₂ de referencia</span><b id="ptSpo2">98</b></div>
+    <div><span>Lactato</span><b id="ptLac">2,1</b></div>
   </div>
   <div class="console-controls">
     <button class="btn sm" id="btnFdo2" type="button">Subir FdO₂</button>
