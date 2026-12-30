@@ -50,6 +50,8 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .foto-hls{margin:0;background:#fff;border-radius:var(--radius);overflow:hidden;text-align:center}
 .foto-hls img{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
 .foto-hls figcaption{padding:.5rem;color:#24303a;font-weight:650}
+.foto-paciente{max-width:760px;margin:0 auto}
+.foto-paciente img{max-width:654px}
 .recubrimientos-titulo{margin:1.1rem 0 .6rem}
 .recubrimientos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:.8rem}
 .recubrimientos p{margin:0 0 .5rem}
