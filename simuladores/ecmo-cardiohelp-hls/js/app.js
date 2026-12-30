@@ -162,7 +162,7 @@ function paintPatient() {
   enviarConsola(consola, m);
   paintGas(m);
   MonitorPaciente.pintar({
-    modo: modePref, fc: m.s.fc, fr: 14, map: m.map, pulso: m.pulse,
+    modo: modePref, fc: m.s.fc, fr: 10, map: m.map, pulso: m.pulse,
     sat: m.harlequin ? m.spo2pre : m.spo2, satPie: m.harlequin ? m.spo2 : null,
   });
 }
