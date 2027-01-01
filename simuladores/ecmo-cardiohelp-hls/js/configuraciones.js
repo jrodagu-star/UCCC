@@ -437,7 +437,7 @@
   }
 
   function lineaCircuito(svg, rol, d) {
-    const g = el(svg, 'g', { class: 'sel-canula ' + rol });
+    const g = el(svg, 'g', { class: 'sel-canula cfg-tramo ' + rol });
     el(g, 'path', { class: 'cfg-linea', d });
     el(g, 'path', { class: 'sel-flujo', d, 'stroke-width': 2.2 });
   }

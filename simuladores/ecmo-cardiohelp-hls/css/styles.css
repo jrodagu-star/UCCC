@@ -118,6 +118,7 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .sel-tubo{fill:none;stroke:var(--c);stroke-linecap:round;stroke-linejoin:round}
 .sel-flujo{fill:none;stroke:#fff;opacity:.55;stroke-dasharray:3 15;stroke-linecap:round;stroke-linejoin:round;animation:sel-flujo 1.2s linear infinite}
 .sel-canula.drenaje .sel-flujo{animation-direction:reverse}
+.sel-canula.cfg-tramo .sel-flujo{animation-direction:normal}
 @keyframes sel-flujo{from{stroke-dashoffset:36}to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.sel-flujo{animation:none}}
 .sel-orificio{fill:#fff}
