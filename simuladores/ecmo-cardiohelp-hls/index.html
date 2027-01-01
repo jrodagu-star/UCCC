@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador ECMO Cardiohelp · Set HLS</title>
-<link rel="stylesheet" href="css/styles.css?v=20270101b">
+<link rel="stylesheet" href="css/styles.css?v=20270101c">
 </head>
 <body>
 <header class="topbar">
@@ -66,13 +66,13 @@
   </div>
   <div class="section-head cfg-cabecera">
     <h2>Configuraciones ECMO</h2>
-    <p>Elige el tipo de soporte, si hay Impella y las cánulas de drenaje y de retorno. La silueta muestra los accesos. A su lado, la bomba, el oxigenador y la consola se unen con líneas azules de drenaje y rojas de retorno, como en un esquema de circuito.</p>
+    <p>Elige el tipo de soporte, el lado de cada cánula y el lado de la cama donde está el Cardiohelp. La silueta muestra los accesos. Las líneas azules llevan la sangre al equipo y las rojas la devuelven oxigenada.</p>
   </div>
   <div id="configEcmo">
     <div class="cfg-cuadro">
       <div class="cfg-izquierda">
         <figure class="sel-esquema">
-          <svg id="cfgSvg" viewBox="0 0 780 640" role="img"></svg>
+          <svg id="cfgSvg" viewBox="0 0 780 680" role="img"></svg>
           <figcaption>
             <span class="sel-leyenda drenaje">Drenaje</span>
             <span class="sel-leyenda retorno">Retorno</span>
@@ -88,7 +88,13 @@
           <div><span class="sel-etiqueta">Impella</span><div class="sel-grupo" id="cfgImpella" role="group" aria-label="Impella"></div></div>
           <div><span class="sel-etiqueta">Configuración</span><div class="sel-grupo" id="cfgLista" role="group" aria-label="Configuración"></div></div>
           <div><span class="sel-etiqueta">Cánula de drenaje</span><div class="sel-grupo" id="cfgDrenaje" role="group" aria-label="Cánula de drenaje"></div></div>
+          <div id="cfgLadoDrenaje"><span class="sel-etiqueta">Lado del drenaje</span><div class="sel-grupo" role="group" aria-label="Lado del drenaje"></div></div>
+          <div id="cfgLadoDrenaje2"><span class="sel-etiqueta">Lado del segundo drenaje</span><div class="sel-grupo" role="group" aria-label="Lado del segundo drenaje"></div></div>
           <div><span class="sel-etiqueta">Cánula de retorno</span><div class="sel-grupo" id="cfgRetorno" role="group" aria-label="Cánula de retorno"></div></div>
+          <div id="cfgLadoRetorno"><span class="sel-etiqueta">Lado del retorno</span><div class="sel-grupo" role="group" aria-label="Lado del retorno"></div></div>
+          <div id="cfgLadoRetorno2"><span class="sel-etiqueta">Lado del segundo retorno</span><div class="sel-grupo" role="group" aria-label="Lado del segundo retorno"></div></div>
+          <div id="cfgLadoImpella"><span class="sel-etiqueta">Lado del Impella</span><div class="sel-grupo" role="group" aria-label="Lado del Impella"></div></div>
+          <div id="cfgLadoEquipo"><span class="sel-etiqueta">Lado del Cardiohelp</span><div class="sel-grupo" role="group" aria-label="Lado del Cardiohelp"></div></div>
         </div>
         <p class="set-texto" id="cfgTexto"></p>
       </div>
@@ -914,7 +920,7 @@
 <script src="js/monitor.js?v=20261230s"></script>
 <script src="js/app.js?v=20261230s"></script>
 <script src="js/canulas.js?v=20261228i"></script>
-<script src="js/configuraciones.js?v=20270101b"></script>
+<script src="js/configuraciones.js?v=20270101c"></script>
 <script src="js/calentador.js?v=20261229c"></script>
 </body>
 </html>

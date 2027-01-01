@@ -10,7 +10,9 @@
     vyd: 'Vena yugular interna derecha',
     vyi: 'Vena yugular interna izquierda',
     vscd: 'Vena subclavia derecha',
+    vsci: 'Vena subclavia izquierda',
     aad: 'Arteria axilar derecha',
+    aai: 'Arteria axilar izquierda',
     ad: 'Aurícula derecha',
     ao: 'Aorta ascendente',
     ap: 'Arteria pulmonar',
@@ -25,7 +27,9 @@
     vyd: [[95, 68], [148, 102], [160, 135], [165, 150]],
     vyi: [[268, 68], [214, 104], [198, 138], [188, 158]],
     vscd: [[42, 148], [108, 142], [148, 148], [166, 168]],
+    vsci: [[318, 148], [252, 142], [212, 148], [194, 168]],
     aad: [[38, 128], [112, 132], [168, 148], [198, 168]],
+    aai: [[322, 128], [248, 132], [192, 148], [162, 168]],
     ad: [[214, 248], [188, 228]],
     ao: [[228, 268], [208, 214], [198, 178]],
     ap: [[214, 214], [236, 198], [252, 188]],
@@ -66,10 +70,10 @@
   const CONFIGS = {
     'vv-fy': {
       soporte: 'vv', nombre: 'VV femoro-yugular',
-      drenajes: [{ id: 'vfd', label: 'Femoral derecha', canulas: [drenajeFemoral('vci')] }],
+      drenajes: [{ id: 'vf', label: 'Femoral', canulas: [drenajeFemoral('vci')] }],
       retornos: [
-        { id: 'vyd', label: 'Yugular derecha', canulas: [retornoYugular()] },
-        { id: 'vscd', label: 'Subclavia derecha', canulas: [retornoSubclavia()] },
+        { id: 'vy', label: 'Yugular', canulas: [retornoYugular()] },
+        { id: 'vs', label: 'Subclavia', canulas: [retornoSubclavia()] },
       ],
       caracteristicas: [
         'Soporte respiratorio exclusivo, sin apoyo hemodinámico.',
@@ -84,8 +88,9 @@
     },
     'vv-ff': {
       soporte: 'vv', nombre: 'VV bifemoral',
-      drenajes: [{ id: 'vfd', label: 'Femoral derecha', canulas: [drenajeFemoral('vci')] }],
-      retornos: [{ id: 'vfi', label: 'Femoral izquierda', canulas: [retornoFemoralIzq()] }],
+      drenajes: [{ id: 'vf', label: 'Femoral', canulas: [drenajeFemoral('vci')] }],
+      retornos: [{ id: 'vf', label: 'Femoral contralateral', canulas: [retornoFemoralIzq()] }],
+      opuestos: true,
       caracteristicas: [
         'Alternativa periférica si no es posible el acceso yugular.',
         'Drenaje en cava inferior y retorno por la femoral contralateral hasta la aurícula derecha.',
@@ -130,10 +135,10 @@
     'va-ff': {
       soporte: 'va', nombre: 'VA femoro-femoral', distal: true,
       drenajes: [
-        { id: 'vfd', label: 'Femoral derecha', canulas: [drenajeFemoral()] },
-        { id: 'vyd', label: 'Yugular derecha', canulas: [drenajeYugular()] },
+        { id: 'vf', label: 'Femoral', canulas: [drenajeFemoral()] },
+        { id: 'vy', label: 'Yugular', canulas: [drenajeYugular()] },
       ],
-      retornos: [{ id: 'afi', label: 'Arteria femoral izquierda', canulas: [retornoArterialFem()] }],
+      retornos: [{ id: 'af', label: 'Arteria femoral', canulas: [retornoArterialFem()] }],
       caracteristicas: [
         'Soporte cardiorrespiratorio rápido por accesos periféricos.',
         'Drenaje venoso y retorno arterial femoral con flujo retrógrado en la aorta.',
@@ -148,10 +153,10 @@
     'va-ax': {
       soporte: 'va', nombre: 'VA axilar / subclavia',
       drenajes: [
-        { id: 'vfd', label: 'Femoral derecha', canulas: [drenajeFemoral()] },
-        { id: 'vyd', label: 'Yugular derecha', canulas: [drenajeYugular()] },
+        { id: 'vf', label: 'Femoral', canulas: [drenajeFemoral()] },
+        { id: 'vy', label: 'Yugular', canulas: [drenajeYugular()] },
       ],
-      retornos: [{ id: 'aad', label: 'Axilar derecha', canulas: [retornoAxilar()] }],
+      retornos: [{ id: 'aa', label: 'Axilar', canulas: [retornoAxilar()] }],
       caracteristicas: [
         'Drenaje venoso femoral o yugular y retorno por arteria axilar o subclavia derecha, casi siempre con injerto.',
         'El flujo llega antes al cayado que en el retorno femoral.',
@@ -180,10 +185,10 @@
     },
     'vav': {
       soporte: 'hibrido', nombre: 'V-AV', distal: true,
-      drenajes: [{ id: 'vfd', label: 'Femoral derecha', canulas: [drenajeFemoral()] }],
+      drenajes: [{ id: 'vf', label: 'Femoral', canulas: [drenajeFemoral()] }],
       retornos: [
-        { id: 'afi-vyd', label: 'Femoral + yugular', canulas: [retornoArterialFem(), retornoYugular()] },
-        { id: 'aad-vyd', label: 'Axilar + yugular', canulas: [retornoAxilar(), retornoYugular()] },
+        { id: 'af-vy', label: 'Femoral + yugular', canulas: [retornoArterialFem(), retornoYugular()] },
+        { id: 'aa-vy', label: 'Axilar + yugular', canulas: [retornoAxilar(), retornoYugular()] },
       ],
       caracteristicas: [
         'Un drenaje venoso y dos retornos en Y: uno arterial y otro venoso.',
@@ -200,7 +205,7 @@
       soporte: 'hibrido', nombre: 'V-AV con doble luz', distal: true,
       drenajes: [{ id: 'avalon-d', label: 'Doble luz bicava', canulas: [drenajeAvalon()] }],
       retornos: [
-        { id: 'avalon-afi', label: 'Luz venosa + femoral', canulas: [retornoAvalon(), retornoArterialFem()] },
+        { id: 'avalon-af', label: 'Luz venosa + femoral', canulas: [retornoAvalon(), retornoArterialFem()] },
       ],
       caracteristicas: [
         'Drenaje bicava por yugular con cánula de doble luz.',
@@ -216,10 +221,10 @@
     'vva': {
       soporte: 'hibrido', nombre: 'VV-A', distal: true,
       drenajes: [
-        { id: 'vfd-vyd', label: 'Femoral + yugular', canulas: [drenajeFemoral(), drenajeYugular()] },
-        { id: 'vfd-vfi', label: 'Ambas femorales', canulas: [drenajeFemoral(), canula('drenaje', 'vfi', via('vfi', [173, 340], [173, 280]), 'vena cava inferior')] },
+        { id: 'vf-vy', label: 'Femoral + yugular', canulas: [drenajeFemoral(), drenajeYugular()] },
+        { id: 'vf-vf', label: 'Ambas femorales', canulas: [drenajeFemoral(), canula('drenaje', 'vfi', via('vfi', [173, 340], [173, 280]), 'vena cava inferior')] },
       ],
-      retornos: [{ id: 'afi', label: 'Arteria femoral izquierda', canulas: [retornoArterialFem()] }],
+      retornos: [{ id: 'af', label: 'Arteria femoral', canulas: [retornoArterialFem()] }],
       caracteristicas: [
         'Dos drenajes venosos en Y y un solo retorno arterial.',
         'Se añade el segundo drenaje cuando con uno no se alcanza el flujo del VA.',
@@ -233,7 +238,7 @@
     },
     'va-chimenea': {
       soporte: 'hibrido', nombre: 'Drenaje yugular + retorno central',
-      drenajes: [{ id: 'vyd', label: 'Yugular derecha', canulas: [drenajeYugular()] }],
+      drenajes: [{ id: 'vy', label: 'Yugular', canulas: [drenajeYugular()] }],
       retornos: [{ id: 'inn', label: 'Tronco braquiocefálico', canulas: [retornoInnominada()] }],
       caracteristicas: [
         'Drenaje venoso periférico por yugular y retorno arterial central por injerto en chimenea.',
@@ -249,13 +254,14 @@
     'paralelo-va': {
       soporte: 'paralelo', nombre: 'VA paralelo', distal: true,
       drenajes: [{
-        id: 'dos', label: 'Femoral derecha VA + femoral izquierda VV',
+        id: 'dos', label: 'Una femoral por circuito',
         canulas: [drenajeFemoral(), drenajeFemoralIzq()],
       }],
       retornos: [{
         id: 'dos', label: 'Arterial femoral + yugular VV',
         canulas: [retornoArterialFem(), retornoYugular()],
       }],
+      opuestos: true,
       caracteristicas: [
         'Dos circuitos independientes: uno VA y otro VV, cada uno con su bomba y su oxigenador.',
         'El VA drena vena y devuelve a arteria; el VV drena la otra femoral y devuelve a la yugular.',
@@ -274,9 +280,10 @@
         canulas: [drenajeFemoral('vci'), drenajeFemoralIzq()],
       }],
       retornos: [{
-        id: 'dos', label: 'Yugular derecha + yugular izquierda',
+        id: 'dos', label: 'Una yugular por circuito',
         canulas: [retornoYugular(), retornoYugularIzq()],
       }],
+      opuestos: true,
       caracteristicas: [
         'Dos circuitos VV independientes, cada uno con drenaje femoral y retorno yugular.',
         'Se usa cuando un solo oxigenador no cubre el intercambio gaseoso.',
@@ -295,16 +302,61 @@
     salida: [[186, 232], [198, 214], [206, 196]],
   };
 
-  const estado = { soporte: 'vv', config: 'vv-fy', drenaje: 'vfd', retorno: 'vyd', impella: false };
+  const estado = {
+    soporte: 'vv', config: 'vv-fy', drenaje: 'vf', retorno: 'vy', impella: false,
+    ladoDrenaje: 'd', ladoDrenaje2: 'i', ladoRetorno: 'd', ladoRetorno2: 'i',
+    ladoImpella: 'd', ladoEquipo: 'izq',
+  };
   const PACIENTE_X = 210;
+  const LADO_VASO = { vfd: 'd', vfi: 'i', afd: 'd', afi: 'i', vyd: 'd', vyi: 'i', vscd: 'd', vsci: 'i', aad: 'd', aai: 'i' };
+  const FAMILIA = { vfd: 'vf', vfi: 'vf', afd: 'af', afi: 'af', vyd: 'vy', vyi: 'vy', vscd: 'vs', vsci: 'vs', aad: 'aa', aai: 'aa' };
+  const VASO_LADO = {
+    vf: { d: 'vfd', i: 'vfi' }, af: { d: 'afd', i: 'afi' }, vy: { d: 'vyd', i: 'vyi' },
+    vs: { d: 'vscd', i: 'vsci' }, aa: { d: 'aad', i: 'aai' },
+  };
+  const otroLado = lado => (lado === 'i' ? 'd' : 'i');
+  const espejo = puntos => puntos.map(([x, y]) => [360 - x, y]);
+  const lateral = vaso => Boolean(FAMILIA[vaso]);
+
+  function conLado(c, lado) {
+    const fam = FAMILIA[c.vaso];
+    if (!fam || !lado) return c;
+    const vaso = VASO_LADO[fam][lado];
+    if (vaso === c.vaso) return c;
+    return { ...c, vaso, via: espejo(c.via) };
+  }
 
   const configsDe = soporte => Object.keys(CONFIGS).filter(id => CONFIGS[id].soporte === soporte);
   const configActual = () => CONFIGS[estado.config];
   const opcion = (lista, id) => lista.find(o => o.id === id) || lista[0];
-  const canulasActuales = () => {
+
+  function ladosPorDefecto() {
+    const dren = opcion(configActual().drenajes, estado.drenaje).canulas;
+    const ret = opcion(configActual().retornos, estado.retorno).canulas;
+    estado.ladoDrenaje = LADO_VASO[dren[0]?.vaso] || 'd';
+    estado.ladoDrenaje2 = dren[1] ? (LADO_VASO[dren[1].vaso] || otroLado(estado.ladoDrenaje)) : otroLado(estado.ladoDrenaje);
+    estado.ladoRetorno = LADO_VASO[ret[0]?.vaso] || 'd';
+    estado.ladoRetorno2 = ret[1] ? (LADO_VASO[ret[1].vaso] || 'd') : otroLado(estado.ladoRetorno);
+    if (configActual().opuestos) {
+      estado.ladoDrenaje2 = otroLado(estado.ladoDrenaje);
+      if (FAMILIA[ret[0]?.vaso] === 'vf') estado.ladoRetorno = otroLado(estado.ladoDrenaje);
+    }
+  }
+
+  function canulasActuales() {
     const cfg = configActual();
-    return [...opcion(cfg.drenajes, estado.drenaje).canulas, ...opcion(cfg.retornos, estado.retorno).canulas];
-  };
+    const drenSrc = opcion(cfg.drenajes, estado.drenaje).canulas;
+    const retSrc = opcion(cfg.retornos, estado.retorno).canulas;
+    if (cfg.opuestos) estado.ladoDrenaje2 = otroLado(estado.ladoDrenaje);
+    const dren = drenSrc.map((c, i) => conLado(c, i === 0 ? estado.ladoDrenaje : estado.ladoDrenaje2));
+    const ret = retSrc.map((c, i) => conLado(c, i === 0 ? estado.ladoRetorno : estado.ladoRetorno2));
+    return { dren, ret, todas: [...dren, ...ret] };
+  }
+
+  function impellaActual() {
+    if (estado.ladoImpella === 'i') return { via: espejo(IMPELLA.via), salida: espejo(IMPELLA.salida), vaso: 'afi' };
+    return { via: IMPELLA.via, salida: IMPELLA.salida, vaso: 'afd' };
+  }
 
   const NS = 'http://www.w3.org/2000/svg';
   function el(padre, tag, attrs = {}, texto) {
@@ -324,10 +376,12 @@
       ['art', 'M196 206 C196 170 214 176 208 214 L190 262 L188 375 L226 440 L250 482 L258 610'],
       ['art', 'M188 375 L142 442 L106 482 L102 610'],
       ['art', 'M200 176 C176 150 150 138 118 132 L48 128'],
+      ['art', 'M200 176 C224 150 250 138 282 132 L322 128'],
       ['ven', 'M146 88 L160 135 L166 175 L169 226'],
       ['ven', 'M214 88 L196 135 L166 165'],
       ['ven', 'M214 88 L200 140 L188 175'],
       ['ven', 'M166 168 L120 148 L42 148'],
+      ['ven', 'M194 168 L240 148 L318 148'],
       ['ven', 'M169 226 L167 300 L165 385 L134 452 L122 482 L116 610'],
       ['ven', 'M165 385 L212 450 L230 482 L240 610'],
       ['art', 'M214 214 C236 198 252 188 268 186'],
@@ -351,19 +405,21 @@
   }
 
   function dibujarImpella(svg) {
+    const imp = impellaActual();
     const g = el(svg, 'g', { class: 'sel-canula impella' });
-    el(g, 'path', { class: 'sel-tubo', d: trazo(IMPELLA.via), 'stroke-width': 5 });
-    el(g, 'path', { class: 'sel-flujo', d: trazo(IMPELLA.salida), 'stroke-width': 2.6 });
-    const [x, y] = IMPELLA.via[0];
+    el(g, 'path', { class: 'sel-tubo', d: trazo(imp.via), 'stroke-width': 5 });
+    el(g, 'path', { class: 'sel-flujo', d: trazo(imp.salida), 'stroke-width': 2.6 });
+    const [x, y] = imp.via[0];
     el(g, 'circle', { class: 'sel-conector', cx: x, cy: y, r: 11 });
     el(g, 'text', { class: 'sel-num', x, y: y + 4.5, 'text-anchor': 'middle' }, 'I');
-    el(g, 'title', {}, 'Impella: entra por arteria femoral derecha, aspira en ventrículo izquierdo y expulsa en aorta ascendente');
+    el(g, 'title', {}, `Impella: entra por ${VASOS[imp.vaso].toLowerCase()}, aspira en ventrículo izquierdo y expulsa en aorta ascendente`);
     el(svg, 'text', { x: 352, y: 612, class: 'sel-rotulo', 'text-anchor': 'end' }, 'Impella: VI → aorta');
   }
 
-  function dibujarPerfusion(svg) {
-    el(svg, 'path', { class: 'sel-distal', d: trazo([[300, 575], [256, 545], [258, 600]]) });
-    el(svg, 'text', { x: 352, y: 630, class: 'sel-rotulo', 'text-anchor': 'end' }, 'Perfusión distal');
+  function dibujarPerfusion(svg, lado) {
+    const puntos = lado === 'd' ? [[60, 575], [104, 545], [102, 600]] : [[300, 575], [256, 545], [258, 600]];
+    el(svg, 'path', { class: 'sel-distal', d: trazo(puntos) });
+    el(svg, 'text', { x: lado === 'd' ? 8 : 352, y: 630, class: 'sel-rotulo', 'text-anchor': lado === 'd' ? 'start' : 'end' }, 'Perfusión distal');
   }
 
   const mundo = ([x, y]) => [x + PACIENTE_X, y];
@@ -371,15 +427,13 @@
 
   function dibujarUnidad(svg, x, y, titulo) {
     const g = el(svg, 'g', { class: 'cfg-unidad' });
-    el(g, 'rect', { class: 'cfg-oxy', x: x - 28, y: y - 78, width: 56, height: 46, rx: 8 });
-    el(g, 'text', { class: 'cfg-unidad-txt', x, y: y - 50, 'text-anchor': 'middle' }, 'Oxy');
-    el(g, 'circle', { class: 'cfg-bomba', cx: x, cy: y, r: 26 });
-    el(g, 'circle', { class: 'cfg-bomba-eje', cx: x, cy: y, r: 8 });
-    el(g, 'text', { class: 'cfg-unidad-txt', x, y: y + 5, 'text-anchor': 'middle' }, 'Bomba');
-    el(g, 'rect', { class: 'cfg-consola-caja', x: x - 34, y: y + 38, width: 68, height: 28, rx: 6 });
-    el(g, 'text', { class: 'cfg-unidad-txt', x, y: y + 56, 'text-anchor': 'middle' }, 'Consola');
-    el(g, 'text', { class: 'sel-rotulo', x, y: y + 84, 'text-anchor': 'middle' }, titulo);
-    return { bomba: [x, y + 26], oxy: [x, y - 78], oxySalida: [x, y - 32] };
+    el(g, 'image', {
+      href: 'assets/carro-cardiohelp.jpg',
+      x: x - 78, y: y - 28, width: 156, height: 194,
+      preserveAspectRatio: 'xMidYMid meet',
+    });
+    el(g, 'text', { class: 'sel-rotulo', x, y: y + 180, 'text-anchor': 'middle' }, titulo);
+    return { bomba: [x - 18, y + 78], oxy: [x + 8, y + 42] };
   }
 
   function lineaCircuito(svg, rol, d) {
@@ -390,11 +444,13 @@
 
   function dibujarCircuitos(svg, canulas) {
     const cfg = configActual();
-    const dren = opcion(cfg.drenajes, estado.drenaje).canulas;
-    const ret = opcion(cfg.retornos, estado.retorno).canulas;
+    const dren = canulas.dren;
+    const ret = canulas.ret;
     const paralelo = cfg.soporte === 'paralelo';
-    const izq = dibujarUnidad(svg, 78, 360, paralelo ? (estado.config === 'paralelo-vv' ? 'VV 1' : 'VA') : 'ECMO');
-    const der = paralelo ? dibujarUnidad(svg, 702, 360, estado.config === 'paralelo-vv' ? 'VV 2' : 'VV') : null;
+    const equipoDer = !paralelo && estado.ladoEquipo === 'der';
+    const izq = dibujarUnidad(svg, equipoDer ? 702 : 88, 300, paralelo ? (estado.config === 'paralelo-vv' ? 'Cardiohelp VV 1' : 'Cardiohelp VA') : 'Cardiohelp');
+    const der = paralelo ? dibujarUnidad(svg, 702, 300, estado.config === 'paralelo-vv' ? 'Cardiohelp VV 2' : 'Cardiohelp VV') : null;
+    const ladoLinea = equipoDer ? 1 : -1;
 
     const unirDrenajes = (lista, unidad, lado) => {
       const puntos = lista.map(c => mundo(c.via[0]));
@@ -408,7 +464,6 @@
       el(svg, 'circle', { class: 'cfg-ye', cx: y[0], cy: y[1], r: 5 });
     };
     const unirRetornos = (lista, unidad, lado) => {
-      lineaCircuito(svg, 'retorno', `M${unidad.oxy[0]} ${unidad.oxy[1] + 46} L${unidad.bomba[0]} ${unidad.bomba[1] - 52}`);
       const puntos = lista.map(c => mundo(c.via[0]));
       if (puntos.length === 1) {
         lineaCircuito(svg, 'retorno', curva(unidad.oxy, puntos[0], lado * 50));
@@ -426,45 +481,47 @@
       unirDrenajes([dren[1]], der, 1);
       unirRetornos([ret[1]], der, 1);
     } else {
-      unirDrenajes(dren, izq, -1);
-      unirRetornos(ret, izq, -1);
+      unirDrenajes(dren, izq, ladoLinea);
+      unirRetornos(ret, izq, ladoLinea);
     }
 
     if (estado.impella) {
-      const bomba = [78, 560];
-      el(svg, 'rect', { class: 'cfg-impella-caja', x: 40, y: 538, width: 76, height: 36, rx: 7 });
-      el(svg, 'text', { class: 'cfg-unidad-txt', x: 78, y: 560, 'text-anchor': 'middle' }, 'Impella');
-      lineaCircuito(svg, 'impella', curva(mundo(IMPELLA.via[0]), bomba, -30));
+      const x = equipoDer || paralelo ? 88 : 702;
+      el(svg, 'image', {
+        href: 'assets/consola-impella.png',
+        x: x - 70, y: 500, width: 140, height: 108,
+        preserveAspectRatio: 'xMidYMid meet',
+      });
+      el(svg, 'text', { class: 'sel-rotulo', x, y: 622, 'text-anchor': 'middle' }, 'Consola Impella');
+      lineaCircuito(svg, 'impella', curva(mundo(impellaActual().via[0]), [x, 530], x < 400 ? -24 : 24));
     }
-    void canulas;
   }
 
   const boton = (texto, activo, datos) => `<button type="button" aria-pressed="${activo}" ${datos}>${texto}</button>`;
 
   function circuitos() {
     const cfg = configActual();
-    const dren = opcion(cfg.drenajes, estado.drenaje);
-    const ret = opcion(cfg.retornos, estado.retorno);
+    const { dren, ret } = canulasActuales();
     if (cfg.soporte === 'paralelo') {
       const nombres = estado.config === 'paralelo-vv' ? ['Circuito VV 1', 'Circuito VV 2'] : ['Circuito VA', 'Circuito VV'];
       return [
-        { id: 'a', titulo: nombres[0], drenaje: VASOS[dren.canulas[0].vaso], retorno: VASOS[ret.canulas[0].vaso] },
-        { id: 'b', titulo: nombres[1], drenaje: VASOS[dren.canulas[1].vaso], retorno: VASOS[ret.canulas[1].vaso] },
+        { id: 'a', titulo: nombres[0], drenaje: VASOS[dren[0].vaso], retorno: VASOS[ret[0].vaso] },
+        { id: 'b', titulo: nombres[1], drenaje: VASOS[dren[1].vaso], retorno: VASOS[ret[1].vaso] },
       ];
     }
-    if (cfg.soporte === 'hibrido' && (ret.canulas.length > 1 || dren.canulas.length > 1)) {
+    if (cfg.soporte === 'hibrido' && (ret.length > 1 || dren.length > 1)) {
       return [{
         id: 'ecmo',
         titulo: 'Un Cardiohelp con ramas en Y',
-        drenaje: dren.canulas.map(c => VASOS[c.vaso]).join(' + '),
-        retorno: ret.canulas.map(c => VASOS[c.vaso]).join(' + '),
+        drenaje: dren.map(c => VASOS[c.vaso]).join(' + '),
+        retorno: ret.map(c => VASOS[c.vaso]).join(' + '),
       }];
     }
     return [{
       id: 'ecmo',
       titulo: 'Circuito ECMO',
-      drenaje: dren.canulas.map(c => VASOS[c.vaso]).join(' + '),
-      retorno: ret.canulas.map(c => VASOS[c.vaso]).join(' + '),
+      drenaje: dren.map(c => VASOS[c.vaso]).join(' + '),
+      retorno: ret.map(c => VASOS[c.vaso]).join(' + '),
     }];
   }
 
@@ -505,8 +562,14 @@
   function asegurarSeleccion() {
     if (!configsDe(estado.soporte).includes(estado.config)) estado.config = configsDe(estado.soporte)[0];
     const cfg = configActual();
+    const drenajePrevio = estado.drenaje, retornoPrevio = estado.retorno;
     estado.drenaje = opcion(cfg.drenajes, estado.drenaje).id;
     estado.retorno = opcion(cfg.retornos, estado.retorno).id;
+    if (drenajePrevio !== estado.drenaje || retornoPrevio !== estado.retorno || !estado.ladosListos) {
+      ladosPorDefecto();
+      estado.ladosListos = true;
+    }
+    if (cfg.opuestos) estado.ladoDrenaje2 = otroLado(estado.ladoDrenaje);
   }
 
   function pintarMandos() {
@@ -519,6 +582,29 @@
     const cfg = configActual();
     raiz.querySelector('#cfgDrenaje').innerHTML = cfg.drenajes.map(o => boton(o.label, o.id === estado.drenaje, `data-drenaje="${o.id}"`)).join('');
     raiz.querySelector('#cfgRetorno').innerHTML = cfg.retornos.map(o => boton(o.label, o.id === estado.retorno, `data-retorno="${o.id}"`)).join('');
+    const dren = opcion(cfg.drenajes, estado.drenaje).canulas;
+    const ret = opcion(cfg.retornos, estado.retorno).canulas;
+    const lados = [['d', 'Derecha'], ['i', 'Izquierda']];
+    const attr = clave => clave.replace(/[A-Z]/g, m => '-' + m.toLowerCase());
+    const grupoLado = (id, clave, visible) => {
+      const caja = raiz.querySelector(id);
+      caja.hidden = !visible;
+      if (!visible) return;
+      caja.querySelector('.sel-grupo').innerHTML = lados.map(([k, t]) => boton(t, estado[clave] === k, `data-${attr(clave)}="${k}"`)).join('');
+    };
+    grupoLado('#cfgLadoDrenaje', 'ladoDrenaje', dren.some(c => lateral(c.vaso)));
+    grupoLado('#cfgLadoDrenaje2', 'ladoDrenaje2', dren.length > 1 && dren.some(c => lateral(c.vaso)) && !cfg.opuestos);
+    grupoLado('#cfgLadoRetorno', 'ladoRetorno', ret.some(c => lateral(c.vaso)));
+    grupoLado('#cfgLadoRetorno2', 'ladoRetorno2', ret.length > 1 && lateral(ret[1].vaso));
+    grupoLado('#cfgLadoImpella', 'ladoImpella', estado.impella);
+    const equipo = raiz.querySelector('#cfgLadoEquipo');
+    equipo.hidden = cfg.soporte === 'paralelo';
+    if (!equipo.hidden) {
+      equipo.querySelector('.sel-grupo').innerHTML = [
+        boton('Izquierda de la cama', estado.ladoEquipo === 'izq', 'data-lado-equipo="izq"'),
+        boton('Derecha de la cama', estado.ladoEquipo === 'der', 'data-lado-equipo="der"'),
+      ].join('');
+    }
     raiz.querySelector('#cfgTexto').textContent = SOPORTES[estado.soporte].texto;
   }
 
@@ -529,10 +615,10 @@
     dibujarCircuitos(svg, canulas);
     const paciente = el(svg, 'g', { transform: `translate(${PACIENTE_X} 0)` });
     dibujarPaciente(paciente);
-    if (configActual().distal) dibujarPerfusion(paciente);
-    canulas.forEach((c, i) => dibujarCanula(paciente, c, i));
+    if (configActual().distal) dibujarPerfusion(paciente, estado.ladoRetorno);
+    canulas.todas.forEach((c, i) => dibujarCanula(paciente, c, i));
     if (estado.impella) dibujarImpella(paciente);
-    svg.setAttribute('aria-label', `${configActual().nombre}: ` + canulas.map((c, i) => `${i + 1}, ${c.rol} por ${VASOS[c.vaso].toLowerCase()}`).join('; ') + (estado.impella ? '; Impella' : ''));
+    svg.setAttribute('aria-label', `${configActual().nombre}: ` + canulas.todas.map((c, i) => `${i + 1}, ${c.rol} por ${VASOS[c.vaso].toLowerCase()}`).join('; ') + (estado.impella ? '; Impella' : ''));
     raiz.querySelector('#cfgLeyendaImpella').hidden = !estado.impella;
   }
 
@@ -543,11 +629,13 @@
   function pintarResumen() {
     const cfg = configActual();
     const { extraC, extraP } = resumenImpella();
-    const canulas = canulasActuales();
+    const canulas = canulasActuales().todas;
+    const mismoLado = cfg.soporte === 'va' && estado.config === 'va-ff' && estado.ladoDrenaje === estado.ladoRetorno;
     raiz.querySelector('#cfgResumen').innerHTML = `
       <p class="eyebrow">${SOPORTES[cfg.soporte].nombre}${estado.impella ? ' + Impella' : ''}</p>
       <h3>${cfg.nombre}</h3>
-      <ul class="cfg-accesos">${canulas.map((c, i) => `<li><span class="sel-badge ${c.rol}">${i + 1}</span><span><b>${c.rol}</b> · ${VASOS[c.vaso]}<small>${c.punta}</small></span></li>`).join('')}${estado.impella ? '<li><span class="sel-badge impella">I</span><span><b>Impella</b> · arteria femoral derecha<small>Ventrículo izquierdo → aorta ascendente</small></span></li>' : ''}</ul>
+      <ul class="cfg-accesos">${canulas.map((c, i) => `<li><span class="sel-badge ${c.rol}">${i + 1}</span><span><b>${c.rol}</b> · ${VASOS[c.vaso]}<small>${c.punta}</small></span></li>`).join('')}${estado.impella ? `<li><span class="sel-badge impella">I</span><span><b>Impella</b> · ${VASOS[impellaActual().vaso]}<small>Ventrículo izquierdo → aorta ascendente</small></span></li>` : ''}</ul>
+      ${mismoLado ? '<p class="aviso">Drenaje y retorno arterial están en la misma pierna. Lo habitual es usar piernas distintas.</p>' : ''}
       <h4>Características</h4>
       <ul>${[...cfg.caracteristicas, ...extraC].map(t => `<li>${t}</li>`).join('')}</ul>
       <h4>Posibles problemas</h4>
@@ -570,18 +658,29 @@
       estado.config = configsDe(estado.soporte)[0];
       estado.drenaje = '';
       estado.retorno = '';
+      estado.ladosListos = false;
     }
     if (b.dataset.config) {
       estado.config = b.dataset.config;
       estado.drenaje = '';
       estado.retorno = '';
+      estado.ladosListos = false;
     }
-    if (b.dataset.drenaje) estado.drenaje = b.dataset.drenaje;
-    if (b.dataset.retorno) estado.retorno = b.dataset.retorno;
+    if (b.dataset.drenaje) { estado.drenaje = b.dataset.drenaje; estado.ladosListos = false; }
+    if (b.dataset.retorno) { estado.retorno = b.dataset.retorno; estado.ladosListos = false; }
     if (b.dataset.impella) estado.impella = b.dataset.impella === '1';
+    if (b.dataset.ladoDrenaje) estado.ladoDrenaje = b.dataset.ladoDrenaje;
+    if (b.dataset.ladoDrenaje2) estado.ladoDrenaje2 = b.dataset.ladoDrenaje2;
+    if (b.dataset.ladoRetorno) estado.ladoRetorno = b.dataset.ladoRetorno;
+    if (b.dataset.ladoRetorno2) estado.ladoRetorno2 = b.dataset.ladoRetorno2;
+    if (b.dataset.ladoImpella) estado.ladoImpella = b.dataset.ladoImpella;
+    if (b.dataset.ladoEquipo) estado.ladoEquipo = b.dataset.ladoEquipo;
     pintar();
-    const clave = ['soporte', 'config', 'drenaje', 'retorno', 'impella'].find(k => b.dataset[k] !== undefined);
-    if (clave) raiz.querySelector(`button[data-${clave}="${b.dataset[clave]}"]`)?.focus({ preventScroll: true });
+    const clave = ['soporte', 'config', 'drenaje', 'retorno', 'impella', 'ladoDrenaje', 'ladoDrenaje2', 'ladoRetorno', 'ladoRetorno2', 'ladoImpella', 'ladoEquipo'].find(k => b.dataset[k] !== undefined);
+    if (clave) {
+      const attr = clave.replace(/[A-Z]/g, m => '-' + m.toLowerCase());
+      raiz.querySelector(`button[data-${attr}="${b.dataset[clave]}"]`)?.focus({ preventScroll: true });
+    }
   });
 
   pintar();

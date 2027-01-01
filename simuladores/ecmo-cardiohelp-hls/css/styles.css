@@ -152,6 +152,8 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .cfg-izquierda{display:grid;gap:.8rem}
 .cfg-opciones{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.8rem}
 .cfg-opciones .sel-mandos{display:grid;gap:.7rem}
+.cfg-opciones [hidden]{display:none}
+.cfg-unidad image{filter:drop-shadow(0 8px 16px rgba(0,0,0,.35))}
 .cfg-izquierda .sel-esquema{position:static}
 .cfg-izquierda .sel-esquema svg{max-height:none;max-width:none}
 .cfg-linea{fill:none;stroke:var(--c);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
