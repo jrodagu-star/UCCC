@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador ECMO Cardiohelp · Set HLS</title>
-<link rel="stylesheet" href="css/styles.css?v=20270101c">
+<link rel="stylesheet" href="css/styles.css?v=20270101d">
 </head>
 <body>
 <header class="topbar">
@@ -66,18 +66,18 @@
   </div>
   <div class="section-head cfg-cabecera">
     <h2>Configuraciones ECMO</h2>
-    <p>Elige el tipo de soporte, el lado de cada cánula y el lado de la cama donde está el Cardiohelp. La silueta muestra los accesos. Las líneas azules llevan la sangre al equipo y las rojas la devuelven oxigenada.</p>
+    <p>Elige el tipo de soporte, el lado de cada cánula y el lado de la cama donde está el Cardiohelp. La ilustración muestra al paciente en la cama: la línea azul drena hacia la bomba y la roja devuelve la sangre oxigenada.</p>
   </div>
   <div id="configEcmo">
     <div class="cfg-cuadro">
       <div class="cfg-izquierda">
-        <figure class="sel-esquema">
-          <svg id="cfgSvg" viewBox="0 0 780 680" role="img"></svg>
+        <figure class="sel-esquema cfg-figura">
+          <img id="cfgImagen" src="assets/configuracion-ecmo-cama.jpg?v=20270101d" width="1088" height="1088" alt="Paciente en la cama con ECMO venoarterial femoro-femoral: drenaje venoso azul desde la femoral derecha y retorno arterial rojo hacia la femoral izquierda">
           <figcaption>
             <span class="sel-leyenda drenaje">Drenaje</span>
             <span class="sel-leyenda retorno">Retorno</span>
             <span class="sel-leyenda impella" id="cfgLeyendaImpella" hidden>Impella</span>
-            Azul: sangre que sale hacia la bomba. Rojo: sangre oxigenada que vuelve. Esquema orientativo, no a escala.
+            <span id="cfgPieImagen">Azul: sangre que sale hacia la bomba. Rojo: sangre oxigenada que vuelve.</span>
           </figcaption>
         </figure>
         <p class="cfg-relacion" id="cfgRelacion"></p>
@@ -920,7 +920,7 @@
 <script src="js/monitor.js?v=20261230s"></script>
 <script src="js/app.js?v=20261230s"></script>
 <script src="js/canulas.js?v=20261228i"></script>
-<script src="js/configuraciones.js?v=20270101c"></script>
+<script src="js/configuraciones.js?v=20270101d"></script>
 <script src="js/calentador.js?v=20261229c"></script>
 </body>
 </html>
