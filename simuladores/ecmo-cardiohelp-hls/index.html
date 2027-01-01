@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador ECMO Cardiohelp · Set HLS</title>
-<link rel="stylesheet" href="css/styles.css?v=20261230s">
+<link rel="stylesheet" href="css/styles.css?v=20270101a">
 </head>
 <body>
 <header class="topbar">
@@ -63,6 +63,38 @@
       <div id="partInfo"></div>
       <ol class="part-list" id="partList"></ol>
     </aside>
+  </div>
+  <div class="section-head cfg-cabecera">
+    <h2>Configuraciones ECMO</h2>
+    <p>Elige el tipo de soporte, si hay Impella y las cánulas de drenaje y de retorno. La silueta muestra los accesos y el sentido del flujo. Las consolas indican cómo se relacionan cuando hay más de un equipo.</p>
+  </div>
+  <div id="configEcmo">
+    <div class="cfg-cuadro">
+      <div class="cfg-izquierda">
+        <figure class="sel-esquema">
+          <svg id="cfgSvg" viewBox="0 0 360 640" role="img"></svg>
+          <figcaption>
+            <span class="sel-leyenda drenaje">Drenaje</span>
+            <span class="sel-leyenda retorno">Retorno</span>
+            <span class="sel-leyenda impella" id="cfgLeyendaImpella" hidden>Impella</span>
+            El trazo blanco se mueve en el sentido del flujo. Esquema orientativo, no a escala.
+          </figcaption>
+        </figure>
+        <div class="cfg-consolas" id="cfgConsolas"></div>
+        <p class="cfg-relacion" id="cfgRelacion"></p>
+      </div>
+      <div class="cfg-opciones">
+        <div class="sel-mandos">
+          <div><span class="sel-etiqueta">Tipo de soporte</span><div class="sel-grupo" id="cfgSoporte" role="group" aria-label="Tipo de soporte"></div></div>
+          <div><span class="sel-etiqueta">Impella</span><div class="sel-grupo" id="cfgImpella" role="group" aria-label="Impella"></div></div>
+          <div><span class="sel-etiqueta">Configuración</span><div class="sel-grupo" id="cfgLista" role="group" aria-label="Configuración"></div></div>
+          <div><span class="sel-etiqueta">Cánula de drenaje</span><div class="sel-grupo" id="cfgDrenaje" role="group" aria-label="Cánula de drenaje"></div></div>
+          <div><span class="sel-etiqueta">Cánula de retorno</span><div class="sel-grupo" id="cfgRetorno" role="group" aria-label="Cánula de retorno"></div></div>
+        </div>
+        <p class="set-texto" id="cfgTexto"></p>
+      </div>
+      <aside class="cfg-resumen" id="cfgResumen" aria-live="polite"></aside>
+    </div>
   </div>
 </section>
 
@@ -883,6 +915,7 @@
 <script src="js/monitor.js?v=20261230s"></script>
 <script src="js/app.js?v=20261230s"></script>
 <script src="js/canulas.js?v=20261228i"></script>
+<script src="js/configuraciones.js?v=20270101a"></script>
 <script src="js/calentador.js?v=20261229c"></script>
 </body>
 </html>
