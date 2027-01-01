@@ -8,6 +8,7 @@
     afd: 'Arteria femoral derecha',
     afi: 'Arteria femoral izquierda',
     vyd: 'Vena yugular interna derecha',
+    vyi: 'Vena yugular interna izquierda',
     vscd: 'Vena subclavia derecha',
     aad: 'Arteria axilar derecha',
     ad: 'Aurícula derecha',
@@ -22,6 +23,7 @@
     afd: [[60, 535], [106, 482], [142, 442], [188, 375]],
     afi: [[300, 535], [250, 482], [226, 440], [188, 375]],
     vyd: [[95, 68], [148, 102], [160, 135], [165, 150]],
+    vyi: [[268, 68], [214, 104], [198, 138], [188, 158]],
     vscd: [[42, 148], [108, 142], [148, 148], [166, 168]],
     aad: [[38, 128], [112, 132], [168, 148], [198, 168]],
     ad: [[214, 248], [188, 228]],
@@ -39,7 +41,9 @@
     hasta === 'vci' ? 'vena cava inferior' : 'unión cava inferior–aurícula derecha',
   );
   const drenajeYugular = () => canula('drenaje', 'vyd', via('vyd', [168, 192], [171, 225]), 'aurícula derecha');
+  const drenajeFemoralIzq = () => canula('drenaje', 'vfi', via('vfi', [173, 340], [173, 290]), 'vena cava inferior');
   const retornoYugular = () => canula('retorno', 'vyd', via('vyd', [166, 198]), 'unión cava superior–aurícula derecha');
+  const retornoYugularIzq = () => canula('retorno', 'vyi', via('vyi', [176, 198]), 'vena cava superior');
   const retornoSubclavia = () => canula('retorno', 'vscd', via('vscd', [169, 200]), 'vena cava superior');
   const retornoFemoralIzq = () => canula('retorno', 'vfi', via('vfi', [173, 340], [173, 262], [173, 224]), 'aurícula derecha');
   const retornoArterialFem = () => canula('retorno', 'afi', via('afi', [198, 392]), 'arteria ilíaca, flujo retrógrado en aorta');
@@ -55,8 +59,8 @@
   const SOPORTES = {
     vv: { nombre: 'VV', texto: 'Soporte respiratorio. El corazón nativo mantiene la circulación.' },
     va: { nombre: 'VA', texto: 'Soporte cardiorrespiratorio. El retorno es arterial.' },
-    hibrido: { nombre: 'Híbrido', texto: 'Un circuito con más de un drenaje o más de un retorno.' },
-    paralelo: { nombre: 'Paralelo', texto: 'Dos circuitos independientes, VA y VV a la vez.' },
+    hibrido: { nombre: 'Híbrido', texto: 'Un solo circuito con ramas en Y: V-AV o VV-A.' },
+    paralelo: { nombre: 'Paralelo', texto: 'Dos circuitos independientes, cada uno con su bomba y su oxigenador.' },
   };
 
   const CONFIGS = {
@@ -242,28 +246,46 @@
         'El drenaje yugular puede ser insuficiente si la cánula se acoda o se desplaza.',
       ],
     },
-    'paralelo': {
-      soporte: 'paralelo', nombre: 'VA + VV simultáneos', distal: true,
+    'paralelo-va': {
+      soporte: 'paralelo', nombre: 'VA paralelo', distal: true,
       drenajes: [{
-        id: 'dos', label: 'Un drenaje por circuito',
-        canulas: [
-          drenajeFemoral(),
-          canula('drenaje', 'vfi', via('vfi', [173, 340], [173, 300]), 'vena cava inferior, circuito VV'),
-        ],
+        id: 'dos', label: 'Femoral derecha VA + femoral izquierda VV',
+        canulas: [drenajeFemoral(), drenajeFemoralIzq()],
       }],
       retornos: [{
-        id: 'dos', label: 'Arterial VA y venoso VV',
+        id: 'dos', label: 'Arterial femoral + yugular VV',
         canulas: [retornoArterialFem(), retornoYugular()],
       }],
       caracteristicas: [
-        'Dos circuitos independientes: uno VA y otro VV, cada uno con su drenaje y su retorno.',
-        'Alternativa a la V-AV cuando hacen falta flujos muy altos o mandos separados.',
-        'Cada consola se ajusta según el objetivo de su circuito.',
+        'Dos circuitos independientes: uno VA y otro VV, cada uno con su bomba y su oxigenador.',
+        'El VA drena vena y devuelve a arteria; el VV drena la otra femoral y devuelve a la yugular.',
+        'Alternativa a la V-AV cuando hacen falta flujos altos o mandos separados.',
       ],
       problemas: [
         'Cuatro accesos: más sangrado, infección y dificultad para movilizar.',
         'Los dos circuitos pueden competir por el volumen venoso.',
-        'Hay que vigilar por separado la oxigenación del VA y la del VV.',
+        'Hay que vigilar por separado el flujo y la oxigenación de cada consola.',
+      ],
+    },
+    'paralelo-vv': {
+      soporte: 'paralelo', nombre: 'VV paralelo',
+      drenajes: [{
+        id: 'dos', label: 'Una femoral por circuito',
+        canulas: [drenajeFemoral('vci'), drenajeFemoralIzq()],
+      }],
+      retornos: [{
+        id: 'dos', label: 'Yugular derecha + yugular izquierda',
+        canulas: [retornoYugular(), retornoYugularIzq()],
+      }],
+      caracteristicas: [
+        'Dos circuitos VV independientes, cada uno con drenaje femoral y retorno yugular.',
+        'Se usa cuando un solo oxigenador no cubre el intercambio gaseoso.',
+        'Cada consola se ajusta por separado: flujo, FdO₂ y sweep.',
+      ],
+      problemas: [
+        'Cuatro cánulas venosas: más recirculación si las puntas quedan cerca.',
+        'Los dos drenajes pueden competir y hacer caer el flujo de uno de ellos.',
+        'Más puntos de sangrado y de infección que un VV simple.',
       ],
     },
   };
@@ -274,6 +296,7 @@
   };
 
   const estado = { soporte: 'vv', config: 'vv-fy', drenaje: 'vfd', retorno: 'vyd', impella: false };
+  const PACIENTE_X = 210;
 
   const configsDe = soporte => Object.keys(CONFIGS).filter(id => CONFIGS[id].soporte === soporte);
   const configActual = () => CONFIGS[estado.config];
@@ -303,6 +326,7 @@
       ['art', 'M200 176 C176 150 150 138 118 132 L48 128'],
       ['ven', 'M146 88 L160 135 L166 175 L169 226'],
       ['ven', 'M214 88 L196 135 L166 165'],
+      ['ven', 'M214 88 L200 140 L188 175'],
       ['ven', 'M166 168 L120 148 L42 148'],
       ['ven', 'M169 226 L167 300 L165 385 L134 452 L122 482 L116 610'],
       ['ven', 'M165 385 L212 450 L230 482 L240 610'],
@@ -342,6 +366,79 @@
     el(svg, 'text', { x: 352, y: 630, class: 'sel-rotulo', 'text-anchor': 'end' }, 'Perfusión distal');
   }
 
+  const mundo = ([x, y]) => [x + PACIENTE_X, y];
+  const curva = (a, b, comba) => `M${a[0]} ${a[1]} Q${(a[0] + b[0]) / 2 + comba} ${(a[1] + b[1]) / 2} ${b[0]} ${b[1]}`;
+
+  function dibujarUnidad(svg, x, y, titulo) {
+    const g = el(svg, 'g', { class: 'cfg-unidad' });
+    el(g, 'rect', { class: 'cfg-oxy', x: x - 28, y: y - 78, width: 56, height: 46, rx: 8 });
+    el(g, 'text', { class: 'cfg-unidad-txt', x, y: y - 50, 'text-anchor': 'middle' }, 'Oxy');
+    el(g, 'circle', { class: 'cfg-bomba', cx: x, cy: y, r: 26 });
+    el(g, 'circle', { class: 'cfg-bomba-eje', cx: x, cy: y, r: 8 });
+    el(g, 'text', { class: 'cfg-unidad-txt', x, y: y + 5, 'text-anchor': 'middle' }, 'Bomba');
+    el(g, 'rect', { class: 'cfg-consola-caja', x: x - 34, y: y + 38, width: 68, height: 28, rx: 6 });
+    el(g, 'text', { class: 'cfg-unidad-txt', x, y: y + 56, 'text-anchor': 'middle' }, 'Consola');
+    el(g, 'text', { class: 'sel-rotulo', x, y: y + 84, 'text-anchor': 'middle' }, titulo);
+    return { bomba: [x, y + 26], oxy: [x, y - 78], oxySalida: [x, y - 32] };
+  }
+
+  function lineaCircuito(svg, rol, d) {
+    const g = el(svg, 'g', { class: 'sel-canula ' + rol });
+    el(g, 'path', { class: 'cfg-linea', d });
+    el(g, 'path', { class: 'sel-flujo', d, 'stroke-width': 2.2 });
+  }
+
+  function dibujarCircuitos(svg, canulas) {
+    const cfg = configActual();
+    const dren = opcion(cfg.drenajes, estado.drenaje).canulas;
+    const ret = opcion(cfg.retornos, estado.retorno).canulas;
+    const paralelo = cfg.soporte === 'paralelo';
+    const izq = dibujarUnidad(svg, 78, 360, paralelo ? (estado.config === 'paralelo-vv' ? 'VV 1' : 'VA') : 'ECMO');
+    const der = paralelo ? dibujarUnidad(svg, 702, 360, estado.config === 'paralelo-vv' ? 'VV 2' : 'VV') : null;
+
+    const unirDrenajes = (lista, unidad, lado) => {
+      const puntos = lista.map(c => mundo(c.via[0]));
+      if (puntos.length === 1) {
+        lineaCircuito(svg, 'drenaje', curva(puntos[0], unidad.bomba, lado * 40));
+        return;
+      }
+      const y = [unidad.bomba[0] + lado * 36, unidad.bomba[1] + 28];
+      puntos.forEach((p, i) => lineaCircuito(svg, 'drenaje', curva(p, y, lado * (28 + i * 10))));
+      lineaCircuito(svg, 'drenaje', `M${y[0]} ${y[1]} L${unidad.bomba[0]} ${unidad.bomba[1]}`);
+      el(svg, 'circle', { class: 'cfg-ye', cx: y[0], cy: y[1], r: 5 });
+    };
+    const unirRetornos = (lista, unidad, lado) => {
+      lineaCircuito(svg, 'retorno', `M${unidad.oxy[0]} ${unidad.oxy[1] + 46} L${unidad.bomba[0]} ${unidad.bomba[1] - 52}`);
+      const puntos = lista.map(c => mundo(c.via[0]));
+      if (puntos.length === 1) {
+        lineaCircuito(svg, 'retorno', curva(unidad.oxy, puntos[0], lado * 50));
+        return;
+      }
+      const y = [unidad.oxy[0] + lado * 42, unidad.oxy[1] - 18];
+      lineaCircuito(svg, 'retorno', `M${unidad.oxy[0]} ${unidad.oxy[1]} L${y[0]} ${y[1]}`);
+      puntos.forEach((p, i) => lineaCircuito(svg, 'retorno', curva(y, p, lado * (24 + i * 12))));
+      el(svg, 'circle', { class: 'cfg-ye', cx: y[0], cy: y[1], r: 5 });
+    };
+
+    if (paralelo) {
+      unirDrenajes([dren[0]], izq, -1);
+      unirRetornos([ret[0]], izq, -1);
+      unirDrenajes([dren[1]], der, 1);
+      unirRetornos([ret[1]], der, 1);
+    } else {
+      unirDrenajes(dren, izq, -1);
+      unirRetornos(ret, izq, -1);
+    }
+
+    if (estado.impella) {
+      const bomba = [78, 560];
+      el(svg, 'rect', { class: 'cfg-impella-caja', x: 40, y: 538, width: 76, height: 36, rx: 7 });
+      el(svg, 'text', { class: 'cfg-unidad-txt', x: 78, y: 560, 'text-anchor': 'middle' }, 'Impella');
+      lineaCircuito(svg, 'impella', curva(mundo(IMPELLA.via[0]), bomba, -30));
+    }
+    void canulas;
+  }
+
   const boton = (texto, activo, datos) => `<button type="button" aria-pressed="${activo}" ${datos}>${texto}</button>`;
 
   function circuitos() {
@@ -349,9 +446,10 @@
     const dren = opcion(cfg.drenajes, estado.drenaje);
     const ret = opcion(cfg.retornos, estado.retorno);
     if (cfg.soporte === 'paralelo') {
+      const nombres = estado.config === 'paralelo-vv' ? ['Circuito VV 1', 'Circuito VV 2'] : ['Circuito VA', 'Circuito VV'];
       return [
-        { id: 'va', titulo: 'Circuito VA', drenaje: VASOS[dren.canulas[0].vaso], retorno: VASOS[ret.canulas[0].vaso] },
-        { id: 'vv', titulo: 'Circuito VV', drenaje: VASOS[dren.canulas[1].vaso], retorno: VASOS[ret.canulas[1].vaso] },
+        { id: 'a', titulo: nombres[0], drenaje: VASOS[dren.canulas[0].vaso], retorno: VASOS[ret.canulas[0].vaso] },
+        { id: 'b', titulo: nombres[1], drenaje: VASOS[dren.canulas[1].vaso], retorno: VASOS[ret.canulas[1].vaso] },
       ];
     }
     if (cfg.soporte === 'hibrido' && (ret.canulas.length > 1 || dren.canulas.length > 1)) {
@@ -373,7 +471,9 @@
   function relacionConsolas() {
     const lista = circuitos();
     if (lista.length === 2) {
-      return 'Hay dos consolas Cardiohelp. Cada una mueve su propio circuito: el VA drena vena y devuelve a arteria; el VV drena y devuelve a vena. No comparten oxigenador.';
+      return estado.config === 'paralelo-vv'
+        ? 'Hay dos consolas. Cada una mueve un circuito VV completo: su drenaje, su bomba y su oxigenador. No comparten membrana.'
+        : 'Hay dos consolas. La de la izquierda mueve el VA; la de la derecha, el VV. Cada circuito tiene su drenaje, su bomba y su oxigenador.';
     }
     if (configActual().soporte === 'hibrido') {
       return 'Hay una sola consola Cardiohelp. El flujo sale del oxigenador y se reparte en Y hacia las ramas de retorno, o llega en Y desde los dos drenajes.';
@@ -386,7 +486,7 @@
 
   function resumenImpella() {
     if (!estado.impella) return { extraC: [], extraP: [] };
-    const va = estado.soporte === 'va' || estado.config === 'vav' || estado.config === 'vav-avalon' || estado.config === 'paralelo';
+    const va = estado.soporte === 'va' || estado.config === 'vav' || estado.config === 'vav-avalon' || estado.config === 'paralelo-va';
     return {
       extraC: [
         va
@@ -426,31 +526,17 @@
     const svg = raiz.querySelector('#cfgSvg');
     const canulas = canulasActuales();
     svg.textContent = '';
-    dibujarPaciente(svg);
-    if (configActual().distal) dibujarPerfusion(svg);
-    canulas.forEach((c, i) => dibujarCanula(svg, c, i));
-    if (estado.impella) dibujarImpella(svg);
+    dibujarCircuitos(svg, canulas);
+    const paciente = el(svg, 'g', { transform: `translate(${PACIENTE_X} 0)` });
+    dibujarPaciente(paciente);
+    if (configActual().distal) dibujarPerfusion(paciente);
+    canulas.forEach((c, i) => dibujarCanula(paciente, c, i));
+    if (estado.impella) dibujarImpella(paciente);
     svg.setAttribute('aria-label', `${configActual().nombre}: ` + canulas.map((c, i) => `${i + 1}, ${c.rol} por ${VASOS[c.vaso].toLowerCase()}`).join('; ') + (estado.impella ? '; Impella' : ''));
     raiz.querySelector('#cfgLeyendaImpella').hidden = !estado.impella;
   }
 
   function pintarConsolas() {
-    const lista = circuitos();
-    const tarjetas = lista.map(c => `<article class="cfg-consola">
-      <img src="assets/consola-cardiohelp.jpg" width="640" height="400" alt="Consola Cardiohelp ${c.titulo}">
-      <h3>${c.titulo}</h3>
-      <p><span class="sel-leyenda drenaje">Drenaje</span> ${c.drenaje}</p>
-      <p><span class="sel-leyenda retorno">Retorno</span> ${c.retorno}</p>
-    </article>`);
-    if (estado.impella) {
-      tarjetas.push(`<article class="cfg-consola impella">
-        <img src="assets/consola-impella.png" width="640" height="480" alt="Consola Impella, independiente de la Cardiohelp">
-        <h3>Consola Impella</h3>
-        <p>Aspira en ventrículo izquierdo y expulsa en aorta ascendente.</p>
-        <p>No pasa por el oxigenador del ECMO.</p>
-      </article>`);
-    }
-    raiz.querySelector('#cfgConsolas').innerHTML = tarjetas.join('');
     raiz.querySelector('#cfgRelacion').textContent = relacionConsolas();
   }
 

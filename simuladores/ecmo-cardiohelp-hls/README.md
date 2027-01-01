@@ -18,7 +18,7 @@ npx --yes serve simuladores
 ## Contenido
 
 - Circuito ECMO con puntos interactivos
-- Configuraciones ECMO: silueta con drenaje y retorno, Impella, circuitos híbridos o paralelos, consolas relacionadas y resumen de cada montaje
+- Configuraciones ECMO: silueta con drenaje y retorno, bomba y oxigenador unidos por líneas, Impella, híbridos V-AV y VV-A, paralelos VA y VV, y resumen de cada montaje
 - Apartados «Circuitos HLS» y «Cánulas», pendientes de contenido
 - Consola Cardiohelp fotográfica: pantalla principal, presiones, eslabones, menú de terapias, batería, alarmas, calibraciones, global override, bloqueo, ajuste de bomba en RPM o LPM, ajustes, brillo y volumen, grabación de datos, historial de alarmas, modo batería, apagado, vistas de tubo, ambulancia y cronómetros y rueda
 - Flujo, rpm, presiones y SvO₂ en pantalla según el caso clínico

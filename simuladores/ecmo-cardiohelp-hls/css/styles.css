@@ -148,12 +148,20 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .sel-ficha dd{margin:0;text-align:right;font-weight:600}
 @media (max-width:760px){.sel-cuadro{grid-template-columns:1fr}.sel-esquema{position:static}.sel-esquema svg{max-height:none;max-width:400px;margin:0 auto}}
 .cfg-cabecera{margin-top:1.6rem}
-.cfg-cuadro{display:grid;grid-template-columns:minmax(240px,340px) minmax(220px,1fr) minmax(240px,300px);gap:1rem;align-items:start}
+.cfg-cuadro{display:grid;grid-template-columns:minmax(320px,1.5fr) minmax(200px,.8fr) minmax(230px,280px);gap:1rem;align-items:start}
 .cfg-izquierda{display:grid;gap:.8rem}
 .cfg-opciones{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.8rem}
 .cfg-opciones .sel-mandos{display:grid;gap:.7rem}
 .cfg-izquierda .sel-esquema{position:static}
-.cfg-izquierda .sel-esquema svg{max-height:none;max-width:400px}
+.cfg-izquierda .sel-esquema svg{max-height:none;max-width:none}
+.cfg-linea{fill:none;stroke:var(--c);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.cfg-oxy{fill:#3a2a55;stroke:#c9b6ea;stroke-width:2}
+.cfg-bomba{fill:#1c2630;stroke:#d7dee6;stroke-width:2}
+.cfg-bomba-eje{fill:#8b97a3}
+.cfg-consola-caja,.cfg-impella-caja{fill:#151c24;stroke:var(--line2);stroke-width:1.5}
+.cfg-impella-caja{stroke:var(--amber)}
+.cfg-unidad-txt{fill:var(--text);font-size:11px;font-weight:700}
+.cfg-ye{fill:#fff;stroke:#0d1218;stroke-width:1.5}
 .sel-leyenda.impella::before{background:var(--amber)}
 .sel-canula.impella{--c:var(--amber)}
 .sel-badge.impella{--c:var(--amber)}
@@ -172,7 +180,7 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .cfg-accesos{list-style:none;padding:0;margin:0 0 .4rem}
 .cfg-accesos li{display:flex;gap:.5rem;align-items:flex-start;margin:0 0 .45rem}
 .cfg-accesos small{display:block;color:var(--muted);font-weight:500}
-@media (max-width:1100px){.cfg-cuadro{grid-template-columns:minmax(240px,340px) minmax(0,1fr)}.cfg-resumen{grid-column:1/-1;position:static}}
+@media (max-width:1100px){.cfg-cuadro{grid-template-columns:minmax(280px,1.3fr) minmax(0,1fr)}.cfg-resumen{grid-column:1/-1;position:static}}
 @media (max-width:760px){.cfg-cuadro{grid-template-columns:1fr}}
 .galeria-nota{color:var(--muted);margin:0 0 .6rem}
 .ir-set{background:none;border:0;padding:0;color:var(--accent);font-weight:700;text-align:left;text-decoration:underline;text-underline-offset:3px}
