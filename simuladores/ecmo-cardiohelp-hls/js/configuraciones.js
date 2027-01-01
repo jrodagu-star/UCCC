@@ -323,7 +323,8 @@
     if (!fam || !lado) return c;
     const vaso = VASO_LADO[fam][lado];
     if (vaso === c.vaso) return c;
-    return { ...c, vaso, via: espejo(c.via) };
+    const internos = c.via.slice(DESDE[c.vaso].length);
+    return { ...c, vaso, via: [...DESDE[vaso], ...internos] };
   }
 
   const configsDe = soporte => Object.keys(CONFIGS).filter(id => CONFIGS[id].soporte === soporte);
