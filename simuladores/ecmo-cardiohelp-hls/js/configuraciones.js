@@ -315,7 +315,6 @@
     vs: { d: 'vscd', i: 'vsci' }, aa: { d: 'aad', i: 'aai' },
   };
   const otroLado = lado => (lado === 'i' ? 'd' : 'i');
-  const espejo = puntos => puntos.map(([x, y]) => [360 - x, y]);
   const lateral = vaso => Boolean(FAMILIA[vaso]);
 
   function conLado(c, lado) {
@@ -355,8 +354,9 @@
   }
 
   function impellaActual() {
-    if (estado.ladoImpella === 'i') return { via: espejo(IMPELLA.via), salida: espejo(IMPELLA.salida), vaso: 'afi' };
-    return { via: IMPELLA.via, salida: IMPELLA.salida, vaso: 'afd' };
+    if (estado.ladoImpella !== 'i') return { via: IMPELLA.via, salida: IMPELLA.salida, vaso: 'afd' };
+    const internos = IMPELLA.via.slice(DESDE.afd.length);
+    return { via: [...DESDE.afi, ...internos], salida: IMPELLA.salida, vaso: 'afi' };
   }
 
   const NS = 'http://www.w3.org/2000/svg';
@@ -487,14 +487,15 @@
     }
 
     if (estado.impella) {
-      const x = equipoDer || paralelo ? 88 : 702;
+      const x = estado.ladoImpella === 'i' ? 702 : 88;
+      const ancho = 96, alto = 80, arriba = 512;
       el(svg, 'image', {
-        href: 'assets/consola-impella.png',
-        x: x - 70, y: 500, width: 140, height: 108,
+        href: 'assets/consola-impella.png?v=20270101g',
+        x: x - ancho / 2, y: arriba, width: ancho, height: alto,
         preserveAspectRatio: 'xMidYMid meet',
       });
-      el(svg, 'text', { class: 'sel-rotulo', x, y: 622, 'text-anchor': 'middle' }, 'Consola Impella');
-      lineaCircuito(svg, 'impella', curva(mundo(impellaActual().via[0]), [x, 530], x < 400 ? -24 : 24));
+      el(svg, 'text', { class: 'sel-rotulo', x, y: arriba + alto + 16, 'text-anchor': 'middle' }, 'Consola Impella');
+      lineaCircuito(svg, 'impella', curva(mundo(impellaActual().via[0]), [x, arriba + alto / 2], x < 400 ? -24 : 24));
     }
   }
 
