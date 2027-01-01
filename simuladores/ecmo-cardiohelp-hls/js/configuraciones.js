@@ -303,7 +303,7 @@
   };
 
   const estado = {
-    soporte: 'va', config: 'va-ff', drenaje: 'vf', retorno: 'af', impella: false,
+    soporte: 'vv', config: 'vv-fy', drenaje: 'vf', retorno: 'vy', impella: false,
     ladoDrenaje: 'd', ladoDrenaje2: 'i', ladoRetorno: 'd', ladoRetorno2: 'i',
     ladoImpella: 'd', ladoEquipo: 'izq',
   };
@@ -609,16 +609,16 @@
   }
 
   function pintarEsquema() {
+    const svg = raiz.querySelector('#cfgSvg');
     const canulas = canulasActuales();
-    const img = raiz.querySelector('#cfgImagen');
-    const ladosInvertidos = estado.ladoDrenaje === 'i' && estado.ladoRetorno === 'd';
-    const equipoInvertido = configActual().soporte !== 'paralelo' && estado.ladoEquipo === 'der';
-    img.classList.toggle('espejo', ladosInvertidos !== equipoInvertido);
-    img.alt = `${configActual().nombre}: ` + canulas.todas.map((c, i) => `${i + 1}, ${c.rol} por ${VASOS[c.vaso].toLowerCase()}`).join('; ') + (estado.impella ? '; Impella' : '');
-    const referencia = estado.config === 'va-ff' && !estado.impella;
-    raiz.querySelector('#cfgPieImagen').textContent = referencia
-      ? 'Azul: drenaje venoso hacia la bomba. Rojo: retorno arterial oxigenado. Vista desde los pies de la cama.'
-      : `La ilustración es el VA femoro-femoral de referencia. El resumen describe ${configActual().nombre}${estado.impella ? ' con Impella' : ''}.`;
+    svg.textContent = '';
+    dibujarCircuitos(svg, canulas);
+    const paciente = el(svg, 'g', { transform: `translate(${PACIENTE_X} 0)` });
+    dibujarPaciente(paciente);
+    if (configActual().distal) dibujarPerfusion(paciente, estado.ladoRetorno);
+    canulas.todas.forEach((c, i) => dibujarCanula(paciente, c, i));
+    if (estado.impella) dibujarImpella(paciente);
+    svg.setAttribute('aria-label', `${configActual().nombre}: ` + canulas.todas.map((c, i) => `${i + 1}, ${c.rol} por ${VASOS[c.vaso].toLowerCase()}`).join('; ') + (estado.impella ? '; Impella' : ''));
     raiz.querySelector('#cfgLeyendaImpella').hidden = !estado.impella;
   }
 
