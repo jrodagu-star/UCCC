@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador ECMO Cardiohelp · Set HLS</title>
-<link rel="stylesheet" href="css/styles.css?v=20270102a">
+<link rel="stylesheet" href="css/styles.css?v=20270102b">
 </head>
 <body>
 <header class="topbar">
@@ -55,14 +55,12 @@
 
 <section class="panel" id="tab-circuito">
   <div class="section-head"><h2>Circuito</h2><p>Esquema del circuito, sets HLS, cánulas y consola Cardiohelp.</p></div>
-  <div class="proc-layout">
-    <aside class="scen-list proc-menu" id="circuitoMenu" aria-label="Apartados del circuito">
-      <button type="button" data-sub="circ-esquema" class="on">Esquema</button>
-      <button type="button" data-sub="circ-hls">Circuitos HLS</button>
-      <button type="button" data-sub="circ-canulas">Cánulas</button>
-      <button type="button" data-sub="circ-consola">Consola</button>
-    </aside>
-    <div class="proc-detalle">
+  <div class="subtabs" id="circuitoMenu" role="tablist" aria-label="Apartados del circuito">
+    <button type="button" role="tab" data-sub="circ-esquema" aria-selected="true">Esquema</button>
+    <button type="button" role="tab" data-sub="circ-hls" aria-selected="false">Circuitos HLS</button>
+    <button type="button" role="tab" data-sub="circ-canulas" aria-selected="false">Cánulas</button>
+    <button type="button" role="tab" data-sub="circ-consola" aria-selected="false">Consola</button>
+  </div>
       <div class="subpanel" id="sub-circ-esquema">
   <div class="section-head"><h2>Circuito ECMO</h2><p>Toca un punto numerado. El dibujo es un esquema general de ECMO; en el set HLS la bomba, el oxigenador, el intercambiador y los sensores van integrados en un solo módulo.</p></div>
   <div class="circuit-layout">
@@ -591,8 +589,6 @@
     </div>
   </div>
       </div>
-    </div>
-  </div>
 </section>
 
 <section class="panel" id="tab-config">
@@ -929,9 +925,9 @@
 <script src="js/sim.js?v=20261226k"></script>
 <script src="js/presiones.js?v=20261229d"></script>
 <script src="js/monitor.js?v=20261230s"></script>
-<script src="js/app.js?v=20270102a"></script>
+<script src="js/app.js?v=20270102b"></script>
 <script src="js/canulas.js?v=20261228i"></script>
-<script src="js/configuraciones.js?v=20270102a"></script>
+<script src="js/configuraciones.js?v=20270102b"></script>
 <script src="js/calentador.js?v=20261229c"></script>
 </body>
 </html>

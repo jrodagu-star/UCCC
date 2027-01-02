@@ -87,12 +87,8 @@ const DESTINO = {
 
 function mostrarCircuito(sub) {
   sub = sub || 'circ-esquema';
-  const menu = $('#circuitoMenu');
-  if (!menu) return;
-  menu.querySelectorAll('[data-sub]').forEach(b => b.classList.toggle('on', b.dataset.sub === sub));
-  $$('#tab-circuito .proc-detalle > .subpanel').forEach(sp => {
-    sp.hidden = sp.id !== 'sub-' + sub;
-  });
+  const btn = $(`#circuitoMenu [data-sub="${sub}"]`);
+  if (btn) mostrarSub(btn);
   if (sub === 'circ-consola') placeConsole('consola');
 }
 
@@ -113,7 +109,6 @@ function setTab(t) {
 }
 $$('.tabs [data-tab]').forEach(b => b.onclick = () => setTab(b.dataset.tab));
 $$('[data-goto]').forEach(b => b.onclick = () => setTab(b.dataset.goto));
-$$('#circuitoMenu [data-sub]').forEach(b => b.onclick = () => mostrarCircuito(b.dataset.sub));
 
 function placeConsole(where) {
   const slot = where === 'consola' ? $('#slotConsola') : $('#slotSim');
@@ -569,6 +564,7 @@ function mostrarSub(btn) {
   [...host.children].filter(el => el.classList.contains('subpanel')).forEach(sp => {
     sp.hidden = sp.id !== 'sub-' + sub;
   });
+  if (tabs.id === 'circuitoMenu' && sub === 'circ-consola') placeConsole('consola');
 }
 $$('.subtabs [data-sub]').forEach(b => b.onclick = () => mostrarSub(b));
 $$('[data-ir]').forEach(b => b.onclick = () => {
