@@ -79,16 +79,41 @@ function persist() {
 const toastEl = $('#toast'); let toastT;
 function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 2200); }
 
+const DESTINO = {
+  hls: ['circuito', 'circ-hls'],
+  canulas: ['circuito', 'circ-canulas'],
+  consola: ['circuito', 'circ-consola'],
+};
+
+function mostrarCircuito(sub) {
+  sub = sub || 'circ-esquema';
+  const menu = $('#circuitoMenu');
+  if (!menu) return;
+  menu.querySelectorAll('[data-sub]').forEach(b => b.classList.toggle('on', b.dataset.sub === sub));
+  $$('#tab-circuito .proc-detalle > .subpanel').forEach(sp => {
+    sp.hidden = sp.id !== 'sub-' + sub;
+  });
+  if (sub === 'circ-consola') placeConsole('consola');
+}
+
 function setTab(t) {
+  const dest = DESTINO[t];
+  let sub;
+  if (dest) {
+    sub = dest[1];
+    t = dest[0];
+  }
   tab = t;
-  $$('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t));
+  $$('.tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t));
   $$('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + t));
-  if (t === 'consola' || t === 'sim') placeConsole(t);
+  if (t === 'circuito') mostrarCircuito(sub);
+  else if (t === 'sim') placeConsole('sim');
   if (t === 'quiz' && !$('#quiz').dataset.ready) { $('#quiz').dataset.ready = '1'; quizMenu(); }
   window.scrollTo({ top: 0 });
 }
-$$('.tabs button').forEach(b => b.onclick = () => setTab(b.dataset.tab));
+$$('.tabs [data-tab]').forEach(b => b.onclick = () => setTab(b.dataset.tab));
 $$('[data-goto]').forEach(b => b.onclick = () => setTab(b.dataset.goto));
+$$('#circuitoMenu [data-sub]').forEach(b => b.onclick = () => mostrarCircuito(b.dataset.sub));
 
 function placeConsole(where) {
   const slot = where === 'consola' ? $('#slotConsola') : $('#slotSim');
@@ -536,13 +561,20 @@ function buildManejo() {
     $('#careList').appendChild(li);
   });
 }
-function mostrarSub(panel, sub) {
-  panel.querySelectorAll('.subtabs [data-sub]').forEach(x => x.setAttribute('aria-selected', x.dataset.sub === sub));
-  panel.querySelectorAll('.subpanel').forEach(sp => { sp.hidden = sp.id !== 'sub-' + sub; });
+function mostrarSub(btn) {
+  const tabs = btn.closest('.subtabs');
+  const host = tabs.parentElement;
+  const sub = btn.dataset.sub;
+  tabs.querySelectorAll('[data-sub]').forEach(x => x.setAttribute('aria-selected', x.dataset.sub === sub));
+  [...host.children].filter(el => el.classList.contains('subpanel')).forEach(sp => {
+    sp.hidden = sp.id !== 'sub-' + sub;
+  });
 }
-$$('.subtabs [data-sub]').forEach(b => b.onclick = () => mostrarSub(b.closest('.panel'), b.dataset.sub));
+$$('.subtabs [data-sub]').forEach(b => b.onclick = () => mostrarSub(b));
 $$('[data-ir]').forEach(b => b.onclick = () => {
-  mostrarSub(b.closest('.panel'), b.dataset.ir);
+  const host = b.closest('#sub-circ-hls') || b.closest('.panel');
+  const btn = host.querySelector(`.subtabs [data-sub="${b.dataset.ir}"]`);
+  if (btn) mostrarSub(btn);
   window.scrollTo({ top: 0 });
 });
 

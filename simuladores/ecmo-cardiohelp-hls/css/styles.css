@@ -148,7 +148,7 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .sel-ficha dt{color:var(--muted)}
 .sel-ficha dd{margin:0;text-align:right;font-weight:600}
 @media (max-width:760px){.sel-cuadro{grid-template-columns:1fr}.sel-esquema{position:static}.sel-esquema svg{max-height:none;max-width:400px;margin:0 auto}}
-.cfg-cabecera{margin-top:1.6rem}
+.cfg-cabecera{margin-top:.2rem}
 .cfg-cuadro{display:grid;grid-template-columns:minmax(320px,1.5fr) minmax(200px,.8fr) minmax(230px,280px);gap:1rem;align-items:start}
 .cfg-izquierda{display:grid;gap:.8rem}
 .cfg-opciones{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.8rem}

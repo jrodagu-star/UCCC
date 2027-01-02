@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador ECMO Cardiohelp · Set HLS</title>
-<link rel="stylesheet" href="css/styles.css?v=20270101g">
+<link rel="stylesheet" href="css/styles.css?v=20270102a">
 </head>
 <body>
 <header class="topbar">
@@ -15,9 +15,7 @@
   <nav class="tabs" role="tablist" aria-label="Secciones">
     <button role="tab" data-tab="inicio" aria-selected="true">Inicio</button>
     <button role="tab" data-tab="circuito">Circuito</button>
-    <button role="tab" data-tab="hls">Circuitos HLS</button>
-    <button role="tab" data-tab="canulas">Cánulas</button>
-    <button role="tab" data-tab="consola">Consola</button>
+    <button role="tab" data-tab="config">Configuraciones ECMO</button>
     <button role="tab" data-tab="cebado">Procedimientos</button>
     <button role="tab" data-tab="sim">Simulador</button>
     <button role="tab" data-tab="manejo">Manejo clínico</button>
@@ -47,7 +45,7 @@
     </div>
   </div>
   <div class="cards4">
-    <button class="card nav" data-goto="circuito"><span class="num">01</span><h3>Circuito</h3><p>Cánulas, bomba, oxigenador, sensores y membrana de desaireación.</p></button>
+    <button class="card nav" data-goto="circuito"><span class="num">01</span><h3>Circuito</h3><p>Esquema, sets HLS, cánulas y consola Cardiohelp.</p></button>
     <button class="card nav" data-goto="consola"><span class="num">02</span><h3>Consola</h3><p>Pantalla Cardiohelp, presiones, mezclador Sechrist y caudalímetros de barrido.</p></button>
     <button class="card nav" data-goto="cebado"><span class="num">03</span><h3>Procedimientos</h3><p>Montaje, botones de la consola, cebado, conexión y mando de emergencia.</p></button>
     <button class="card nav" data-goto="sim"><span class="num">04</span><h3>Simulador</h3><p>17 escenarios: drenaje, retorno, oxigenador, VA, VV y emergencias.</p></button>
@@ -56,6 +54,16 @@
 </section>
 
 <section class="panel" id="tab-circuito">
+  <div class="section-head"><h2>Circuito</h2><p>Esquema del circuito, sets HLS, cánulas y consola Cardiohelp.</p></div>
+  <div class="proc-layout">
+    <aside class="scen-list proc-menu" id="circuitoMenu" aria-label="Apartados del circuito">
+      <button type="button" data-sub="circ-esquema" class="on">Esquema</button>
+      <button type="button" data-sub="circ-hls">Circuitos HLS</button>
+      <button type="button" data-sub="circ-canulas">Cánulas</button>
+      <button type="button" data-sub="circ-consola">Consola</button>
+    </aside>
+    <div class="proc-detalle">
+      <div class="subpanel" id="sub-circ-esquema">
   <div class="section-head"><h2>Circuito ECMO</h2><p>Toca un punto numerado. El dibujo es un esquema general de ECMO; en el set HLS la bomba, el oxigenador, el intercambiador y los sensores van integrados en un solo módulo.</p></div>
   <div class="circuit-layout">
     <div class="hls"><svg id="hlsSvg" viewBox="0 0 1536 1024" role="img" aria-label="Esquema de un circuito de ECMO: cánulas, transductores de presión, bomba centrífuga, oxigenador, calentador-enfriador y mezclador de gases"></svg></div>
@@ -64,46 +72,8 @@
       <ol class="part-list" id="partList"></ol>
     </aside>
   </div>
-  <div class="section-head cfg-cabecera">
-    <h2>Configuraciones ECMO</h2>
-    <p>Elige el tipo de soporte, el lado de cada cánula y el lado de la cama donde está el Cardiohelp. La silueta muestra los accesos. Las líneas azules llevan la sangre al equipo y las rojas la devuelven oxigenada.</p>
-  </div>
-  <div id="configEcmo">
-    <div class="cfg-cuadro">
-      <div class="cfg-izquierda">
-        <figure class="sel-esquema">
-          <svg id="cfgSvg" viewBox="0 0 780 680" role="img"></svg>
-          <figcaption>
-            <span class="sel-leyenda drenaje">Drenaje</span>
-            <span class="sel-leyenda retorno">Retorno</span>
-            <span class="sel-leyenda impella" id="cfgLeyendaImpella" hidden>Impella</span>
-            Azul: flujo venoso, del paciente al oxigenador. Rojo: sangre oxigenada que vuelve al paciente. Esquema orientativo, no a escala.
-          </figcaption>
-        </figure>
-        <p class="cfg-relacion" id="cfgRelacion"></p>
       </div>
-      <div class="cfg-opciones">
-        <div class="sel-mandos">
-          <div><span class="sel-etiqueta">Tipo de soporte</span><div class="sel-grupo" id="cfgSoporte" role="group" aria-label="Tipo de soporte"></div></div>
-          <div><span class="sel-etiqueta">Impella</span><div class="sel-grupo" id="cfgImpella" role="group" aria-label="Impella"></div></div>
-          <div><span class="sel-etiqueta">Configuración</span><div class="sel-grupo" id="cfgLista" role="group" aria-label="Configuración"></div></div>
-          <div><span class="sel-etiqueta">Cánula de drenaje</span><div class="sel-grupo" id="cfgDrenaje" role="group" aria-label="Cánula de drenaje"></div></div>
-          <div id="cfgLadoDrenaje"><span class="sel-etiqueta">Lado del drenaje</span><div class="sel-grupo" role="group" aria-label="Lado del drenaje"></div></div>
-          <div id="cfgLadoDrenaje2"><span class="sel-etiqueta">Lado del segundo drenaje</span><div class="sel-grupo" role="group" aria-label="Lado del segundo drenaje"></div></div>
-          <div><span class="sel-etiqueta">Cánula de retorno</span><div class="sel-grupo" id="cfgRetorno" role="group" aria-label="Cánula de retorno"></div></div>
-          <div id="cfgLadoRetorno"><span class="sel-etiqueta">Lado del retorno</span><div class="sel-grupo" role="group" aria-label="Lado del retorno"></div></div>
-          <div id="cfgLadoRetorno2"><span class="sel-etiqueta">Lado del segundo retorno</span><div class="sel-grupo" role="group" aria-label="Lado del segundo retorno"></div></div>
-          <div id="cfgLadoImpella"><span class="sel-etiqueta">Lado del Impella</span><div class="sel-grupo" role="group" aria-label="Lado del Impella"></div></div>
-          <div id="cfgLadoEquipo"><span class="sel-etiqueta">Lado del Cardiohelp</span><div class="sel-grupo" role="group" aria-label="Lado del Cardiohelp"></div></div>
-        </div>
-        <p class="set-texto" id="cfgTexto"></p>
-      </div>
-      <aside class="cfg-resumen" id="cfgResumen" aria-live="polite"></aside>
-    </div>
-  </div>
-</section>
-
-<section class="panel" id="tab-hls">
+      <div class="subpanel" id="sub-circ-hls" hidden>
   <div class="section-head"><h2>Circuitos HLS</h2><p>Cada tipo de set tiene su página. En las tablas comparativas, las filas resaltadas son las que cambian.</p></div>
   <div class="subtabs" role="tablist">
     <button role="tab" aria-selected="true" data-sub="set-resumen" type="button">Resumen</button>
@@ -437,9 +407,8 @@
     </figure>
   </div>
   </div>
-</section>
-
-<section class="panel" id="tab-canulas">
+      </div>
+      <div class="subpanel" id="sub-circ-canulas" hidden>
   <div class="section-head"><h2>Cánulas</h2><p>Cánulas HLS: elige la configuración y los accesos, o consulta las medidas y los criterios.</p></div>
   <div class="subtabs" role="tablist" aria-label="Apartados de cánulas">
     <button type="button" role="tab" data-sub="can-selector" aria-selected="true">Elegir cánula</button>
@@ -574,9 +543,8 @@
   </div>
   <p class="set-fuente">Fuentes: <a href="https://www.getinge.com/sea/products/hls-cannulae/" target="_blank" rel="noopener">Getinge, cánulas HLS</a> y <a href="https://www.getinge.com/dam/hospital/documents/french/brochure_canules_hls-85135-fr.pdf" target="_blank" rel="noopener">folleto en francés</a>.</p>
   </div>
-</section>
-
-<section class="panel" id="tab-consola">
+      </div>
+      <div class="subpanel" id="sub-circ-consola" hidden>
   <div class="section-head"><h2>Consola Cardiohelp</h2><p>Enciende, navega y gira la rueda sobre la consola: pestañas de presiones y eslabones, menú de terapias, batería, alarmas y calibraciones, y global override (triángulo y S). Las lecturas son las del caso cargado. El mezclador marca la FdO₂ y los caudalímetros, el sweep. El calentador HU 35 se enciende con su botón redondo y la temperatura se ajusta con las flechas.</p></div>
   <div class="console-layout">
     <div id="slotConsola"></div>
@@ -620,6 +588,49 @@
       </svg>
       <figcaption class="muted small">Pven, Pint y Part muestran en mmHg el valor actual de la consola. En ámbar o rojo, fuera del rango normal.</figcaption>
     </figure>
+    </div>
+  </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="tab-config">
+<div class="section-head cfg-cabecera">
+    <h2>Configuraciones ECMO</h2>
+    <p>Elige el tipo de soporte, el lado de cada cánula y el lado de la cama donde está el Cardiohelp. La silueta muestra los accesos. Las líneas azules llevan la sangre al equipo y las rojas la devuelven oxigenada.</p>
+  </div>
+  <div id="configEcmo">
+    <div class="cfg-cuadro">
+      <div class="cfg-izquierda">
+        <figure class="sel-esquema">
+          <svg id="cfgSvg" viewBox="0 0 780 680" role="img"></svg>
+          <figcaption>
+            <span class="sel-leyenda drenaje">Drenaje</span>
+            <span class="sel-leyenda retorno">Retorno</span>
+            <span class="sel-leyenda impella" id="cfgLeyendaImpella" hidden>Impella</span>
+            Azul: flujo venoso, del paciente al oxigenador. Rojo: sangre oxigenada que vuelve al paciente. Esquema orientativo, no a escala.
+          </figcaption>
+        </figure>
+        <p class="cfg-relacion" id="cfgRelacion"></p>
+      </div>
+      <div class="cfg-opciones">
+        <div class="sel-mandos">
+          <div><span class="sel-etiqueta">Tipo de soporte</span><div class="sel-grupo" id="cfgSoporte" role="group" aria-label="Tipo de soporte"></div></div>
+          <div><span class="sel-etiqueta">Impella</span><div class="sel-grupo" id="cfgImpella" role="group" aria-label="Impella"></div></div>
+          <div><span class="sel-etiqueta">Configuración</span><div class="sel-grupo" id="cfgLista" role="group" aria-label="Configuración"></div></div>
+          <div><span class="sel-etiqueta">Cánula de drenaje</span><div class="sel-grupo" id="cfgDrenaje" role="group" aria-label="Cánula de drenaje"></div></div>
+          <div id="cfgLadoDrenaje"><span class="sel-etiqueta">Lado del drenaje</span><div class="sel-grupo" role="group" aria-label="Lado del drenaje"></div></div>
+          <div id="cfgLadoDrenaje2"><span class="sel-etiqueta">Lado del segundo drenaje</span><div class="sel-grupo" role="group" aria-label="Lado del segundo drenaje"></div></div>
+          <div><span class="sel-etiqueta">Cánula de retorno</span><div class="sel-grupo" id="cfgRetorno" role="group" aria-label="Cánula de retorno"></div></div>
+          <div id="cfgLadoRetorno"><span class="sel-etiqueta">Lado del retorno</span><div class="sel-grupo" role="group" aria-label="Lado del retorno"></div></div>
+          <div id="cfgLadoRetorno2"><span class="sel-etiqueta">Lado del segundo retorno</span><div class="sel-grupo" role="group" aria-label="Lado del segundo retorno"></div></div>
+          <div id="cfgLadoImpella"><span class="sel-etiqueta">Lado del Impella</span><div class="sel-grupo" role="group" aria-label="Lado del Impella"></div></div>
+          <div id="cfgLadoEquipo"><span class="sel-etiqueta">Lado del Cardiohelp</span><div class="sel-grupo" role="group" aria-label="Lado del Cardiohelp"></div></div>
+        </div>
+        <p class="set-texto" id="cfgTexto"></p>
+      </div>
+      <aside class="cfg-resumen" id="cfgResumen" aria-live="polite"></aside>
     </div>
   </div>
 </section>
@@ -918,9 +929,9 @@
 <script src="js/sim.js?v=20261226k"></script>
 <script src="js/presiones.js?v=20261229d"></script>
 <script src="js/monitor.js?v=20261230s"></script>
-<script src="js/app.js?v=20261230s"></script>
+<script src="js/app.js?v=20270102a"></script>
 <script src="js/canulas.js?v=20261228i"></script>
-<script src="js/configuraciones.js?v=20270101g"></script>
+<script src="js/configuraciones.js?v=20270102a"></script>
 <script src="js/calentador.js?v=20261229c"></script>
 </body>
 </html>
