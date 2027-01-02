@@ -89,6 +89,13 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .acc-card p,.acc-card ul{margin:.5rem 0 0;font-size:.88rem}
 .acc-card .foto-canulas-mini{max-width:none;width:100%;margin:0}
 .acc-fotos{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+.foto-canulas-mini.hib-foto{max-width:min(100%,360px);margin:.6rem 0}
+.hib-acc{margin:.6rem 0 1rem}
+.hib-pasos{max-width:880px}
+.hib-pasos h3{margin:1.1rem 0 .45rem}
+.hib-pasos h4{margin:.8rem 0 .35rem;text-transform:none;letter-spacing:0;color:var(--text);font-size:1rem}
+.hib-pasos ol{margin:.15rem 0 .7rem;padding-left:1.2rem}
+.hib-pasos li{margin:.2rem 0}
 .formula{margin:0 0 .6rem;padding:.8rem 1rem;background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);font-size:1.15rem;font-weight:700;text-align:center}
 .aviso{margin:0 0 .5rem;padding:.6rem .8rem;background:rgba(230,170,40,.12);border-left:4px solid #e6aa28;border-radius:8px}
 .aviso a,.factores a{color:var(--accent)}

@@ -82,6 +82,7 @@ function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); 
 const DESTINO = {
   hls: ['circuito', 'circ-hls'],
   canulas: ['circuito', 'circ-canulas'],
+  hibridos: ['circuito', 'circ-hibridos'],
   consola: ['circuito', 'circ-consola'],
 };
 

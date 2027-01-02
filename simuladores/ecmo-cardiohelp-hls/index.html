@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador ECMO Cardiohelp · Set HLS</title>
-<link rel="stylesheet" href="css/styles.css?v=20270102d">
+<link rel="stylesheet" href="css/styles.css?v=20270102e">
 </head>
 <body>
 <header class="topbar">
@@ -45,7 +45,7 @@
     </div>
   </div>
   <div class="cards4">
-    <button class="card nav" data-goto="circuito"><span class="num">01</span><h3>Circuito</h3><p>Esquema, sets HLS, cánulas y consola Cardiohelp.</p></button>
+    <button class="card nav" data-goto="circuito"><span class="num">01</span><h3>Circuito</h3><p>Esquema, sets HLS, cánulas, ECMO híbridos y consola Cardiohelp.</p></button>
     <button class="card nav" data-goto="consola"><span class="num">02</span><h3>Consola</h3><p>Pantalla Cardiohelp, presiones, mezclador Sechrist y caudalímetros de barrido.</p></button>
     <button class="card nav" data-goto="cebado"><span class="num">03</span><h3>Procedimientos</h3><p>Montaje, botones de la consola, cebado, conexión y mando de emergencia.</p></button>
     <button class="card nav" data-goto="sim"><span class="num">04</span><h3>Simulador</h3><p>17 escenarios: drenaje, retorno, oxigenador, VA, VV y emergencias.</p></button>
@@ -54,11 +54,12 @@
 </section>
 
 <section class="panel" id="tab-circuito">
-  <div class="section-head"><h2>Circuito</h2><p>Esquema del circuito, sets HLS, cánulas y consola Cardiohelp.</p></div>
+  <div class="section-head"><h2>Circuito</h2><p>Esquema del circuito, sets HLS, cánulas, ECMO híbridos y consola Cardiohelp.</p></div>
   <div class="subtabs" id="circuitoMenu" role="tablist" aria-label="Apartados del circuito">
     <button type="button" role="tab" data-sub="circ-esquema" aria-selected="true">Esquema</button>
     <button type="button" role="tab" data-sub="circ-hls" aria-selected="false">Circuitos HLS</button>
     <button type="button" role="tab" data-sub="circ-canulas" aria-selected="false">Cánulas</button>
+    <button type="button" role="tab" data-sub="circ-hibridos" aria-selected="false">ECMO híbridos</button>
     <button type="button" role="tab" data-sub="circ-consola" aria-selected="false">Consola</button>
   </div>
       <div class="subpanel" id="sub-circ-esquema">
@@ -591,7 +592,7 @@
       <article class="acc-card">
         <h3>Y en configuración híbrida (V-AV)</h3>
         <button class="foto-canulas-mini" type="button" data-ampliar="accFigHibrido" aria-label="Ampliar el conector en Y en ECMO V-AV"><img src="assets/acc-hibrido-y.webp?v=20270102d" width="1695" height="714" alt=""><span>Ampliar</span></button>
-        <p>Un drenaje venoso y dos retornos: arterial y venoso. El Y reparte (o reúne) esas ramas. Esquema de <cite>Eur J Heart Fail. 2017</cite>.</p>
+        <p>Un drenaje venoso y dos retornos: arterial y venoso. El Y reparte (o reúne) esas ramas. Cómo montarlo está en <button class="ir-set" type="button" data-ir="circ-hibridos">ECMO híbridos</button>. Esquema de <cite>Eur J Heart Fail. 2017</cite>.</p>
       </article>
       <article class="acc-card">
         <h3>Puerto Luer</h3>
@@ -612,6 +613,86 @@
     <figure id="accFigLuer" hidden><img src="assets/acc-luer.webp?v=20270102d" width="1027" height="703" alt="Conector en T con puerto Luer junto a cánulas femorales"><figcaption>Puerto Luer en la línea, junto a las cánulas femorales.</figcaption></figure>
     <figure id="accFigCentral" hidden><img src="assets/acc-y-central.webp?v=20270102d" width="1235" height="640" alt="Conector en Y en canulación central, en el campo quirúrgico"><figcaption>Y de canulación. Fuente: Intensive Care Med. 2011;37:2046-9.</figcaption></figure>
   </div>
+      </div>
+      <div class="subpanel" id="sub-circ-hibridos" hidden>
+  <div class="section-head"><h2>ECMO híbridos</h2><p>Un solo circuito HLS (cartucho 5.0 o 7.0) con una tercera cánula unida en Y: V-AV o VV-A. El esquema interactivo está en Configuraciones ECMO.</p></div>
+  <p class="set-texto">La primera letra es el <b>drenaje</b> y las siguientes el <b>retorno</b>: <b>V-AV</b> (un drenaje venoso y dos retornos, arterial y venoso) no es lo mismo que <b>VV-A</b> (dos drenajes venosos y un retorno arterial).</p>
+
+  <h3>Configuración V-AV</h3>
+  <p>Un drenaje venoso y dos cánulas de retorno, una arterial y otra venosa. Es la más usada para el <b>síndrome de Arlequín</b> (hipoxemia diferencial en ECMO VA) o cuando un paciente en ECMO VV entra en shock cardiogénico.</p>
+  <ul class="tight">
+    <li><b>Drenaje (V):</b> vena femoral común, punta en cava inferior o aurícula derecha.</li>
+    <li><b>Retorno arterial (A):</b> arteria femoral común (casi siempre la contralateral, con cánula de perfusión distal) o arteria axilar/subclavia derecha.</li>
+    <li><b>Retorno venoso (V):</b> yugular interna derecha, punta en la unión cava-auricular, para oxigenar el circuito pulmonar y coronario.</li>
+  </ul>
+  <button class="foto-canulas-mini hib-foto" type="button" data-ampliar="hibFigVav" aria-label="Ampliar el esquema de ECMO V-AV con dos consolas">
+    <img src="assets/hib-vav.webp?v=20270102e" width="718" height="674" alt="">
+    <span>Ampliar el esquema</span>
+  </button>
+  <p class="muted small">ECMO híbrido V-AV. El Y amarillo está en la línea de retorno (roja). En este esquema hay dos consolas; en el Cardiohelp habitual se usa un solo HLS y el Y sale del oxigenador.</p>
+
+  <h3>Particularidad en el Cardiohelp</h3>
+  <p>La línea de salida del oxigenador se bifurca en Y. Hay que poner un <b>sensor de flujo independiente</b> y un <b>regulador</b> (pinza de Hoffman) en la rama venosa: la resistencia venosa es baja y, si no se restringe, se lleva todo el flujo y el retorno arterial queda corto.</p>
+  <p class="aviso">El sensor del Cardiohelp mide el flujo total. El de la rama (SONOFLOW u otro clamp-on) sirve para saber cuánto va a cada retorno: el otro se calcula por resta.</p>
+  <div class="acc-grid hib-acc">
+    <article class="acc-card">
+      <h3>Conector en Y de 3/8"</h3>
+      <button class="foto-canulas-mini" type="button" data-ampliar="accFigY" aria-label="Ampliar el conector en Y"><img src="assets/acc-conector-y.webp?v=20270102d" width="1024" height="672" alt=""><span>Ampliar</span></button>
+      <p>3/8" × 3/8" × 3/8", mejor con Luer para purgar si va en la rama arterial. Encaja en el tubo del HLS adulto.</p>
+    </article>
+    <article class="acc-card">
+      <h3>Pinza de Hoffman</h3>
+      <button class="foto-canulas-mini" type="button" data-ampliar="hibFigHoffman" aria-label="Ampliar la pinza de Hoffman"><img src="assets/hib-hoffman.webp?v=20270102e" width="600" height="475" alt=""><span>Ampliar</span></button>
+      <p>Tornillo que aprieta el tubo y sube la resistencia de esa rama. Se coloca, de costumbre, en el retorno venoso.</p>
+    </article>
+    <article class="acc-card">
+      <h3>Sensor de flujo clamp-on</h3>
+      <button class="foto-canulas-mini" type="button" data-ampliar="hibFigSono" aria-label="Ampliar el sensor de flujo ultrasónico"><img src="assets/hib-sonoflow.webp?v=20270102e" width="600" height="400" alt=""><span>Ampliar</span></button>
+      <p>SONOFLOW AVA u otro ultrasónico que abraza el tubo, sin abrirlo. Lee el flujo de una rama.</p>
+    </article>
+  </div>
+
+  <div class="hib-pasos">
+    <h3>Convertir el HLS a híbrido</h3>
+    <p>Para pasar a V-AV o VV-A con una tercera cánula se intercala un Y en el circuito, con técnica estéril. Material docente: el procedimiento lo decide el equipo a pie de cama.</p>
+    <h4>1. Material</h4>
+    <ul class="tight">
+      <li>Cánula extra (arterial o venosa, según el objetivo) y su extensión de 3/8".</li>
+      <li>Conector en Y de 3/8" (con Luer si va en rama arterial).</li>
+      <li>Pinzas de tubo de ECMO (al menos 4).</li>
+      <li>Pinza de Hoffman y sensor de flujo ultrasónico externo.</li>
+      <li>Suero fisiológico estéril, jeringas de 50 ml y bisturí o tijera de corte recto estériles.</li>
+    </ul>
+    <h4>2. Procedimiento</h4>
+    <p><b>A. Preparación y cebado de la rama nueva</b></p>
+    <ol>
+      <li>Inserta la cánula nueva y déjala pinzada.</li>
+      <li>Une el Y a la extensión y purga el conjunto con suero hasta que no quede aire.</li>
+      <li>Pinza la extensión y el extremo libre del Y, dejando la unión llena de líquido.</li>
+    </ol>
+    <p><b>B. Incorporación al Cardiohelp</b></p>
+    <ul class="tight">
+      <li><b>V-AV</b> (añadir retorno arterial a un VV): el Y va en la línea de <b>retorno</b> (postoxigenador, roja).</li>
+      <li><b>VV-A</b> (añadir drenaje venoso a un VA): el Y va en la línea de <b>drenaje</b> (prebomba, azul).</li>
+    </ul>
+    <p>Parada temporal: avisa al equipo, pinza la línea arterial y la venosa del paciente y baja las rpm a 0 (o Standby, con la monitorización encendida).</p>
+    <p>Corte y conexión sin aire (técnica húmeda): dos pinzas en el tramo (proximal y distal), corte limpio entre ellas, une los dos extremos al Y irrigando con suero sobre las uniones (menisco) y cierra con bridas.</p>
+    <p><b>C. Reinicio y balanceo</b></p>
+    <ol>
+      <li>Quita las pinzas de la línea principal y de la rama nueva y comprueba que no hay aire.</li>
+      <li>Sube las rpm hasta el flujo total buscado.</li>
+      <li>En V-AV, pon el sensor y la Hoffman en una rama de retorno (casi siempre la venosa) y ajusta hasta el reparto deseado, p. ej. 2,5 L/min arterial y 1,5 L/min venoso.</li>
+    </ol>
+    <h4>3. Ajustes en la consola</h4>
+    <ul class="tight">
+      <li><b>Presiones:</b> la bifurcación cambia las resistencias. Revisa los límites de Pven (si es VV-A) o Part (si es V-AV).</li>
+      <li><b>Flujo:</b> el sensor del aparato lee el total; el medidor externo en una rama permite calcular la otra por resta.</li>
+    </ul>
+    <p class="set-fuente">El montaje de cada cánula se elige en <button class="ir-set" type="button" data-goto="config">Configuraciones ECMO</button>. Los conectores sueltos están en <button class="ir-set" type="button" data-ir="circ-canulas">Cánulas → Accesorios</button>.</p>
+  </div>
+  <figure id="hibFigVav" hidden><img src="assets/hib-vav.webp?v=20270102e" width="718" height="674" alt="Esquema de ECMO V-AV: drenaje venoso femoral, retorno arterial femoral, retorno venoso hacia el tórax y conector en Y en la línea roja, con dos consolas"><figcaption>ECMO híbrido V-AV. El Y está en el retorno. En el Cardiohelp suele usarse un solo módulo HLS.</figcaption></figure>
+  <figure id="hibFigHoffman" hidden><img src="assets/hib-hoffman.webp?v=20270102e" width="600" height="475" alt="Pinza de Hoffman de metal, con tornillo, sobre la palma de una mano"><figcaption>Pinza de Hoffman: regulador de flujo por compresión del tubo.</figcaption></figure>
+  <figure id="hibFigSono" hidden><img src="assets/hib-sonoflow.webp?v=20270102e" width="600" height="400" alt="Sensor de flujo ultrasónico SONOFLOW AVA abrazado a un tubo naranja, con lectura 5,50 en la pantalla"><figcaption>Sensor de flujo ultrasónico clamp-on (SONOFLOW AVA).</figcaption></figure>
       </div>
       <div class="subpanel" id="sub-circ-consola" hidden>
   <div class="section-head"><h2>Consola Cardiohelp</h2><p>Enciende, navega y gira la rueda sobre la consola: pestañas de presiones y eslabones, menú de terapias, batería, alarmas y calibraciones, y global override (triángulo y S). Las lecturas son las del caso cargado. El mezclador marca la FdO₂ y los caudalímetros, el sweep. El calentador HU 35 se enciende con su botón redondo y la temperatura se ajusta con las flechas.</p></div>
@@ -996,9 +1077,9 @@
 <script src="js/sim.js?v=20261226k"></script>
 <script src="js/presiones.js?v=20261229d"></script>
 <script src="js/monitor.js?v=20261230s"></script>
-<script src="js/app.js?v=20270102d"></script>
+<script src="js/app.js?v=20270102e"></script>
 <script src="js/canulas.js?v=20261228i"></script>
-<script src="js/configuraciones.js?v=20270102d"></script>
+<script src="js/configuraciones.js?v=20270102e"></script>
 <script src="js/calentador.js?v=20261229c"></script>
 </body>
 </html>
