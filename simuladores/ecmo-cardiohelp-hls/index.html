@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador ECMO Cardiohelp · Set HLS</title>
-<link rel="stylesheet" href="css/styles.css?v=20270102b">
+<link rel="stylesheet" href="css/styles.css?v=20270102c">
 </head>
 <body>
 <header class="topbar">
@@ -444,52 +444,72 @@
     </div>
   </div>
   <div class="subpanel" id="sub-can-ref" hidden>
-  <figure class="foto-hls foto-canulas">
+  <div class="canulas-ref-top">
+    <button class="foto-canulas-mini" id="canulasFoto" type="button" aria-label="Ampliar la foto de las cánulas HLS">
+      <img src="assets/canulas-hls.jpg?v=20261230n" width="590" height="510" alt="">
+      <span>Ampliar</span>
+    </button>
+    <div class="canulas-tablas">
+      <div>
+        <h3 class="recubrimientos-titulo">Cánulas arteriales HLS</h3>
+        <div class="tabla-hls tabla-compacta tabla-arteriales">
+          <table>
+            <thead><tr><th scope="col">Tipo</th><th scope="col">Ø ext.</th><th scope="col">Inserción</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">PAS 1315</th><td>13 Fr · 4,3 mm</td><td>15 cm</td></tr>
+              <tr><th scope="row">PAS 1515</th><td>15 Fr · 5,0 mm</td><td>15 cm</td></tr>
+              <tr><th scope="row">PAS 1715</th><td>17 Fr · 5,7 mm</td><td>15 cm</td></tr>
+              <tr><th scope="row">PAS 1915</th><td>19 Fr · 6,3 mm</td><td>15 cm</td></tr>
+              <tr><th scope="row">PAS 2115</th><td>21 Fr · 7,0 mm</td><td>15 cm</td></tr>
+              <tr><th scope="row">PAS 2315</th><td>23 Fr · 7,7 mm</td><td>15 cm</td></tr>
+              <tr><th scope="row">PAL 1523</th><td>15 Fr · 5,0 mm</td><td>23 cm</td></tr>
+              <tr><th scope="row">PAL 1723</th><td>17 Fr · 5,7 mm</td><td>23 cm</td></tr>
+              <tr><th scope="row">PAL 1923</th><td>19 Fr · 6,3 mm</td><td>23 cm</td></tr>
+              <tr><th scope="row">PAL 2123</th><td>21 Fr · 7,0 mm</td><td>23 cm</td></tr>
+              <tr><th scope="row">PAL 2323</th><td>23 Fr · 7,7 mm</td><td>23 cm</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3 class="recubrimientos-titulo">Cánulas venosas HLS</h3>
+        <div class="tabla-hls tabla-compacta tabla-venosas">
+          <table>
+            <thead><tr><th scope="col">Tipo</th><th scope="col">Ø ext.</th><th scope="col">Inserción</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">PVS 1938</th><td>19 Fr · 6,3 mm</td><td>38 cm</td></tr>
+              <tr><th scope="row">PVS 2138</th><td>21 Fr · 7,0 mm</td><td>38 cm</td></tr>
+              <tr><th scope="row">PVS 2338</th><td>23 Fr · 7,7 mm</td><td>38 cm</td></tr>
+              <tr><th scope="row">PVS 2538</th><td>25 Fr · 8,3 mm</td><td>38 cm</td></tr>
+              <tr><th scope="row">PVL 2155</th><td>21 Fr · 7,0 mm</td><td>55 cm</td></tr>
+              <tr><th scope="row">PVL 2355</th><td>23 Fr · 7,7 mm</td><td>55 cm</td></tr>
+              <tr><th scope="row">PVL 2555</th><td>25 Fr · 8,3 mm</td><td>55 cm</td></tr>
+              <tr><th scope="row">PVL 2955</th><td>29 Fr · 9,7 mm</td><td>55 cm</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <figure class="equipo-figura" id="canulasFigura" hidden>
     <img src="assets/canulas-hls.jpg?v=20261230n" width="590" height="510" alt="Cánulas HLS con sus introductores: dos venosas largas con conector azul y dos arteriales con conector rojo">
     <figcaption>Cánulas HLS venosas (conector azul) y arteriales (conector rojo)</figcaption>
   </figure>
-  <div class="canulas-tablas">
-    <div>
-  <h3 class="recubrimientos-titulo">Cánulas arteriales HLS</h3>
-    <div class="tabla-hls tabla-arteriales">
-      <table>
-        <thead><tr><th scope="col">Tipo</th><th scope="col">Diámetro externo</th><th scope="col">Longitud de inserción</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">PAS 1315</th><td>13 Fr (4,3 mm)</td><td>15 cm</td></tr>
-          <tr><th scope="row">PAS 1515</th><td>15 Fr (5,0 mm)</td><td>15 cm</td></tr>
-          <tr><th scope="row">PAS 1715</th><td>17 Fr (5,7 mm)</td><td>15 cm</td></tr>
-          <tr><th scope="row">PAS 1915</th><td>19 Fr (6,3 mm)</td><td>15 cm</td></tr>
-          <tr><th scope="row">PAS 2115</th><td>21 Fr (7,0 mm)</td><td>15 cm</td></tr>
-          <tr><th scope="row">PAS 2315</th><td>23 Fr (7,7 mm)</td><td>15 cm</td></tr>
-          <tr><th scope="row">PAL 1523</th><td>15 Fr (5,0 mm)</td><td>23 cm</td></tr>
-          <tr><th scope="row">PAL 1723</th><td>17 Fr (5,7 mm)</td><td>23 cm</td></tr>
-          <tr><th scope="row">PAL 1923</th><td>19 Fr (6,3 mm)</td><td>23 cm</td></tr>
-          <tr><th scope="row">PAL 2123</th><td>21 Fr (7,0 mm)</td><td>23 cm</td></tr>
-          <tr><th scope="row">PAL 2323</th><td>23 Fr (7,7 mm)</td><td>23 cm</td></tr>
-        </tbody>
-      </table>
-    </div>
-    </div>
-    <div>
-  <h3 class="recubrimientos-titulo">Cánulas venosas HLS</h3>
-    <div class="tabla-hls tabla-venosas">
-      <table>
-        <thead><tr><th scope="col">Tipo</th><th scope="col">Diámetro externo</th><th scope="col">Longitud de inserción</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">PVS 1938</th><td>19 Fr (6,3 mm)</td><td>38 cm</td></tr>
-          <tr><th scope="row">PVS 2138</th><td>21 Fr (7,0 mm)</td><td>38 cm</td></tr>
-          <tr><th scope="row">PVS 2338</th><td>23 Fr (7,7 mm)</td><td>38 cm</td></tr>
-          <tr><th scope="row">PVS 2538</th><td>25 Fr (8,3 mm)</td><td>38 cm</td></tr>
-          <tr><th scope="row">PVL 2155</th><td>21 Fr (7,0 mm)</td><td>55 cm</td></tr>
-          <tr><th scope="row">PVL 2355</th><td>23 Fr (7,7 mm)</td><td>55 cm</td></tr>
-          <tr><th scope="row">PVL 2555</th><td>25 Fr (8,3 mm)</td><td>55 cm</td></tr>
-          <tr><th scope="row">PVL 2955</th><td>29 Fr (9,7 mm)</td><td>55 cm</td></tr>
-        </tbody>
-      </table>
-    </div>
-    </div>
+  <p class="set-fuente">Fuente: <a href="https://santair.gr/wp-content/uploads/2021/01/hlscannulae_mcp_br_10018_en_1_screen.pdf" target="_blank" rel="noopener">folleto de las cánulas HLS</a>. Pulsa la foto para ampliarla.</p>
+
+  <h3 class="recubrimientos-titulo">Material y recubrimientos Getinge</h3>
+  <p class="set-texto">El cuerpo de las cánulas HLS es de <b>poliuretano reforzado con hilo plano de acero</b>: pared fina (más luz para el mismo calibre), flexibilidad y resistencia al acodamiento. Encima va un recubrimiento de superficie. En este set lo habitual es BIOLINE; SOFTLINE si hay TIH.</p>
+  <div class="tabla-hls tabla-compacta tabla-materiales">
+    <table>
+      <thead><tr><th scope="col">Recubrimiento</th><th scope="col">De qué está hecho</th><th scope="col">Qué aporta</th></tr></thead>
+      <tbody>
+        <tr class="dif"><th scope="row">BIOLINE</th><td>Albúmina + heparina unidas a la superficie</td><td>Hemocompatibilidad de larga duración: menos adhesión de plaquetas e inflamación. Hasta 30 días con set HLS o PLS.</td></tr>
+        <tr><th scope="row">SOFTLINE</th><td>Polímero hidrófilo, sin heparina ni componentes animales</td><td>Evita la heparina en pacientes con TIH (anticuerpos anti-PF4/heparina). Hasta 5 días.</td></tr>
+        <tr><th scope="row">SAVELINE</th><td>Albúmina, sin heparina</td><td>Superficie hidrófila y hemocompatible cuando se quiere albúmina pero no heparina.</td></tr>
+      </tbody>
+    </table>
   </div>
-  <p class="set-fuente">Fuente: <a href="https://santair.gr/wp-content/uploads/2021/01/hlscannulae_mcp_br_10018_en_1_screen.pdf" target="_blank" rel="noopener">folleto de las cánulas HLS</a>.</p>
+  <p class="set-fuente">Composición de recubrimientos Getinge según ficha de fabricante. Duraciones BIOLINE y SOFTLINE: marcado CE del set HLS. SAVELINE no es la opción habitual de las cánulas de este simulador.</p>
 
   <h3 class="recubrimientos-titulo">Cálculo del calibre por ecografía</h3>
   <p class="set-texto">Medimos el diámetro del vaso:</p>
@@ -503,7 +523,7 @@
 
   <h3 class="recubrimientos-titulo">Cánula venosa de 38 cm (PVS) o de 55 cm (PVL)</h3>
   <p class="set-texto">La elección depende principalmente de la función de la cánula (drenaje o retorno), el vaso de acceso, la configuración del ECMO (VV o VA) y la anatomía y estatura del paciente.</p>
-    <div class="tabla-hls tabla-venosas-comparada">
+    <div class="tabla-hls tabla-compacta tabla-venosas-comparada">
       <table>
         <thead><tr><th scope="col">Característica</th><th scope="col">HLS venosa 38 cm (PVS)</th><th scope="col">HLS venosa 55 cm (PVL)</th></tr></thead>
         <tbody>
@@ -925,9 +945,9 @@
 <script src="js/sim.js?v=20261226k"></script>
 <script src="js/presiones.js?v=20261229d"></script>
 <script src="js/monitor.js?v=20261230s"></script>
-<script src="js/app.js?v=20270102b"></script>
+<script src="js/app.js?v=20270102c"></script>
 <script src="js/canulas.js?v=20261228i"></script>
-<script src="js/configuraciones.js?v=20270102b"></script>
+<script src="js/configuraciones.js?v=20270102c"></script>
 <script src="js/calentador.js?v=20261229c"></script>
 </body>
 </html>

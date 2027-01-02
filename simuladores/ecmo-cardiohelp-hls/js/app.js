@@ -597,6 +597,7 @@ function buildVisor() {
 function ampliar(figura) {
   const copia = figura.cloneNode(true);
   copia.removeAttribute('id');
+  copia.removeAttribute('hidden');
   const img = copia.querySelector('img');
   img.removeAttribute('loading');
   $('#ampliada').style.setProperty('--ratio', img.getAttribute('width') / img.getAttribute('height'));
@@ -615,6 +616,7 @@ function buildMiniaturas() {
   });
 }
 $('#crrtApoyo').onclick = () => ampliar($('#crrtApoyoFigura'));
+$('#canulasFoto').onclick = () => ampliar($('#canulasFigura'));
 $('#pacienteFoto').onclick = () => ampliar($('#pacienteFigura'));
 $('#monitorFoto').onclick = () => ampliar($('#monitorFigura'));
 $('#respiradorFoto').onclick = () => ampliar($('#respiradorFigura'));
