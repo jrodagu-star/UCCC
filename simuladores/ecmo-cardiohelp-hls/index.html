@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador ECMO Cardiohelp · Set HLS</title>
-<link rel="stylesheet" href="css/styles.css?v=20270102c">
+<link rel="stylesheet" href="css/styles.css?v=20270102d">
 </head>
 <body>
 <header class="topbar">
@@ -407,10 +407,11 @@
   </div>
       </div>
       <div class="subpanel" id="sub-circ-canulas" hidden>
-  <div class="section-head"><h2>Cánulas</h2><p>Cánulas HLS: elige la configuración y los accesos, o consulta las medidas y los criterios.</p></div>
+  <div class="section-head"><h2>Cánulas</h2><p>Cánulas HLS: elige la configuración y los accesos, consulta las medidas o los accesorios de conexión.</p></div>
   <div class="subtabs" role="tablist" aria-label="Apartados de cánulas">
     <button type="button" role="tab" data-sub="can-selector" aria-selected="true">Elegir cánula</button>
     <button type="button" role="tab" data-sub="can-ref" aria-selected="false">Medidas y criterios</button>
+    <button type="button" role="tab" data-sub="can-acc" aria-selected="false">Accesorios</button>
   </div>
   <div class="subpanel" id="sub-can-selector">
     <div id="selector">
@@ -445,7 +446,7 @@
   </div>
   <div class="subpanel" id="sub-can-ref" hidden>
   <div class="canulas-ref-top">
-    <button class="foto-canulas-mini" id="canulasFoto" type="button" aria-label="Ampliar la foto de las cánulas HLS">
+    <button class="foto-canulas-mini" id="canulasFoto" type="button" data-ampliar="canulasFigura" aria-label="Ampliar la foto de las cánulas HLS">
       <img src="assets/canulas-hls.jpg?v=20261230n" width="590" height="510" alt="">
       <span>Ampliar</span>
     </button>
@@ -560,6 +561,56 @@
     </article>
   </div>
   <p class="set-fuente">Fuentes: <a href="https://www.getinge.com/sea/products/hls-cannulae/" target="_blank" rel="noopener">Getinge, cánulas HLS</a> y <a href="https://www.getinge.com/dam/hospital/documents/french/brochure_canules_hls-85135-fr.pdf" target="_blank" rel="noopener">folleto en francés</a>.</p>
+  </div>
+  <div class="subpanel" id="sub-can-acc" hidden>
+    <p class="set-texto">En el HLS adulto las líneas y las cánulas se unen con tubo de <b>3/8" (9,5 mm)</b> de diámetro interior. Los conectores encajan en ese calibre: recto, en Y, reductor o con puerto Luer. Pulsa cada foto para ampliarla.</p>
+    <div class="acc-grid">
+      <article class="acc-card">
+        <h3>Tubo 3/8" (9,5 mm)</h3>
+        <div class="acc-fotos">
+          <button class="foto-canulas-mini" type="button" data-ampliar="accFigTuboHls" aria-label="Ampliar la conexión de 3/8 pulgadas en el módulo HLS"><img src="assets/acc-hls-38.webp?v=20270102d" width="885" height="591" alt=""><span>Módulo HLS</span></button>
+          <button class="foto-canulas-mini" type="button" data-ampliar="accFigTubo" aria-label="Ampliar el tubo de 3/8 pulgadas"><img src="assets/acc-tubo-38.webp?v=20270102d" width="756" height="505" alt=""><span>Tubo</span></button>
+        </div>
+        <p>Diámetro interior del tubo que sale del módulo HLS y llega a las cánulas de adulto. Un conector de otro calibre no encaja sin reductor.</p>
+      </article>
+      <article class="acc-card">
+        <h3>Tipos de conectores</h3>
+        <button class="foto-canulas-mini" type="button" data-ampliar="accFigTipos" aria-label="Ampliar los tipos de conectores"><img src="assets/acc-conectores.webp?v=20270102d" width="1305" height="530" alt=""><span>Ampliar</span></button>
+        <ul class="tight">
+          <li><b>Recto:</b> une dos tramos del mismo calibre.</li>
+          <li><b>En Y:</b> junta dos líneas en una, o al revés.</li>
+          <li><b>Reductor:</b> pasa de un calibre a otro (p. ej. 3/8" a 1/4").</li>
+          <li><b>Con Luer:</b> T o Y con puerto para muestreo, infusión o una línea lateral.</li>
+        </ul>
+      </article>
+      <article class="acc-card">
+        <h3>Conector en Y</h3>
+        <button class="foto-canulas-mini" type="button" data-ampliar="accFigY" aria-label="Ampliar el conector en Y"><img src="assets/acc-conector-y.webp?v=20270102d" width="1024" height="672" alt=""><span>Ampliar</span></button>
+        <p>Une dos ramas a un tronco común. El de la foto lleva además un puerto Luer (tapón blanco). Sirve, entre otras, para un retorno arterial y uno venoso sobre el mismo circuito (V-AV).</p>
+      </article>
+      <article class="acc-card">
+        <h3>Y en configuración híbrida (V-AV)</h3>
+        <button class="foto-canulas-mini" type="button" data-ampliar="accFigHibrido" aria-label="Ampliar el conector en Y en ECMO V-AV"><img src="assets/acc-hibrido-y.webp?v=20270102d" width="1695" height="714" alt=""><span>Ampliar</span></button>
+        <p>Un drenaje venoso y dos retornos: arterial y venoso. El Y reparte (o reúne) esas ramas. Esquema de <cite>Eur J Heart Fail. 2017</cite>.</p>
+      </article>
+      <article class="acc-card">
+        <h3>Puerto Luer</h3>
+        <button class="foto-canulas-mini" type="button" data-ampliar="accFigLuer" aria-label="Ampliar el puerto Luer en la línea"><img src="assets/acc-luer.webp?v=20270102d" width="1027" height="703" alt=""><span>Ampliar</span></button>
+        <p>T con Luer en la línea, junto a las cánulas. Permite extraer muestras, conectar una infusión o una rama extra. El tapón debe quedar estéril y cerrado cuando no se usa.</p>
+      </article>
+      <article class="acc-card">
+        <h3>Y de canulación</h3>
+        <button class="foto-canulas-mini" type="button" data-ampliar="accFigCentral" aria-label="Ampliar el conector en Y de canulación"><img src="assets/acc-y-central.webp?v=20270102d" width="1235" height="640" alt=""><span>Ampliar</span></button>
+        <p>Y en el campo quirúrgico para unir dos cánulas a una sola línea (p. ej. canulación central). Foto de <cite>Intensive Care Med. 2011</cite>.</p>
+      </article>
+    </div>
+    <figure id="accFigTuboHls" hidden><img src="assets/acc-hls-38.webp?v=20270102d" width="885" height="591" alt="Puerto de sangre del módulo HLS, de 3/8 de pulgada (9,5 mm) de diámetro interior"><figcaption>Conexión del módulo HLS: tubo de 3/8" (9,5 mm).</figcaption></figure>
+    <figure id="accFigTubo" hidden><img src="assets/acc-tubo-38.webp?v=20270102d" width="756" height="505" alt="Tubo de ECMO de 3/8 de pulgada, 9,5 milímetros de diámetro interior, visto de frente"><figcaption>Tubo de 3/8" (9,5 mm) de diámetro interior.</figcaption></figure>
+    <figure id="accFigTipos" hidden><img src="assets/acc-conectores.webp?v=20270102d" width="1305" height="530" alt="Cuatro conectores: recto, en Y, reductor y con puerto Luer"><figcaption>Conectores: recto, en Y, reductor y con Luer.</figcaption></figure>
+    <figure id="accFigY" hidden><img src="assets/acc-conector-y.webp?v=20270102d" width="1024" height="672" alt="Conector en Y transparente con puerto Luer y tapón blanco"><figcaption>Conector en Y con puerto Luer.</figcaption></figure>
+    <figure id="accFigHibrido" hidden><img src="assets/acc-hibrido-y.webp?v=20270102d" width="1695" height="714" alt="Conector en Y en la ingle en una configuración de ECMO V-AV"><figcaption>Y en configuración híbrida V-AV. Fuente: Eur J Heart Fail. 2017;19 Suppl 2:75-83.</figcaption></figure>
+    <figure id="accFigLuer" hidden><img src="assets/acc-luer.webp?v=20270102d" width="1027" height="703" alt="Conector en T con puerto Luer junto a cánulas femorales"><figcaption>Puerto Luer en la línea, junto a las cánulas femorales.</figcaption></figure>
+    <figure id="accFigCentral" hidden><img src="assets/acc-y-central.webp?v=20270102d" width="1235" height="640" alt="Conector en Y en canulación central, en el campo quirúrgico"><figcaption>Y de canulación. Fuente: Intensive Care Med. 2011;37:2046-9.</figcaption></figure>
   </div>
       </div>
       <div class="subpanel" id="sub-circ-consola" hidden>
@@ -945,9 +996,9 @@
 <script src="js/sim.js?v=20261226k"></script>
 <script src="js/presiones.js?v=20261229d"></script>
 <script src="js/monitor.js?v=20261230s"></script>
-<script src="js/app.js?v=20270102c"></script>
+<script src="js/app.js?v=20270102d"></script>
 <script src="js/canulas.js?v=20261228i"></script>
-<script src="js/configuraciones.js?v=20270102c"></script>
+<script src="js/configuraciones.js?v=20270102d"></script>
 <script src="js/calentador.js?v=20261229c"></script>
 </body>
 </html>

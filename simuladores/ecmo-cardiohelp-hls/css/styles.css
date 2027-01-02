@@ -83,6 +83,12 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .tabla-compacta tbody th{white-space:nowrap}
 .tabla-materiales{margin:.4rem 0 .5rem;max-width:920px}
 .tabla-materiales td{text-align:left}
+.acc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:.8rem;align-items:start}
+.acc-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem}
+.acc-card h3{margin:0 0 .5rem;font-size:1rem}
+.acc-card p,.acc-card ul{margin:.5rem 0 0;font-size:.88rem}
+.acc-card .foto-canulas-mini{max-width:none;width:100%;margin:0}
+.acc-fotos{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
 .formula{margin:0 0 .6rem;padding:.8rem 1rem;background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);font-size:1.15rem;font-weight:700;text-align:center}
 .aviso{margin:0 0 .5rem;padding:.6rem .8rem;background:rgba(230,170,40,.12);border-left:4px solid #e6aa28;border-radius:8px}
 .aviso a,.factores a{color:var(--accent)}
