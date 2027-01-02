@@ -412,3 +412,29 @@
 
   pintar();
 })();
+
+(() => {
+  const mm = document.getElementById('ecoMm');
+  const max = document.getElementById('ecoMax');
+  const rec = document.getElementById('ecoRec');
+  const hint = document.getElementById('ecoHint');
+  if (!mm || !max || !rec) return;
+  const fr = n => `${Math.round(n)} Fr`;
+  const pintarEco = () => {
+    const d = Number(mm.value);
+    if (!(d >= 3 && d <= 20)) {
+      max.textContent = '—';
+      rec.textContent = '—';
+      return;
+    }
+    const tope = 3 * d;
+    const dosTercios = 2 * d;
+    max.textContent = fr(tope);
+    rec.textContent = fr(dosTercios);
+    if (hint) {
+      hint.innerHTML = `<b>Elige unos French menos que el máximo.</b> En un vaso de ${String(d).replace('.', ',')} mm, ${fr(tope)} lo llenaría. Hasta dos tercios: ${fr(dosTercios)}.`;
+    }
+  };
+  mm.addEventListener('input', pintarEco);
+  pintarEco();
+})();

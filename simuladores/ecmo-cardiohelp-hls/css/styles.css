@@ -89,13 +89,31 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .acc-card p,.acc-card ul{margin:.5rem 0 0;font-size:.88rem}
 .acc-card .foto-canulas-mini{max-width:none;width:100%;margin:0}
 .acc-fotos{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
-.foto-canulas-mini.hib-foto{max-width:min(100%,360px);margin:.6rem 0}
-.hib-acc{margin:.6rem 0 1rem}
-.hib-pasos{max-width:880px}
-.hib-pasos h3{margin:1.1rem 0 .45rem}
-.hib-pasos h4{margin:.8rem 0 .35rem;text-transform:none;letter-spacing:0;color:var(--text);font-size:1rem}
-.hib-pasos ol{margin:.15rem 0 .7rem;padding-left:1.2rem}
-.hib-pasos li{margin:.2rem 0}
+.foto-canulas-mini.hib-foto{max-width:120px;margin:.5rem 0}
+.hib-acc{margin:.5rem 0 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+.hib-acc .acc-card{padding:.5rem .55rem}
+.hib-acc .acc-card h3{font-size:.88rem}
+.hib-acc .acc-card p{font-size:.78rem}
+.hib-acc .foto-canulas-mini{max-width:96px;margin:0 auto}
+.hib-bloque{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;margin:0 0 1rem;max-width:920px}
+.hib-bloque h3{margin:.7rem 0 .35rem}
+.hib-conversion{background:#1a2430;border-color:#3d5a78;border-left:4px solid var(--accent)}
+.hib-conversion h2{margin:0 0 .4rem;font-size:1.15rem}
+.hib-conversion h4{margin:.8rem 0 .35rem;text-transform:none;letter-spacing:0;color:var(--text);font-size:1rem}
+.hib-conversion ol{margin:.15rem 0 .7rem;padding-left:1.2rem}
+.hib-conversion li{margin:.2rem 0}
+.eco-calculo{max-width:920px;margin:.8rem 0 1.2rem;padding:1rem 1.1rem;background:linear-gradient(180deg,rgba(61,184,160,.16),var(--surface));border:2px solid var(--accent);border-radius:14px}
+.eco-calculo h3{margin:0 0 .45rem;font-size:1.2rem}
+.eco-pasos{display:flex;flex-wrap:wrap;align-items:stretch;gap:.55rem;margin:.7rem 0}
+.eco-paso{flex:1 1 140px;background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:.65rem .75rem;display:flex;flex-direction:column;gap:.3rem}
+.eco-paso.eco-max{border-color:#e6aa28;background:rgba(230,170,40,.1)}
+.eco-paso.eco-ok{border-color:var(--ok);background:rgba(61,207,120,.1)}
+.eco-k{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.eco-paso label{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;font-weight:650}
+.eco-paso input{width:4.6rem;background:var(--surface);border:1px solid var(--line2);border-radius:8px;padding:.3rem .4rem;font-weight:800;font-size:1.05rem}
+.eco-paso output{font-size:1.45rem;font-weight:800;line-height:1.1}
+.eco-paso small{color:var(--muted);font-size:.78rem}
+.eco-op{align-self:center;font-size:1.2rem;font-weight:800;color:var(--accent);padding:0 .1rem}
 .formula{margin:0 0 .6rem;padding:.8rem 1rem;background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);font-size:1.15rem;font-weight:700;text-align:center}
 .aviso{margin:0 0 .5rem;padding:.6rem .8rem;background:rgba(230,170,40,.12);border-left:4px solid #e6aa28;border-radius:8px}
 .aviso a,.factores a{color:var(--accent)}
@@ -170,14 +188,22 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .sel-ficha dd{margin:0;text-align:right;font-weight:600}
 @media (max-width:760px){.sel-cuadro{grid-template-columns:1fr}.sel-esquema{position:static}.sel-esquema svg{max-height:none;max-width:400px;margin:0 auto}}
 .cfg-cabecera{margin-top:.2rem}
-.cfg-cuadro{display:grid;grid-template-columns:minmax(320px,1.5fr) minmax(200px,.8fr) minmax(230px,280px);gap:1rem;align-items:start}
-.cfg-izquierda{display:grid;gap:.8rem}
-.cfg-opciones{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.8rem}
-.cfg-opciones .sel-mandos{display:grid;gap:.7rem}
+.cfg-cuadro{display:grid;grid-template-columns:minmax(240px,300px) minmax(0,1.55fr) minmax(230px,280px);gap:1rem;align-items:start}
+.cfg-opciones{display:grid;gap:.7rem;align-content:start}
 .cfg-opciones [hidden]{display:none}
+.cfg-bloque{border:1px solid var(--line);border-radius:12px;padding:.7rem .75rem;display:grid;gap:.45rem}
+.cfg-bloque h3{margin:0;font-size:1rem}
+.cfg-bloque .eyebrow{margin:0}
+.cfg-ayuda{margin:0;font-size:.8rem;color:var(--muted)}
+.cfg-bloque .set-texto{margin:0;font-size:.84rem}
+.cfg-soporte{background:rgba(61,184,160,.1);border-color:#2e7f70;border-left:4px solid var(--accent)}
+.cfg-drenaje{background:rgba(106,167,232,.12);border-color:#3a5f86;border-left:4px solid var(--ven)}
+.cfg-retorno{background:rgba(227,107,107,.12);border-color:#7a3a3a;border-left:4px solid var(--art)}
+.cfg-otros{background:rgba(224,160,74,.12);border-color:#7a5a28;border-left:4px solid var(--amber)}
+.cfg-centro{display:grid;gap:.7rem;min-width:0}
 .cfg-unidad image{filter:drop-shadow(0 8px 16px rgba(0,0,0,.35))}
-.cfg-izquierda .sel-esquema{position:static}
-.cfg-izquierda .sel-esquema svg{max-height:none;max-width:none}
+.cfg-centro .sel-esquema{position:static}
+.cfg-centro .sel-esquema svg{max-height:none;max-width:none}
 .cfg-linea{fill:none;stroke:var(--c);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .cfg-oxy{fill:#3a2a55;stroke:#c9b6ea;stroke-width:2}
 .cfg-bomba{fill:#1c2630;stroke:#d7dee6;stroke-width:2}
@@ -204,8 +230,8 @@ main{max-width:1480px;margin:0 auto;padding:1.2rem}
 .cfg-accesos{list-style:none;padding:0;margin:0 0 .4rem}
 .cfg-accesos li{display:flex;gap:.5rem;align-items:flex-start;margin:0 0 .45rem}
 .cfg-accesos small{display:block;color:var(--muted);font-weight:500}
-@media (max-width:1100px){.cfg-cuadro{grid-template-columns:minmax(280px,1.3fr) minmax(0,1fr)}.cfg-resumen{grid-column:1/-1;position:static}}
-@media (max-width:760px){.cfg-cuadro{grid-template-columns:1fr}}
+@media (max-width:1100px){.cfg-cuadro{grid-template-columns:minmax(220px,280px) minmax(0,1fr)}.cfg-resumen{grid-column:1/-1;position:static}}
+@media (max-width:760px){.cfg-cuadro{grid-template-columns:1fr}.eco-op{flex:none;width:100%;text-align:center}}
 .galeria-nota{color:var(--muted);margin:0 0 .6rem}
 .ir-set{background:none;border:0;padding:0;color:var(--accent);font-weight:700;text-align:left;text-decoration:underline;text-underline-offset:3px}
 .visor{display:grid;grid-template-columns:120px minmax(0,1fr);gap:.8rem;align-items:start}

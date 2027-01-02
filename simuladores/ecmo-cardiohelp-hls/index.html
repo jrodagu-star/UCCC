@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador ECMO Cardiohelp · Set HLS</title>
-<link rel="stylesheet" href="css/styles.css?v=20270102e">
+<link rel="stylesheet" href="css/styles.css?v=20270102f">
 </head>
 <body>
 <header class="topbar">
@@ -499,6 +499,32 @@
   </figure>
   <p class="set-fuente">Fuente: <a href="https://santair.gr/wp-content/uploads/2021/01/hlscannulae_mcp_br_10018_en_1_screen.pdf" target="_blank" rel="noopener">folleto de las cánulas HLS</a>. Pulsa la foto para ampliarla.</p>
 
+  <section class="eco-calculo" aria-labelledby="ecoTitulo">
+    <p class="eyebrow">Importante</p>
+    <h3 id="ecoTitulo">Cálculo del calibre por ecografía</h3>
+    <p>Mide el diámetro interno del vaso. <b>3 French = 1 mm</b>, así que French = 3 × mm. Ese resultado es el calibre que llenaría el vaso: no es el que hay que poner.</p>
+    <div class="eco-pasos">
+      <div class="eco-paso">
+        <span class="eco-k">1. Vaso</span>
+        <label>Diámetro <input id="ecoMm" type="number" inputmode="decimal" min="3" max="20" step="0.1" value="7" aria-describedby="ecoHint"> mm</label>
+      </div>
+      <span class="eco-op" aria-hidden="true">× 3</span>
+      <div class="eco-paso eco-max">
+        <span class="eco-k">2. Máximo</span>
+        <output id="ecoMax" for="ecoMm">21 Fr</output>
+        <small>Ocuparía todo el vaso</small>
+      </div>
+      <span class="eco-op" aria-hidden="true">→</span>
+      <div class="eco-paso eco-ok">
+        <span class="eco-k">3. Elegir</span>
+        <output id="ecoRec" for="ecoMm">14 Fr</output>
+        <small>Hasta 2/3 del vaso (× 2)</small>
+      </div>
+    </div>
+    <p class="aviso" id="ecoHint"><b>Elige unos French menos que el máximo.</b> Otra referencia habitual: no superar dos tercios del diámetro del vaso. Una cánula de 21 Fr en un vaso de 7 mm no deja luz alrededor.</p>
+    <p class="set-fuente">Fuentes: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12829505/" target="_blank" rel="noopener">revisión de ecografía en ECMO de ELSO</a> y <a href="https://link.springer.com/article/10.1186/s40560-017-0211-6" target="_blank" rel="noopener">Journal of Intensive Care</a>.</p>
+  </section>
+
   <h3 class="recubrimientos-titulo">Material y recubrimientos Getinge</h3>
   <p class="set-texto">El cuerpo de las cánulas HLS es de <b>poliuretano reforzado con hilo plano de acero</b>: pared fina (más luz para el mismo calibre), flexibilidad y resistencia al acodamiento. Encima va un recubrimiento de superficie. En este set lo habitual es BIOLINE; SOFTLINE si hay TIH.</p>
   <div class="tabla-hls tabla-compacta tabla-materiales">
@@ -512,12 +538,6 @@
     </table>
   </div>
   <p class="set-fuente">Composición de recubrimientos Getinge según ficha de fabricante. Duraciones BIOLINE y SOFTLINE: marcado CE del set HLS. SAVELINE no es la opción habitual de las cánulas de este simulador.</p>
-
-  <h3 class="recubrimientos-titulo">Cálculo del calibre por ecografía</h3>
-  <p class="set-texto">Medimos el diámetro del vaso:</p>
-  <p class="formula">Tamaño de la cánula (French) = 3 × diámetro del vaso (mm)</p>
-  <p class="aviso"><b>Es el calibre máximo, no el que hay que elegir.</b> 3 French equivalen a 1 mm, así que esa cánula ocuparía todo el vaso. Se recomienda escoger unos French menos para insertarla con seguridad; otra referencia habitual es no superar dos tercios del diámetro del vaso.</p>
-  <p class="set-fuente">Fuentes: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12829505/" target="_blank" rel="noopener">revisión de ecografía en ECMO de ELSO</a> y <a href="https://link.springer.com/article/10.1186/s40560-017-0211-6" target="_blank" rel="noopener">Journal of Intensive Care</a>.</p>
 
   <h3 class="recubrimientos-titulo">Nomenclatura de la configuración</h3>
   <p class="set-texto">Lo que va antes del guion es el drenaje y lo que va después, el retorno. <b>V-VA</b>: drenaje venoso con retorno venoso y arterial. <b>VV-A</b>: dos drenajes venosos con retorno arterial.</p>
@@ -616,6 +636,8 @@
       </div>
       <div class="subpanel" id="sub-circ-hibridos" hidden>
   <div class="section-head"><h2>ECMO híbridos</h2><p>Un solo circuito HLS (cartucho 5.0 o 7.0) con una tercera cánula unida en Y: V-AV o VV-A. El esquema interactivo está en Configuraciones ECMO.</p></div>
+  <section class="hib-bloque">
+  <p class="eyebrow">Qué es</p>
   <p class="set-texto">La primera letra es el <b>drenaje</b> y las siguientes el <b>retorno</b>: <b>V-AV</b> (un drenaje venoso y dos retornos, arterial y venoso) no es lo mismo que <b>VV-A</b> (dos drenajes venosos y un retorno arterial).</p>
 
   <h3>Configuración V-AV</h3>
@@ -627,7 +649,7 @@
   </ul>
   <button class="foto-canulas-mini hib-foto" type="button" data-ampliar="hibFigVav" aria-label="Ampliar el esquema de ECMO V-AV con dos consolas">
     <img src="assets/hib-vav.webp?v=20270102e" width="718" height="674" alt="">
-    <span>Ampliar el esquema</span>
+    <span>Ampliar</span>
   </button>
   <p class="muted small">ECMO híbrido V-AV. El Y amarillo está en la línea de retorno (roja). En este esquema hay dos consolas; en el Cardiohelp habitual se usa un solo HLS y el Y sale del oxigenador.</p>
 
@@ -638,22 +660,24 @@
     <article class="acc-card">
       <h3>Conector en Y de 3/8"</h3>
       <button class="foto-canulas-mini" type="button" data-ampliar="accFigY" aria-label="Ampliar el conector en Y"><img src="assets/acc-conector-y.webp?v=20270102d" width="1024" height="672" alt=""><span>Ampliar</span></button>
-      <p>3/8" × 3/8" × 3/8", mejor con Luer para purgar si va en la rama arterial. Encaja en el tubo del HLS adulto.</p>
+      <p>3/8" × 3/8" × 3/8", mejor con Luer para purgar si va en la rama arterial.</p>
     </article>
     <article class="acc-card">
       <h3>Pinza de Hoffman</h3>
       <button class="foto-canulas-mini" type="button" data-ampliar="hibFigHoffman" aria-label="Ampliar la pinza de Hoffman"><img src="assets/hib-hoffman.webp?v=20270102e" width="600" height="475" alt=""><span>Ampliar</span></button>
-      <p>Tornillo que aprieta el tubo y sube la resistencia de esa rama. Se coloca, de costumbre, en el retorno venoso.</p>
+      <p>Tornillo que aprieta el tubo. Se coloca, de costumbre, en el retorno venoso.</p>
     </article>
     <article class="acc-card">
       <h3>Sensor de flujo clamp-on</h3>
       <button class="foto-canulas-mini" type="button" data-ampliar="hibFigSono" aria-label="Ampliar el sensor de flujo ultrasónico"><img src="assets/hib-sonoflow.webp?v=20270102e" width="600" height="400" alt=""><span>Ampliar</span></button>
-      <p>SONOFLOW AVA u otro ultrasónico que abraza el tubo, sin abrirlo. Lee el flujo de una rama.</p>
+      <p>SONOFLOW AVA u otro ultrasónico que abraza el tubo, sin abrirlo.</p>
     </article>
   </div>
+  </section>
 
-  <div class="hib-pasos">
-    <h3>Convertir el HLS a híbrido</h3>
+  <section class="hib-bloque hib-conversion" aria-labelledby="hibConvTitulo">
+    <p class="eyebrow">Procedimiento</p>
+    <h2 id="hibConvTitulo">Cómo convertirlo</h2>
     <p>Para pasar a V-AV o VV-A con una tercera cánula se intercala un Y en el circuito, con técnica estéril. Material docente: el procedimiento lo decide el equipo a pie de cama.</p>
     <h4>1. Material</h4>
     <ul class="tight">
@@ -689,7 +713,7 @@
       <li><b>Flujo:</b> el sensor del aparato lee el total; el medidor externo en una rama permite calcular la otra por resta.</li>
     </ul>
     <p class="set-fuente">El montaje de cada cánula se elige en <button class="ir-set" type="button" data-goto="config">Configuraciones ECMO</button>. Los conectores sueltos están en <button class="ir-set" type="button" data-ir="circ-canulas">Cánulas → Accesorios</button>.</p>
-  </div>
+  </section>
   <figure id="hibFigVav" hidden><img src="assets/hib-vav.webp?v=20270102e" width="718" height="674" alt="Esquema de ECMO V-AV: drenaje venoso femoral, retorno arterial femoral, retorno venoso hacia el tórax y conector en Y en la línea roja, con dos consolas"><figcaption>ECMO híbrido V-AV. El Y está en el retorno. En el Cardiohelp suele usarse un solo módulo HLS.</figcaption></figure>
   <figure id="hibFigHoffman" hidden><img src="assets/hib-hoffman.webp?v=20270102e" width="600" height="475" alt="Pinza de Hoffman de metal, con tornillo, sobre la palma de una mano"><figcaption>Pinza de Hoffman: regulador de flujo por compresión del tubo.</figcaption></figure>
   <figure id="hibFigSono" hidden><img src="assets/hib-sonoflow.webp?v=20270102e" width="600" height="400" alt="Sensor de flujo ultrasónico SONOFLOW AVA abrazado a un tubo naranja, con lectura 5,50 en la pantalla"><figcaption>Sensor de flujo ultrasónico clamp-on (SONOFLOW AVA).</figcaption></figure>
@@ -750,7 +774,41 @@
   </div>
   <div id="configEcmo">
     <div class="cfg-cuadro">
-      <div class="cfg-izquierda">
+      <div class="cfg-opciones">
+        <section class="cfg-bloque cfg-soporte">
+          <p class="eyebrow">1</p>
+          <h3>Tipo de soporte</h3>
+          <p class="cfg-ayuda">VV, VA, híbrido o paralelo, y luego la configuración.</p>
+          <div><span class="sel-etiqueta">Soporte</span><div class="sel-grupo" id="cfgSoporte" role="group" aria-label="Tipo de soporte"></div></div>
+          <p class="set-texto" id="cfgTexto"></p>
+          <div><span class="sel-etiqueta">Configuración</span><div class="sel-grupo" id="cfgLista" role="group" aria-label="Configuración"></div></div>
+          <div id="cfgLadoEquipo"><span class="sel-etiqueta">Lado del Cardiohelp</span><div class="sel-grupo" role="group" aria-label="Lado del Cardiohelp"></div></div>
+        </section>
+        <section class="cfg-bloque cfg-drenaje">
+          <p class="eyebrow">2</p>
+          <h3>Cánulas de drenaje</h3>
+          <p class="cfg-ayuda">Hacia el ECMO. Azul en el esquema.</p>
+          <div><span class="sel-etiqueta">Cánula</span><div class="sel-grupo" id="cfgDrenaje" role="group" aria-label="Cánula de drenaje"></div></div>
+          <div id="cfgLadoDrenaje"><span class="sel-etiqueta">Lado del drenaje</span><div class="sel-grupo" role="group" aria-label="Lado del drenaje"></div></div>
+          <div id="cfgLadoDrenaje2"><span class="sel-etiqueta">Lado del segundo drenaje</span><div class="sel-grupo" role="group" aria-label="Lado del segundo drenaje"></div></div>
+        </section>
+        <section class="cfg-bloque cfg-retorno">
+          <p class="eyebrow">3</p>
+          <h3>Cánulas de retorno</h3>
+          <p class="cfg-ayuda">Al paciente. Rojo en el esquema.</p>
+          <div><span class="sel-etiqueta">Cánula</span><div class="sel-grupo" id="cfgRetorno" role="group" aria-label="Cánula de retorno"></div></div>
+          <div id="cfgLadoRetorno"><span class="sel-etiqueta">Lado del retorno</span><div class="sel-grupo" role="group" aria-label="Lado del retorno"></div></div>
+          <div id="cfgLadoRetorno2"><span class="sel-etiqueta">Lado del segundo retorno</span><div class="sel-grupo" role="group" aria-label="Lado del segundo retorno"></div></div>
+        </section>
+        <section class="cfg-bloque cfg-otros">
+          <p class="eyebrow">4</p>
+          <h3>Otros dispositivos</h3>
+          <p class="cfg-ayuda">Impella u otros apoyos además del ECMO.</p>
+          <div><span class="sel-etiqueta">Impella</span><div class="sel-grupo" id="cfgImpella" role="group" aria-label="Impella"></div></div>
+          <div id="cfgLadoImpella"><span class="sel-etiqueta">Lado del Impella</span><div class="sel-grupo" role="group" aria-label="Lado del Impella"></div></div>
+        </section>
+      </div>
+      <div class="cfg-centro">
         <figure class="sel-esquema">
           <svg id="cfgSvg" viewBox="0 0 780 680" role="img"></svg>
           <figcaption>
@@ -761,22 +819,6 @@
           </figcaption>
         </figure>
         <p class="cfg-relacion" id="cfgRelacion"></p>
-      </div>
-      <div class="cfg-opciones">
-        <div class="sel-mandos">
-          <div><span class="sel-etiqueta">Tipo de soporte</span><div class="sel-grupo" id="cfgSoporte" role="group" aria-label="Tipo de soporte"></div></div>
-          <div><span class="sel-etiqueta">Impella</span><div class="sel-grupo" id="cfgImpella" role="group" aria-label="Impella"></div></div>
-          <div><span class="sel-etiqueta">Configuración</span><div class="sel-grupo" id="cfgLista" role="group" aria-label="Configuración"></div></div>
-          <div><span class="sel-etiqueta">Cánula de drenaje</span><div class="sel-grupo" id="cfgDrenaje" role="group" aria-label="Cánula de drenaje"></div></div>
-          <div id="cfgLadoDrenaje"><span class="sel-etiqueta">Lado del drenaje</span><div class="sel-grupo" role="group" aria-label="Lado del drenaje"></div></div>
-          <div id="cfgLadoDrenaje2"><span class="sel-etiqueta">Lado del segundo drenaje</span><div class="sel-grupo" role="group" aria-label="Lado del segundo drenaje"></div></div>
-          <div><span class="sel-etiqueta">Cánula de retorno</span><div class="sel-grupo" id="cfgRetorno" role="group" aria-label="Cánula de retorno"></div></div>
-          <div id="cfgLadoRetorno"><span class="sel-etiqueta">Lado del retorno</span><div class="sel-grupo" role="group" aria-label="Lado del retorno"></div></div>
-          <div id="cfgLadoRetorno2"><span class="sel-etiqueta">Lado del segundo retorno</span><div class="sel-grupo" role="group" aria-label="Lado del segundo retorno"></div></div>
-          <div id="cfgLadoImpella"><span class="sel-etiqueta">Lado del Impella</span><div class="sel-grupo" role="group" aria-label="Lado del Impella"></div></div>
-          <div id="cfgLadoEquipo"><span class="sel-etiqueta">Lado del Cardiohelp</span><div class="sel-grupo" role="group" aria-label="Lado del Cardiohelp"></div></div>
-        </div>
-        <p class="set-texto" id="cfgTexto"></p>
       </div>
       <aside class="cfg-resumen" id="cfgResumen" aria-live="polite"></aside>
     </div>
@@ -1077,9 +1119,9 @@
 <script src="js/sim.js?v=20261226k"></script>
 <script src="js/presiones.js?v=20261229d"></script>
 <script src="js/monitor.js?v=20261230s"></script>
-<script src="js/app.js?v=20270102e"></script>
-<script src="js/canulas.js?v=20261228i"></script>
-<script src="js/configuraciones.js?v=20270102e"></script>
+<script src="js/app.js?v=20270102f"></script>
+<script src="js/canulas.js?v=20270102f"></script>
+<script src="js/configuraciones.js?v=20270102f"></script>
 <script src="js/calentador.js?v=20261229c"></script>
 </body>
 </html>
